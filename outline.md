@@ -64,13 +64,14 @@
 | 45 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
 | 46 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
 | 47 | 69–70 | `cu-century` | A century of customs ledgers |
+| 48 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, 1809–1899 (reach, not value) |
 | | | **7. Canada78** (`slides_canada78.html`) | |
-| 48 | 70–72 | `c78-build` | Canada's government record, built the same way |
-| 49 | 72–74 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
-| 50 | 74–75 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 51 | 75–76 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
-| 52 | 76–78 | `c78-lists` | What this work is built on |
-| 53 | 78–90 | `closing` | Questions |
+| 49 | 71.5–73 | `c78-build` | Canada's government record, built the same way |
+| 50 | 73–74.5 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
+| 51 | 74.5–75.5 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 52 | 75.5–76.5 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
+| 53 | 76.5–78 | `c78-lists` | What this work is built on |
+| 54 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 

@@ -294,6 +294,18 @@
   <aside class="notes">
     <p>69–70. The scale, on one source. Top row: what research assistants transcribed by hand, the lines for British North America only, 43 years from 1809 to 1852 (1813 does not survive). Middle row: years with ledger lines read by Gemini Neon, every country and every line, in the 14 December 2026 build: 55 years, 489,642 entry lines (CUST4_INGEST_REPORT.md, Coverage by year). Some of these years are read only in part (the README of 11 December lists 34 complete years and notes partial parts such as 1841, 44 of 98 pages), so say "read so far", not "complete". Dashed outlines: the other 35 of the 90 surviving years. Reading them all by the end of December is a plan, not a result.</p>
     <p>The marks have no height: this is about which years we have, not how much was traded. Bottom: 1899 is the first year linked down to ports, through a shipping guide. That is where Global Ghost Acres goes next.</p>
+  </aside>
+</section>
+
+<section class="slide video" id="cu-reach">
+  <video controls muted playsinline preload="metadata" poster="images/cu-reach-poster.jpg" aria-label="Animated world map, 1809 to 1899: a line to London from every place the CUST 4 import ledgers name as a source of goods, year by year. About 95 places in 1809, mostly around the Atlantic; about 115 in 1899, reaching Asia, Africa and Australia. Lines show that a place is named, not how much came from it.">
+    <source src="videos/cu-reach.mp4" type="video/mp4">
+  </video>
+  <aside class="notes">
+    <p>70–71.5. Say before it plays: "Every place the ledgers name as a source of Britain's imports, year by year, 1809 to 1899. A line means the place is named that year. It does not show how much." An 82-second video; talk over it.</p>
+    <p>What it is: the 55 years read so far, entry lines only (totals and abstracts left out), with each printed origin joined to its Wikidata place and coordinate in cust4_origins.tsv. 296 places in all; about 95 a year in the 1810s, 155 at the peak in 1870, about 115 in 1899. Values are deliberately not used: the ledgers change their measure of value twice (official value at fixed rates to 1855, computed real value to 1870, value declared by importers from 1875), and sizing the lines would invite a comparison the figures cannot bear. A place is one point, so a line shows who is named, not the sea route. Years not yet read are skipped; 1841, 1847, 1867 and 1887 are partly transcribed and the video says so.</p>
+    <p>Caveats if asked. The count is of linked places, so a country printed under two headings in one year (Portugal and "Portugal Proper") counts twice. The fall after 1870 is in the ledgers' headings, not necessarily in trade: the 1870 ledger names small places such as Heligoland, Fiji and Hawaii that are not named in 1872; I have not yet checked why.</p>
+    <p>Source: src/tools/build_cust4_reach_video.py; place-years in src/data/cu-reach-places.tsv. The same idea as the Ceylon map, on the British side.</p>
     <p>End of section, ask the chat: a machine transcription with an error rate about equal to a trained research assistant's. Should a catalogue label it differently from a hand transcription, and how?</p>
   </aside>
 </section>

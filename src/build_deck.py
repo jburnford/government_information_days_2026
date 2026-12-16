@@ -36,7 +36,7 @@ ORDER = [
                             "pp-asitwas", "pp-exercise", "pp-harris", "pp-provenance"], 2),
     ("slides_lod.html", ["lod-coordinates", "lod-territories", "lod-lincs", "lod-join", "lod-open"], 3),
     ("slides_ceylon.html", ["sb-base", "sb-scale", "sb-trade", "sb-growth", "sb-inwood", "sb-wlo"], 4),
-    ("slides_ledgers.html", ["cu-ledgers", "cu-parity", "cu-decide", "cu-cocoa", "cu-century"], 5),
+    ("slides_ledgers.html", ["cu-ledgers", "cu-parity", "cu-decide", "cu-cocoa", "cu-century", "cu-reach"], 5),
     ("slides_canada78.html", ["c78-build", "c78-iiif", "c78-methods", "c78-gate", "c78-lists", "closing"], 6),
 ]
 
