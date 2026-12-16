@@ -1,10 +1,10 @@
 # GID 2026 workshop: the deck as built (16 December 2026)
 
-**Title:** *Colonial Office Lists, British Empire Documents and Linked Open Data* (the title in the GID schedule). Subtitle: *Text mining government publications at a new scale, 2016–2026.*
+**Title:** *Colonial Office Lists, British Empire Documents and Linked Open Data* (the title in the GID schedule). Subtitle: *Text mining government publications at a new scale, 2012–2026.*
 
 **Session:** Government Information Day 2026, Zoom, 16 December 2026, 1:50–3:20 p.m. Eastern (12:50 Saskatchewan). About 78 minutes of workshop, then questions to 90.
 
-**Thread:** in 2016 a team of five mined ten million pages of government publications and was defeated by the tables and the handwriting. In 2026 one historian with a coding agent turns a government serial into open, checkable data, snowballs out to a colony's whole printed record, and reads handwritten customs ledgers about as accurately as a person. What makes it possible is the work in this room: digitisation, metadata, persistent access.
+**Thread:** from 2012 to 2016 a team of five mined ten million pages of government publications and was defeated by the tables and the handwriting. In 2026 one historian with a coding agent turns a government serial into open, checkable data, snowballs out to a colony's whole printed record, and reads handwritten customs ledgers about as accurately as a person. What makes it possible is the work in this room: digitisation, metadata, persistent access.
 
 **Source files:** each section is one file in `src/`; `src/build_deck.py` lists the order. Minutes are from the speaker notes. ★ animated, 🎬 video, ✂ cut if short of time. Every section's last slide has a specific question for the chat in its notes.
 
@@ -13,12 +13,12 @@
 | | | **Opening** (`slides_open.html`) | |
 | 1 | 0 | `title` | Colonial Office Lists, British Empire Documents and Linked Open Data |
 | 2 | 1–2 | `overview` | Ninety minutes in seven sections |
-| | | **1. Ten years ago** (`slides_2016.html`) | |
-| 3 | 2–3 | `tc-corpus` | Ten million pages of government publications, 2016 |
+| | | **1. Trading Consequences, 2012–2016** (`slides_2016.html`) | |
+| 3 | 2–3 | `tc-corpus` | Ten million pages of government publications, 2012–2016 |
 | 4 | 3–5 | `tc-tables` | The trade tables became one long sentence |
 | 5 | 5–6 | `tc-kew` | Handwritten letters could not be read |
 | 6 | 6–8 | `tc-scores` | How well the 2016 system worked |
-| 7 | 8–9 | `tc-turn` | Statement: in 2016 the tables and the handwriting were out of reach; now they are the data |
+| 7 | 8–9 | `tc-turn` | Statement: from 2012 to 2016 the tables and the handwriting were out of reach; now they are the data |
 | | | **2. Page to record** (`slides_page.html`) | |
 | 8 | 9–10 | `pr-page` | Thousands of pages like this |
 | 9 | 10–11 | `pr-atlas` 🎬 | The Imperial Careers atlas |

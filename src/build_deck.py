@@ -24,7 +24,7 @@ DOCS = HERE.parent / "docs"
 TITLE = "Colonial Office Lists, British Empire Documents and Linked Open Data"
 
 # The workshop's sections, in order: the route at the bottom of each slide.
-SECTIONS = ["Ten years ago", "Page to record", "People and places", "Linked open data", "Snowballing", "Handwriting", "Canada78"]
+SECTIONS = ["Trading Consequences", "Page to record", "People and places", "Linked open data", "Snowballing", "Handwriting", "Canada78"]
 
 # (slide file, [slide ids], section index or None for no route)
 ORDER = [
