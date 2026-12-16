@@ -1,0 +1,20 @@
+http://id.lincsproject.ca/HOxq9MoyX7D | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B. starting in 1879 | 1879 | Ottawa
+http://id.lincsproject.ca/HOxq9MoyX7D | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B. starting in 1879 | 1879 | Ottawa, Ontario
+http://id.lincsproject.ca/B3v3WEd9TTq | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B. starting in 1880 | 1880 | Ottawa
+http://id.lincsproject.ca/B3v3WEd9TTq | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B. starting in 1880 | 1880 | Ottawa, Ontario
+http://id.lincsproject.ca/VezjEmF7CQQ | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1881 | 1881 | Ottawa
+http://id.lincsproject.ca/VezjEmF7CQQ | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1881 | 1881 | Ottawa, Ontario
+http://id.lincsproject.ca/OsHHjZw9nPm | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1882 | 1882 | Ottawa
+http://id.lincsproject.ca/OsHHjZw9nPm | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1882 | 1882 | Ottawa, Ontario
+http://id.lincsproject.ca/Jd3J9yo3stK | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1883 | 1883 | Ottawa
+http://id.lincsproject.ca/Jd3J9yo3stK | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1883 | 1883 | Ottawa, Ontario
+http://id.lincsproject.ca/ykMFaMkqWnc | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1884 | 1884 | Ottawa
+http://id.lincsproject.ca/ykMFaMkqWnc | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1884 | 1884 | Ottawa, Ontario
+http://id.lincsproject.ca/Vs8Mmmg8BbR | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1885 | 1885 | Ottawa
+http://id.lincsproject.ca/Vs8Mmmg8BbR | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1885 | 1885 | Ottawa, Ontario
+http://id.lincsproject.ca/vE1BGy628eu | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1886 | 1886 | Ottawa
+http://id.lincsproject.ca/vE1BGy628eu | Superintendent- General occupation of The Right Hon. Sir J. A. Macdonald, K. starting in 1886 | 1886 | Ottawa, Ontario
+http://id.lincsproject.ca/ZjQNPs8Kayj | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1887 | 1887 | Ottawa
+http://id.lincsproject.ca/ZjQNPs8Kayj | Superintendent- General occupation of The Right Hon. Sir J.A. Macdonald, K.C.B., G.C.M.G. starting in 1887 | 1887 | Ottawa, Ontario
+18 rows
+{"person_id": "kgp_col1880-p398b18", "qid": "Q128702", "wd_name": "John A. Macdonald", "tier": "C", "kg_surname": "MACDONALD", "kg_given": "JOHN ALEXANDER", "kg_birth": 1815, "wd_birth": 1815, "colony_match": false, "birth_match": true, "source": "L1"}

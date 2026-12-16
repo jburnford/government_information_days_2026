@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colonial Office Lists, British Empire Documents and Linked Open Data</title>
-<!-- Written by src/build_deck.py from the slide files in src/; edit those, not this. 52 slides. -->
+<!-- Written by src/build_deck.py from the slide files in src/; edit those, not this. 53 slides. -->
 <style>
 @font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; }
 @font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; }
@@ -1092,6 +1092,45 @@ M.B.C.M.
     <p><b>Back to the page</b>Each report links to its page image at Library and Archives Canada: <a href="http://central.bac-lac.gc.ca/.redirect?app=indaffannrep&amp;id=27942&amp;lang=eng&amp;ecopy=1916a168">1916, page 1916a168</a>.</p>
   </div>
   <p class="foot">LINCS, <a href="https://portal.lincsproject.ca/docs/explore-lod/project-datasets/ind-affairs/">Historical Indian Affairs Agents</a>: 2,470 officers and employees, 1875–1916. CIDOC-CRM, CC BY 4.0, <a href="https://doi.org/10.5683/SP3/C0O4TS">doi:10.5683/SP3/C0O4TS</a>.</p>
+  <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="4" fill="var(--neutral)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="6" fill="var(--accent)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Linked open data</text></svg>
+</section>
+<section class="slide" id="lod-join">
+  <style>
+    #lod-join .id { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 17px; fill: var(--body); }
+    #lod-join .how { font-size: 16px; fill: var(--second); }
+    #lod-join .rec { position: absolute; top: 330px; width: 500px; margin: 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--blue-line);
+      font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 17px; line-height: 1.5; color: var(--body); }
+    #lod-join .rec b { color: var(--title); }
+    #lod-join .src { position: absolute; top: 456px; width: 500px; margin: 0; padding-left: 25px; text-align: left; font-size: 15px; line-height: 1.4; color: var(--second); }
+    #lod-join .note { top: 566px; }
+  </style>
+  <p class="label">Linked open data</p>
+  <h2>One person in both datasets: John A. Macdonald</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="A line with four stations joins two datasets. Imperial Careers record kgp_col1880-p398b18 links to Wikidata Q128702, matched on name and birth year; Wikidata gives his VIAF identifier, 62344756; LINCS uses that VIAF identifier for him in the Indian Affairs data.">
+    <path class="line" stroke="var(--career)" d="M110 230 H1170"/>
+    <circle class="st" cx="200" cy="230" r="8"/>
+    <text class="stn" x="200" y="198" text-anchor="middle">Imperial Careers</text>
+    <text class="id" x="200" y="266" text-anchor="middle">kgp_col1880-p398b18</text>
+    <circle class="st" cx="490" cy="230" r="8"/>
+    <text class="stn" x="490" y="198" text-anchor="middle">Wikidata</text>
+    <text class="id" x="490" y="266" text-anchor="middle">Q128702</text>
+    <text class="how" x="490" y="290" text-anchor="middle">matched on name and born 1815</text>
+    <circle class="st" cx="780" cy="230" r="8"/>
+    <text class="stn" x="780" y="198" text-anchor="middle">VIAF</text>
+    <text class="id" x="780" y="266" text-anchor="middle">62344756</text>
+    <text class="how" x="780" y="290" text-anchor="middle">Wikidata property P214</text>
+    <circle class="st" cx="1070" cy="230" r="8"/>
+    <text class="stn" x="1070" y="198" text-anchor="middle">LINCS</text>
+    <text class="id" x="1070" y="266" text-anchor="middle">viaf.org/viaf/62344756</text>
+  </svg>
+  <div class="rec" style="left:96px"><b>MACDONALD, RIGHT HON. SIR JOHN</b><br><b>ALEXANDER</b> … born 11th Jan., 1815;<br>educated at the royal grammar<br>school, Kingston …</div>
+  <p class="src" style="left:96px">Colonial Office List, 9 editions, 1877–1890; this text from 1880, entry col1880-p398b18</p>
+  <div class="rec" style="left:680px">“The Right Hon. Sir J.A. Macdonald, K.C.B.”<br><b>Superintendent-General</b>, Ottawa<br>every year, 1879–1887</div>
+  <p class="src" style="left:680px">LINCS, Historical Indian Affairs Agents: 9 annual reports, 4 forms of his name. src/data/lod-macdonald-query.rq</p>
+  <div class="note">
+    <p>The Lists hold two other John Alexander Macdonalds. The identifiers, not the names, say which one LINCS means.</p>
+  </div>
   <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="4" fill="var(--neutral)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="6" fill="var(--accent)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Linked open data</text></svg>
 </section>
 <section class="slide" id="lod-open">

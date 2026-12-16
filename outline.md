@@ -48,28 +48,29 @@
 | | | **4. Linked open data** (`slides_lod.html`) | |
 | 32 | 46–48 | `lod-coordinates` | Wikidata gives every project the same coordinates |
 | 33 | 48–50 | `lod-territories` | A graph of how British territories changed (Working Paper 002) |
-| 34 | 50–53 | `lod-lincs` | An Indian Affairs officer as linked data (LINCS, already public) |
-| 35 | 53–54 | `lod-open` | Three open datasets, each with a DOI |
+| 34 | 50–52 | `lod-lincs` | An Indian Affairs officer as linked data (LINCS, already public) |
+| 35 | 52–53 | `lod-join` | One person in both datasets: John A. Macdonald (Imperial Careers → Wikidata → VIAF → LINCS) |
+| 36 | 53–54 | `lod-open` | Three open datasets, each with a DOI |
 | | | **5. Snowballing** (`slides_ceylon.html`) | |
-| 36 | 54–55 | `sb-base` | A base world for others to build on |
-| 37 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
-| 38 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
-| 39 | 57–58 | `sb-inwood` | Eight minutes from question to source |
-| 40 | 58.5–60 | `sb-wlo` ★ | Crown claims moved north after 1910 |
-| 41 | 60–62 | `sb-growth` ★ | Each source adds people and institutions to the base |
+| 37 | 54–55 | `sb-base` | A base world for others to build on |
+| 38 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
+| 39 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
+| 40 | 57–58 | `sb-inwood` | Eight minutes from question to source |
+| 41 | 58.5–60 | `sb-wlo` ★ | Crown claims moved north after 1910 |
+| 42 | 60–62 | `sb-growth` ★ | Each source adds people and institutions to the base |
 | | | **6. Handwriting** (`slides_ledgers.html`) | |
-| 42 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
-| 43 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
-| 44 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
-| 45 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
-| 46 | 69–70 | `cu-century` | A century of customs ledgers |
+| 43 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
+| 44 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
+| 45 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
+| 46 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
+| 47 | 69–70 | `cu-century` | A century of customs ledgers |
 | | | **7. Canada78** (`slides_canada78.html`) | |
-| 47 | 70–72 | `c78-build` | Canada's government record, built the same way |
-| 48 | 72–74 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
-| 49 | 74–75 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 50 | 75–76 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
-| 51 | 76–78 | `c78-lists` | What this work is built on |
-| 52 | 78–90 | `closing` | Questions |
+| 48 | 70–72 | `c78-build` | Canada's government record, built the same way |
+| 49 | 72–74 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
+| 50 | 74–75 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 51 | 75–76 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
+| 52 | 76–78 | `c78-lists` | What this work is built on |
+| 53 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 

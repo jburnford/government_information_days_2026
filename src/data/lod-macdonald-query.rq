@@ -1,0 +1,12 @@
+# Sir John A. Macdonald in the LINCS "Historical Indian Affairs Agents" graph, by his VIAF identifier.
+# Endpoint: https://fuseki.lincsproject.ca/lincs/sparql   Run 16 December 2026 for the GID 2026 workshop.
+# The join: Imperial Careers kgp_col1880-p398b18 -> Wikidata Q128702 (person_grounding.final.jsonl) -> P214 VIAF 62344756 -> this URI.
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?a ?alabel ?date ?placeLabel WHERE {
+  GRAPH <http://graph.lincsproject.ca/hist-canada/ind-affairs> {
+    ?a crm:P14_carried_out_by <http://viaf.org/viaf/62344756> ; rdfs:label ?alabel .
+    OPTIONAL { ?a crm:P4_has_time-span/crm:P82_at_some_time_within ?date }
+    OPTIONAL { ?a crm:P7_took_place_at/rdfs:label ?placeLabel }
+  }
+} ORDER BY ?date LIMIT 60
