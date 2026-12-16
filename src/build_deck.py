@@ -38,7 +38,7 @@ ORDER = [
     ("slides_lod.html", ["lod-coordinates", "lod-territories", "lod-lincs", "lod-join", "lod-open"], 3),
     ("slides_ceylon.html", ["sb-base", "sb-scale", "sb-trade", "sb-growth", "sb-inwood", "sb-wlo"], 4),
     ("slides_ledgers.html", ["cu-ledgers", "cu-parity", "cu-decide", "cu-cocoa", "cu-century", "cu-reach"], 5),
-    ("slides_canada78.html", ["c78-build", "c78-quinine", "c78-bark", "c78-cheap", "c78-methods", "c78-lists", "closing"], 6),
+    ("slides_canada78.html", ["c78-build", "c78-quinine", "c78-bark", "c78-cheap", "c78-hgis", "c78-methods", "c78-lists", "closing"], 6),
 ]
 
 NO_ROUTE = ("video", "full", "title-slide", "closing")

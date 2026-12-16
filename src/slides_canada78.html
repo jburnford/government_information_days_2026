@@ -149,6 +149,49 @@
   </aside>
 </section>
 
+<!-- HGIS Canada preview: grounding Canadiana's places in the census geography -->
+<section class="slide motion" id="c78-hgis">
+  <style>
+    #c78-hgis .ocr, #c78-hgis .recs { position: absolute; top: 176px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line); }
+    #c78-hgis .ocr { left: 96px; width: 520px; font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.6; color: var(--body); }
+    #c78-hgis .ocr p { margin: 0; }
+    #c78-hgis .ocr p + p { margin-top: 26px; }
+    #c78-hgis .ocr .bank { display: block; font-family: "Atkinson Next", Arial, sans-serif; font-size: 16px; color: var(--second); }
+    #c78-hgis cite { display: block; margin-top: 18px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
+    #c78-hgis .recs { left: 760px; width: 430px; font-size: 21px; line-height: 1.4; color: var(--body); }
+    #c78-hgis .recs p { margin: 0; }
+    #c78-hgis .recs p + p { margin-top: 26px; }
+    #c78-hgis .recs b, #c78-hgis .recs a { color: var(--title); font-weight: 700; }
+    #c78-hgis .recs span { display: block; font-size: 18px; color: var(--second); }
+    #c78-hgis .note { top: 486px; width: 1090px; }
+  </style>
+  <p class="label">Canada78, the next stage</p>
+  <h2>Two places called Westmeath in one 1891 list</h2>
+  <div class="ocr">
+    <p><span class="bank">Bank of Ottawa</span>Fraser, Alex..... <span class="mk co" data-at="600">Westmeath</span>..... 350</p>
+    <p><span class="bank">Bank of British Columbia</span>Gaynor, George, and Mrs. Anne Gaynor ..... <span class="mk co" data-at="1400">Athlone, Co. Westmeath</span>..... 2</p>
+    <cite>List of shareholders in the chartered banks, 31 December 1890. Sessional Paper no. 2, 1891; Canadiana oocihm.9_08052_24_1</cite>
+  </div>
+  <svg style="position:absolute;left:640px;top:203px" width="100" height="160" aria-hidden="true">
+    <path class="draw" pathLength="1" data-at="2200" d="M6 20 H84" stroke="var(--blue-line)" stroke-width="3" fill="none"/>
+    <path d="M72 11 L86 20 L72 29" stroke="var(--blue-line)" stroke-width="3" fill="none" class="rise" data-at="3000"/>
+    <path class="draw" pathLength="1" data-at="4000" d="M6 132 H84" stroke="var(--blue-line)" stroke-width="3" fill="none"/>
+    <path d="M72 123 L86 132 L72 141" stroke="var(--blue-line)" stroke-width="3" fill="none" class="rise" data-at="4800"/>
+  </svg>
+  <div class="recs">
+    <p class="rise" data-at="3000"><a href="https://jimclifford.ca/hgiscanada/places/on/westmeath-on142032/">Westmeath, Ontario</a><span>census subdivision in 8 censuses, 1851–1921</span><span>1891: 3,612 people; its neighbours<br>Bromley, Pembroke, Ross and Stafford</span><span>Wikidata Q115263132</span></p>
+    <p class="rise" data-at="4800"><b>Athlone, Ireland</b><span>outside the Canadian census · Wikidata Q369911</span></p>
+    <cite class="rise" data-at="4800">The census place each name will be linked to (HGIS Canada)</cite>
+  </div>
+  <div class="note rise" data-at="6000"><p>Next: link every place named in the Canadiana collection<br>to the census map, with its counts for each census year.</p></div>
+  <aside class="notes">
+    <p>75–76. Animated, about 6 seconds. A preview, not a result: this linking is planned, not built. The Sessional Papers print the same place name for different places. In the 1891 list of bank shareholders, Alex Fraser of Westmeath holds 350 Bank of Ottawa shares; George and Anne Gaynor of Athlone, County Westmeath, hold 2 Bank of British Columbia shares. One Westmeath is a township in Renfrew County, Ontario; the other is a county in Ireland.</p>
+    <p>HGIS Canada (jimclifford.ca/hgiscanada) is the census geography to link them to: census subdivisions from 1851 to 1921, each followed across the censuses by polygon overlap and grounded to Wikidata. Westmeath is PLACE_ON142032, Q115263132, recorded in all eight censuses, with 1,152 people in 1851 and 3,612 in 1891; its 1891 page holds 85 census measurements. Its 1891 neighbours (Bromley, Pembroke, Ross, Stafford) are the same townships the 1871 representation return groups with it in North Renfrew (Sessional Paper no. 60, 1871), which is the kind of context that will decide a match.</p>
+    <p>What linking gives: any annual report, return or list in Canadiana that names a place can be joined to that place's population, origins and housing in the nearest census, and mapped on the census boundaries. The same holds for the Indian Affairs reports, under the constraint on the earlier slide.</p>
+    <p>Sources: Sessional Paper no. 2, 1891 (~/sessional_papers/structured/papers/1891/1891_2, Bank of Ottawa and Bank of British Columbia sections; Canadiana volume oocihm.9_08052_24_1, pp. 359–739); HGIS Canada place pages westmeath-on142032 and westmeath-on114011-1891; Wikidata Q115263132 (geographic township of Ontario, Renfrew County) and Q369911 (Athlone, County Westmeath), found with the Wikidata MCP search. Counts for the whole HGIS graph differ between its README (about 13,000 places) and the site (9,139 place pages), so I give no total here.</p>
+  </aside>
+</section>
+
 <!-- 46. What comes home from Ceylon and Ghost Acres -->
 <section class="slide" id="c78-methods">
   <p class="label">Canada78, work in progress</p>
@@ -165,7 +208,7 @@
     <circle class="st" cx="1150" cy="450" r="8"/><text class="stn" x="1130" y="428" text-anchor="end">Canadian against UK trade tables</text><text class="yr" x="1130" y="484" text-anchor="end">the same trade, recorded at both ends</text>
   </svg>
   <aside class="notes">
-    <p>75–76. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
+    <p>76–77. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
     <p>From the customs ledgers: two independent readings of two documents check each other, and the page image settles disagreements. In Canada, the Trade and Navigation tables recorded at Canadian ports against the UK's own trade tables for the same years. That part is planned, not built: the Canadian tables are staged but not yet read.</p>
   </aside>
 </section>
@@ -197,7 +240,7 @@
     </ul>
   </div>
   <aside class="notes">
-    <p>76–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; Trading Consequences (2012–2016) used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
+    <p>77–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; Trading Consequences (2012–2016) used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
     <p>What helps most, in order: a stable identifier for every page image (IIIF manifests did more for the Sessional Papers than any model); bulk download of images and text; clear rights statements; and good edition, volume and paper metadata. Question for the chat: which collections of yours would you like to see read this way?</p>
     <p>To open the questions if the chat is quiet: which item in "what helps most" is already true at your institution, and which is hardest to get funded?</p>
   </aside>

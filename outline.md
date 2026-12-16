@@ -71,9 +71,10 @@
 | 51 | 72.5–73.5 | `c78-quinine` | Quinine: from Ceylon's hills to Canada (five sources joined; the militia's "Howard's quinine", 1899) |
 | 52 | 73.5–74 | `c78-bark` | Ceylon flooded London with bark |
 | 53 | 74–75 | `c78-cheap` | And quinine became cheap in Canada |
-| 54 | 75–76 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 55 | 76–78 | `c78-lists` | What this work is built on |
-| 56 | 78–90 | `closing` | Questions |
+| 54 | 75–76 | `c78-hgis` | Two places called Westmeath in one 1891 list (HGIS Canada preview: grounding Canadiana in the census geography) |
+| 55 | 76–77 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 56 | 77–78 | `c78-lists` | What this work is built on |
+| 57 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 
