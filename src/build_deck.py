@@ -34,7 +34,7 @@ ORDER = [
     ("slides_page.html", ["pr-page", "pr-atlas", "pr-base", "pr-questions", "pr-terms", "pr-ocr", "pr-ex", "pr-ex-answer",
                           "pr-rules", "pr-hybrid", "pr-prompt", "pr-ditto", "pr-cost"], 1),
     ("slides_people.html", ["pp-forty", "pp-abery", "pp-abery-answer", "pp-three", "pp-cricket", "pp-mcp", "pp-qlever", "pp-victoria",
-                            "pp-asitwas", "pp-exercise", "pp-harris", "pp-provenance"], 2),
+                            "pp-exercise", "pp-harris", "pp-provenance"], 2),
     ("slides_lod.html", ["lod-coordinates", "lod-territories", "lod-lincs", "lod-join", "lod-open"], 3),
     ("slides_ceylon.html", ["sb-base", "sb-scale", "sb-trade", "sb-growth", "sb-inwood", "sb-wlo"], 4),
     ("slides_ledgers.html", ["cu-ledgers", "cu-parity", "cu-decide", "cu-cocoa", "cu-century", "cu-reach"], 5),
