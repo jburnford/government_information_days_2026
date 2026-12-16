@@ -1,0 +1,13 @@
+# Run 16 December 2026 against query.wikidata.org, in batches of 300 QIDs.
+# The QIDs are every person in col_matching data/kg/graph_stage3/person_grounding.final.jsonl (1,066).
+# Q12299841 cricketer; Q5375 cricket; P106 occupation; P641 sport; P54 member of sports team;
+# P2697 ESPNcricinfo player ID; P2698 CricketArchive player ID (all found with the WikidataMCP search tools).
+SELECT ?p ?pLabel ?occ ?ca ?ci ?sport (GROUP_CONCAT(DISTINCT ?tl;separator="|") AS ?teams) ?d WHERE {
+  VALUES ?p { wd:Q... }
+  { ?p wdt:P106 wd:Q12299841 } UNION { ?p wdt:P2698 [] } UNION { ?p wdt:P2697 [] } UNION { ?p wdt:P641 wd:Q5375 }
+  OPTIONAL { ?p wdt:P106 wd:Q12299841 BIND("yes" AS ?occ) }
+  OPTIONAL { ?p wdt:P2698 ?ca } OPTIONAL { ?p wdt:P2697 ?ci } OPTIONAL { ?p wdt:P641 wd:Q5375 BIND("cricket" AS ?sport) }
+  OPTIONAL { ?p wdt:P54 ?t . ?t rdfs:label ?tl FILTER(LANG(?tl)="en") }
+  OPTIONAL { ?p schema:description ?d FILTER(LANG(?d)="en") }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+} GROUP BY ?p ?pLabel ?occ ?ca ?ci ?sport ?d
