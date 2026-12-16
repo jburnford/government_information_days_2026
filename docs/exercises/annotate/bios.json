@@ -2,6 +2,243 @@
  "built": "2026-10-07",
  "bios": [
   {
+   "bio_id": "col1930-p986b8",
+   "edition": 1930,
+   "note": "Born in Galt, Ontario, though the List never says so. Compare the OCR text with the printed page: two figures differ.",
+   "structured": {
+    "birth_year": 1869,
+    "education": "passed into R. M. Academy, Woolwich, 1886",
+    "events": [
+     {
+      "position": "2nd Lieut., Royal Engineers",
+      "place": null,
+      "year_start": 1889,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "Lieut.",
+      "place": null,
+      "year_start": 1892,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "served in Singapore",
+      "place": "Singapore",
+      "year_start": 1893,
+      "year_end": 1896,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "instructor, R.M. Academy",
+      "place": null,
+      "year_start": 1897,
+      "year_end": 1902,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "Capt.",
+      "place": null,
+      "year_start": 1900,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "assistant director of surveys",
+      "place": "Gold Coast",
+      "year_start": 1902,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "civil"
+     },
+     {
+      "position": "director",
+      "place": "Gold Coast",
+      "year_start": 1904,
+      "year_end": 1908,
+      "is_acting": false,
+      "org_type": "civil"
+     },
+     {
+      "position": "Major",
+      "place": null,
+      "year_start": 1908,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "director of surveys",
+      "place": "S. Nigeria",
+      "year_start": 1910,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "civil"
+     },
+     {
+      "position": "commanded 94th Field Co., R.E.",
+      "place": null,
+      "year_start": 1914,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "surveyor-general",
+      "place": "Nigeria",
+      "year_start": 1914,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "civil"
+     },
+     {
+      "position": "C.R.E.",
+      "place": null,
+      "year_start": 1915,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "C.R.E., 8th December, 1915",
+      "place": null,
+      "year_start": 1915,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "C.R.E. 68th division",
+      "place": null,
+      "year_start": 1916,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "C.R.E. 66th division",
+      "place": null,
+      "year_start": 1916,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "Lieut.-Col.",
+      "place": null,
+      "year_start": 1916,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "Brig.-Gen.",
+      "place": null,
+      "year_start": 1917,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "commanded 197th Infantry Brigade",
+      "place": null,
+      "year_start": 1917,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "commanded 170th Infantry Brigade",
+      "place": null,
+      "year_start": 1917,
+      "year_end": 1918,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "assistant inspr.-gen. of Training",
+      "place": "France",
+      "year_start": 1918,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "Brevet-Col.",
+      "place": null,
+      "year_start": 1919,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "commanded 100th Infantry Brigade",
+      "place": null,
+      "year_start": 1919,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "governor and commander in chief",
+      "place": "Gold Coast",
+      "year_start": 1919,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "civil"
+     },
+     {
+      "position": "retired from Army",
+      "place": null,
+      "year_start": 1919,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "military"
+     },
+     {
+      "position": "governor and commdr.-in-ch.",
+      "place": "Br. Guiana",
+      "year_start": 1923,
+      "year_end": null,
+      "is_acting": false,
+      "org_type": "civil"
+     }
+    ],
+    "given_names": "FREDERICK GORDON",
+    "honours": [
+     {
+      "award": "K.C.M.G.",
+      "year": 1922
+     },
+     {
+      "award": "C.M.G.",
+      "year": 1908
+     },
+     {
+      "award": "D.S.O.",
+      "year": 1918
+     },
+     {
+      "award": "Chev. Legion d'Honneur",
+      "year": 1917
+     }
+    ],
+    "person_id": "kgp_col1930-p986b8",
+    "surname": "GUGGISBERG",
+    "terminal": {
+     "kind": "resigned",
+     "year": 1929
+    }
+   },
+   "text": "GUGGISBERG, BRIG.-GEN. SIR FREDERICK GORDON, K.C.M.G. (1922), C.M.G. (1908), D.S.O. (1918), Chev. Legion d'Honneur (1917).—B. 1869; passed into R. M. Academy, Woolwich, 1886; 2nd Lieut., Royal Engineers 1889; Lieut., 1892; Capt., 1900; Major, 1908; Lieut.-Col., 1916; Brig.-Gen., 1917; Brevet-Col., 1919; retired from Army, 1919; served in Singapore, 1893 to 1896; instructor, R.M. Academy, 1897-1902; asst. dir. of surveys, Gold Coast, 1902; dir., 1904 to 1908; dir. of surveys, S. Nigeria, 1910; surveyor-general, Nigeria, 1914; rejoined Army on outbreak of war; commanded 94th Field Co., R.E. 1914; C.R.E., 8th Dec., 1915; C.R.E. 68th Div., 1916; commanded 197th Infantry Brigade, Mar., 1917; commanded 170th Infantry Brigade, May, 1917 to July, 1918; asst. inspr.-gen. of Training in France, July, 1918; commanded 100th Infantry Brigade, 1919; governor and commander in chief, Gold Coast, 24th Sept., 1919; gov. and commdr.-in-ch., Br. Guiana, 1923; resigned, 1929."
+  },
+  {
    "bio_id": "col1889-p554b20",
    "edition": 1889,
    "text": "TRIMEN, HENRY, M.B. (Lond.), F.R.S., F.L.S. —Formerly lecturer on botany at St. Mary's Hospital, London, 1867 to 1875; was senior assistant to department of botany, British Museum, 1869 to 1879; director Royal Botanical Gardens, Ceylon, Feb., 1880; author of numerous works and papers on pure and applied botany.",

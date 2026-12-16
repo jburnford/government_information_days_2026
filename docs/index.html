@@ -486,16 +486,16 @@ html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidde
 </section>
 <section class="slide" id="pr-ex">
   <p class="label">Page to record · Exercise 1</p>
-  <h2>Exercise 1: mark up Balmer</h2>
+  <h2>Exercise 1: mark up Guggisberg</h2>
   <div class="steps">
     <ol>
-      <li>Open the link in the chat and choose <b>entry 2</b>, Balmer.</li>
-      <li>Tag the last two positions, with their places and years. <b>Three minutes.</b></li>
-      <li>Then answer in the chat: what does <b>“do.”</b> inherit, and where should that decision be recorded?</li>
+      <li>Open the link in the chat. <b>Entry 1</b> is Guggisberg, 1930.</li>
+      <li>Tag his birth year, his education, and his two governorships with their places and years. <b>Three minutes.</b></li>
+      <li>Then answer in the chat: which two figures in the OCR text differ from the printed page?</li>
     </ol>
   </div>
   <p class="addr"><a href="exercises/annotate/" target="_blank" rel="noopener">jimclifford.ca/government_information_days_2026/<br>exercises/annotate/</a></p>
-  <img class="shot" src="images/pr-annotate.webp" alt="The mark-up page: an entry from the Colonial Office List with buttons for tagging positions, places and years">
+  <img class="shot" src="images/pr-annotate.webp" alt="The mark-up page: the printed entry for Guggisberg from the 1930 Colonial Office List beside its OCR text, with buttons for tagging birth year, education, positions, places and years">
   <p class="shotcap">The mark-up page. It runs in the browser; nothing is sent anywhere.</p>
   <img class="qr" src="images/pr-qr-annotate.svg" alt="QR code for the mark-up exercise">
   <p class="qrcap">Or scan this with a phone.</p>
@@ -503,26 +503,30 @@ html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidde
 </section>
 <section class="slide" id="pr-ex-answer">
   <style>
-    #pr-ex-answer .quote { position: absolute; left: 96px; top: 160px; width: 1090px; }
-    #pr-ex-answer .pr-raw { font-size: 20px; }
-    #pr-ex-answer .grid { position: absolute; left: 96px; top: 300px; width: 1090px; display: grid; grid-template-columns: 300px 230px 360px 160px; column-gap: 16px; row-gap: 18px; font-size: 21px; line-height: 1.35; }
+    #pr-ex-answer .grid { position: absolute; left: 96px; top: 176px; width: 700px; display: grid; grid-template-columns: 250px 230px 200px; column-gap: 10px; row-gap: 14px; font-size: 21px; line-height: 1.35; }
     #pr-ex-answer .grid .h { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--second); }
     #pr-ex-answer .grid .m { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 19px; }
-    #pr-ex-answer .note { top: 516px; }
+    #pr-ex-answer .grid .bad { color: var(--error); text-decoration: line-through 2px var(--error); }
+    #pr-ex-answer .grid .good { color: var(--fixed); font-weight: 700; }
+    #pr-ex-answer .scan { position: absolute; left: 836px; top: 168px; width: 352px; border: 1px solid var(--rule); background: #fff; }
+    #pr-ex-answer .scancap { position: absolute; left: 836px; top: 492px; width: 352px; font-size: 14px; line-height: 1.35; color: var(--second); }
+    #pr-ex-answer .note { top: 500px; width: 720px; }
   </style>
   <p class="label">Page to record · Exercise 1</p>
-  <h2>Balmer: the last two positions</h2>
-  <div class="quote">
-    <p class="pr-raw">… ch. acctnt., Kenya-Uganda-Tanganyika post and tel. service, 1933; senr. dep. P.M.G., <b>do.</b>, 1935.</p>
-  </div>
+  <h2>Guggisberg: the page settles two figures</h2>
   <div class="grid">
-    <span class="h">Printed clause</span><span class="h">Position</span><span class="h">Place</span><span class="h">Year</span>
-    <span class="m">ch. acctnt., … 1933</span><span>chief accountant</span><span>Kenya-Uganda-Tanganyika post and telegraph service</span><span>1933</span>
-    <span class="m">senr. dep. P.M.G., do., 1935</span><span>senior deputy postmaster general</span><span><b>the same service</b>, from “do.”</span><span>1935</span>
+    <span class="h">Field</span><span class="h">OCR text</span><span class="h">Printed page</span>
+    <span>birth year</span><span class="m">B. 1869</span><span>1869</span>
+    <span>education</span><span class="m">R. M. Academy, Woolwich, 1886</span><span>the same</span>
+    <span>governor, Gold Coast</span><span class="m">24th Sept., 1919</span><span>the same</span>
+    <span>governor, British Guiana</span><span class="m"><span class="err">✗</span> <span class="bad">1923</span></span><span class="good">✓ 1928</span>
+    <span>division, 1916</span><span class="m"><span class="err">✗</span> <span class="bad">68th Div.</span></span><span class="good">✓ 66th Div.</span>
   </div>
+  <img class="scan" src="images/pr-gug-1930.webp" alt="Guggisberg's printed entry in the 1930 Colonial Office List. The last line reads Br. Guiana, 1928; resigned, 1929.">
+  <p class="scancap">Colonial Office List 1930, p. 692. Scan digitised by Google, from the Internet Archive.</p>
   <div class="note">
-    <p><b>“do.”</b> is ditto: the place carries over from the clause before.</p>
-    <p>Record that as a decision, in the record itself: the place is flagged as inherited, with the reason, so anyone can see it was inferred and not printed.</p>
+    <p>The record took both misreadings from the OCR. The 1929 List and Wikidata also say 1928.</p>
+    <p>The List never says he was Canadian. Wikidata does: born in Cambridge, Ontario, which was Galt in 1869.</p>
   </div>
   <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="4" fill="var(--neutral)"/><circle cx="42" cy="10" r="6" fill="var(--accent)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="4" fill="var(--neutral)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Page to record</text></svg>
 </section>

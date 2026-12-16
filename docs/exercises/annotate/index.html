@@ -32,7 +32,7 @@
 <body>
 <p class="event">Exercise 1 · Government Information Days · 16 December 2026</p>
 <h1>Mark up an entry</h1>
-<p class="lede">Start with <b>Balmer (entry 2)</b>: tag his last two positions, their places and their years. Then press <b>Compare with the pipeline</b>. The other entries are for further practice.</p>
+<p class="lede">Start with <b>Guggisberg (entry 1)</b>: tag his birth year, his education, and his two governorships with their places and years. Then read the printed page beside the text: two figures in the OCR text differ from it. Then press <b>Compare with the pipeline</b>. The other entries are for further practice.</p>
 <p class="chat"><b>In the Zoom chat:</b> press <b>Copy for chat</b> and paste the line it gives you.</p>
 
 <div class="row">
@@ -88,7 +88,7 @@
 </div>
 
 <script>
-let data=null, bios=[], cur=1, tag='position', spans=[], anchor=null, sources={};
+let data=null, bios=[], cur=0, tag='position', spans=[], anchor=null, sources={};
 const savedSpans = new Map();
 const copy = x => JSON.parse(JSON.stringify(x));
 const TAGS=['name','birth','education','honour','position','place','year','terminal'];

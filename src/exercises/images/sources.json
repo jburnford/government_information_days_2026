@@ -117,5 +117,22 @@
    3199,
    4997
   ]
+ },
+ "col1930-p986b8": {
+  "edition": 1930,
+  "page_index": 986,
+  "block": 8,
+  "printed_page": "692",
+  "image": "images/col1930-p986b8.webp",
+  "ia_id": "colonial-office-list-1930",
+  "ia_page": "https://archive.org/details/colonial-office-list-1930/page/n986/mode/1up",
+  "size": [
+   469,
+   417
+  ],
+  "page_px": [
+   1042,
+   1655
+  ]
  }
 }
