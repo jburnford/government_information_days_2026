@@ -66,11 +66,10 @@
 | 47 | 69–70 | `cu-century` | A century of customs ledgers |
 | 48 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, every fifth year 1810–1895 (reach, not value) |
 | | | **7. Canada78** (`slides_canada78.html`) | |
-| 49 | 71.5–73 | `c78-build` | Canada's government record, built the same way |
-| 50 | 73–74.5 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
-| 51 | 74.5–75.5 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 52 | 75.5–78 | `c78-lists` | What this work is built on |
-| 53 | 78–90 | `closing` | Questions |
+| 49 | 71.5–73.5 | `c78-build` | Canada's government record, built the same way |
+| 50 | 73.5–75 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 51 | 75–78 | `c78-lists` | What this work is built on |
+| 52 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 

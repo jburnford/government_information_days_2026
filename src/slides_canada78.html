@@ -14,14 +14,6 @@
 <section class="slide" id="c78-build">
   <style>
     #c78-build .stat { font-size: 16px; fill: var(--second); }
-    #c78-iiif .labels { position: absolute; left: 96px; top: 170px; width: 430px; margin: 0; padding: 6px 0 6px 24px; border-left: 4px solid var(--blue-line); font: 23px/1.75 "Atkinson Mono", ui-monospace, monospace; color: var(--body); }
-    #c78-iiif .labels cite { display: block; margin-top: 10px; font: 16px/1.35 "Atkinson Next", Arial, sans-serif; color: var(--second); font-style: normal; }
-    #c78-iiif .reads { position: absolute; left: 640px; top: 170px; width: 540px; margin: 0; padding: 6px 0; font-size: 23px; line-height: 1.75; color: var(--body); }
-    #c78-iiif .reads b { color: var(--title); }
-    #c78-iiif .nums { position: absolute; left: 96px; top: 470px; width: 1090px; display: flex; gap: 56px; }
-    #c78-iiif .nums div { flex: 1; }
-    #c78-iiif .nums strong { display: block; font-size: 40px; color: var(--accent); line-height: 1.1; }
-    #c78-iiif .nums span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.35; color: var(--body); }
     #c78-lists { }
     #c78-lists .col { position: absolute; top: 176px; width: 500px; }
     #c78-lists .col h3 { margin: 0 0 18px; font-size: 24px; color: var(--accent); }
@@ -56,28 +48,10 @@
     <p>The same base, read into Canada’s own government publications. Most of it is still being built.</p>
   </div>
   <aside class="notes">
-    <p>71.5–73. Canada78 is where all of this comes home: a build on the same base for Canada's government record. It is work in progress, and it will change as the Ceylon and Global Ghost Acres methods are applied to it.</p>
+    <p>71.5–73.5. Canada78 is where all of this comes home: a build on the same base for Canada's government record. It is work in progress, and it will change as the Ceylon and Global Ghost Acres methods are applied to it.</p>
     <p>The base: Imperial Careers, and HGIS Canada, the census knowledge graph (jimclifford.ca/hgiscanada): about 13,000 persistent census subdivisions, 1.4 million census measurements, 1851–1921, with Wikidata QIDs and minted URIs.</p>
     <p>On it: the Dominion Sessional Papers, Canadiana series oocihm.9_08052, 372 bound volumes, sessions 1 to 34, about 298,000 pages. OCR is done and catalogued into volumes, sessions, papers and segments, with 22 series followed across sessions; the linking passes (names, then grounding, then CIDOC-CRM) are designed, not built. The Canadian Trade and Navigation tables: 17 volumes staged, table reading not started; the UK side, 1866–1900, is done. The Indian Affairs annual reports: 51 volumes, 1880–1930, OCR'd; their officers are linked to LINCS person URIs. That material stays as data only (next slides but one).</p>
     <p>Sources: ~/Canada50/DESIGN.md, corpus inventory.</p>
-  </aside>
-</section>
-
-<!-- 45. Canadiana's page labels -->
-<section class="slide" id="c78-iiif">
-  <p class="label">Canada78, work in progress</p>
-  <h2>Canadiana’s page labels found papers our OCR missed</h2>
-  <p class="labels">p. 9-78<br>p. 1-R-167<br>p. 11-iv<br>table of contents (p. 7)<cite>Canvas labels in Canadiana’s IIIF manifests, series oocihm.9_08052</cite></p>
-  <p class="reads"><b>Paper 9,</b> printed page 78<br><b>Paper 1, Part R,</b> page 167 (Auditor General, 1900)<br><b>Paper 11,</b> front matter, page iv<br><b>The volume’s</b> table of contents</p>
-  <div class="nums">
-    <div><strong>84%</strong><span>of page images carry a paper number (median per volume)</span></div>
-    <div><strong>412</strong><span>paper ranges Canadiana labels that our OCR-based cut never extracted</span></div>
-    <div><strong>21 pages</strong><span>median error of our cuts made by matching titles</span></div>
-  </div>
-  <aside class="notes">
-    <p>73–74.5. The best example I have of why your work matters to a project like this. Our first cut of the Sessional Papers into individual papers worked from the OCR text, and the OCR had no page breaks, so page numbers were interpolated.</p>
-    <p>Canadiana's IIIF manifests already label every page image with its paper: "p. 9-78" is sessional paper 9, printed page 78. That is a page-exact backbone from the library's own cataloguing, independent of anyone's OCR. Measured against it: papers we cut by printed number agree within about 3 pages; cuts made by matching titles are off by a median of 21 pages; and 412 paper ranges that Canadiana labels were never extracted at all (1,723 labelled ranges against our 2,157 papers).</p>
-    <p>Measured on the 235-volume ingest and all 372 cached manifests, 4 October 2026. Some volumes, mostly the 1888–1890 returns, carry few or no labels. Source: ~/Canada50/docs/SESSIONAL_PARSING.md, addendum of 4 October 2026. Thank Canadiana and CRKN for this cataloguing.</p>
   </aside>
 </section>
 
@@ -97,7 +71,7 @@
     <circle class="st" cx="1150" cy="450" r="8"/><text class="stn" x="1130" y="428" text-anchor="end">Canadian against UK trade tables</text><text class="yr" x="1130" y="484" text-anchor="end">the same trade, recorded at both ends</text>
   </svg>
   <aside class="notes">
-    <p>74.5–75.5. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
+    <p>73.5–75. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
     <p>From the customs ledgers: two independent readings of two documents check each other, and the page image settles disagreements. In Canada, the Trade and Navigation tables recorded at Canadian ports against the UK's own trade tables for the same years. That part is planned, not built: the Canadian tables are staged but not yet read.</p>
   </aside>
 </section>
@@ -129,7 +103,7 @@
     </ul>
   </div>
   <aside class="notes">
-    <p>75.5–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; the 2016 project used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
+    <p>75–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; the 2016 project used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
     <p>What helps most, in order: a stable identifier for every page image (IIIF manifests did more for the Sessional Papers than any model); bulk download of images and text; clear rights statements; and good edition, volume and paper metadata. Question for the chat: which collections of yours would you like to see read this way?</p>
     <p>To open the questions if the chat is quiet: which item in "what helps most" is already true at your institution, and which is hardest to get funded?</p>
   </aside>
