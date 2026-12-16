@@ -69,9 +69,8 @@
 | 49 | 71.5–73 | `c78-build` | Canada's government record, built the same way |
 | 50 | 73–74.5 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
 | 51 | 74.5–75.5 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 52 | 75.5–76.5 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
-| 53 | 76.5–78 | `c78-lists` | What this work is built on |
-| 54 | 78–90 | `closing` | Questions |
+| 52 | 75.5–78 | `c78-lists` | What this work is built on |
+| 53 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 
