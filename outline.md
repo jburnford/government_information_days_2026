@@ -55,9 +55,9 @@
 | 37 | 54–55 | `sb-base` | A base world for others to build on |
 | 38 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
 | 39 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
-| 40 | 57–58 | `sb-inwood` | Eight minutes from question to source |
-| 41 | 58.5–60 | `sb-wlo` ★ | Crown claims moved north after 1910 |
-| 42 | 60–62 | `sb-growth` ★ | Each source adds people and institutions to the base |
+| 40 | 57–59 | `sb-growth` ★ | Each source adds people and institutions to the base |
+| 41 | 59–60.5 | `sb-inwood` | Eight minutes from question to source |
+| 42 | 60.5–62 | `sb-wlo` ★ | Crown claims moved north after 1910 |
 | | | **6. Handwriting** (`slides_ledgers.html`) | |
 | 43 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
 | 44 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
