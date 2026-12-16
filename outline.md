@@ -64,7 +64,7 @@
 | 45 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
 | 46 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
 | 47 | 69–70 | `cu-century` | A century of customs ledgers |
-| 48 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, 1809–1899 (reach, not value) |
+| 48 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, every fifth year 1810–1895 (reach, not value) |
 | | | **7. Canada78** (`slides_canada78.html`) | |
 | 49 | 71.5–73 | `c78-build` | Canada's government record, built the same way |
 | 50 | 73–74.5 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |

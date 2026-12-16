@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Animated MP4: every place the CUST 4 import ledgers name, year by year, 1809-1899 (work in progress).
+"""Animated MP4: every place the CUST 4 import ledgers name, every fifth year, 1810-1895 (work in progress).
 
 This shows reach, not size. A line from a place to London means the ledger for that year names the place as
 an origin of goods imported into Britain. It says nothing about how much came from there: the values are not
@@ -13,8 +13,8 @@ joined to its place in cust4_origins.tsv (Wikidata item and coordinate); origins
 or 'unresolved' (for example "United Kingdom", "Prize Goods", "Ports within the Mediterranean") are left out.
 A place is one point, so a line shows who is named, not the sea route.
 
-Years: every year read so far, in order; years not yet read are skipped. 1841, 1847, 1867 and 1887 are only partly
-transcribed (curated_cust4_ledger_files.tsv), so some countries are missing in those years; the panel says so.
+Years: every fifth year, 1810 to 1895 (all eighteen are read, and none is one of the partly transcribed years
+1841, 1847, 1867 and 1887 listed in curated_cust4_ledger_files.tsv; the panel would say so if one were).
 
 Usage: python3 build_cust4_reach_video.py [--frames-dir DIR] [--still SECONDS]
 """
@@ -25,6 +25,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 SRC = HERE.parent
 CUST4 = pathlib.Path('/home/jic823/spark-drive-archive/layer2_llm/cust4')
 PARTIAL = {1841, 1847, 1867, 1887}
+STEP_YEARS = list(range(1810, 1896, 5))
 LONDON = [51.507, -0.128]
 
 ap = argparse.ArgumentParser()
@@ -52,7 +53,9 @@ for r in csv.DictReader(gzip.open(CUST4 / 'cust4_observations.tsv.gz', 'rt'), de
     named[y].add(o['place_id'])
     meta[o['place_id']] = (o['place_label'], float(o['lat']), float(o['lon']))
 
-YEARS = sorted(named)
+assert all(y in named for y in STEP_YEARS), [y for y in STEP_YEARS if y not in named]
+YEARS = STEP_YEARS
+meta = {p: m for p, m in meta.items() if any(p in named[y] for y in YEARS)}
 print(f'{len(YEARS)} years, {YEARS[0]}-{YEARS[-1]}; {len(meta)} places')
 print('entry lines by link:', dict(lines), '; unmatched lines:', sum(unmatched.values()))
 print('places by year:', {y: len(named[y]) for y in YEARS})
@@ -83,12 +86,12 @@ HTML = r"""<!DOCTYPE html><html><head><meta charset="utf-8">
  #credit{position:absolute;z-index:1000;top:14px;right:16px;color:#8493a5;font-size:12px;text-align:right;line-height:1.4}
  .leaflet-control-attribution{display:none}
 </style></head><body>
-<div id="hud"><h1>Britain's Imports, 1809&ndash;1899</h1>
- <p>Every place the customs ledgers name as a source of goods imported into Britain, year by year.
+<div id="hud"><h1>Britain's Imports, 1810&ndash;1895</h1>
+ <p>Every place the customs ledgers name as a source of goods imported into Britain, every fifth year.
  A line means the place is named that year; it does not show how much came from it.</p></div>
 <div id="panel"><div class="y" id="yr"></div><div class="n" id="nn"></div><div class="part" id="pt"></div></div>
 <div id="credit">The National Archives, CUST 4 import ledgers, read by Gemini Neon &middot; a place is one point, not a route<br>
- years not yet read are skipped &middot; work in progress &middot; Basemap &copy; Esri</div>
+ every fifth year shown &middot; work in progress &middot; Basemap &copy; Esri</div>
 <div id="map"></div><canvas id="cv"></canvas>
 <script>
 const P=__PLACES__, YEARS=__YEARS__, PARTIAL=__PARTIAL__, HUB=__HUB__, W=1280, H=720;
@@ -140,7 +143,7 @@ anim.write_text(html)
 
 from playwright.sync_api import sync_playwright
 FPS = 24
-HOLD, MOVE, INTRO, OUTRO = 0.9, 0.5, 1.5, 4.0          # seconds per year held, per transition
+HOLD, MOVE, INTRO, OUTRO = 1.6, 0.8, 1.5, 4.0          # seconds per year held, per transition
 
 
 def yf_at(sec):
