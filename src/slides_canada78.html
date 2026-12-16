@@ -48,10 +48,104 @@
     <p>The same base, read into Canada’s own government publications. Most of it is still being built.</p>
   </div>
   <aside class="notes">
-    <p>71.5–73.5. Canada78 is where all of this comes home: a build on the same base for Canada's government record. It is work in progress, and it will change as the Ceylon and Global Ghost Acres methods are applied to it.</p>
+    <p>71.5–72.5. Canada78 is where all of this comes home: a build on the same base for Canada's government record. It is work in progress, and it will change as the Ceylon and Global Ghost Acres methods are applied to it.</p>
     <p>The base: Imperial Careers, and HGIS Canada, the census knowledge graph (jimclifford.ca/hgiscanada): about 13,000 persistent census subdivisions, 1.4 million census measurements, 1851–1921, with Wikidata QIDs and minted URIs.</p>
     <p>On it: the Dominion Sessional Papers, Canadiana series oocihm.9_08052, 372 bound volumes, sessions 1 to 34, about 298,000 pages. OCR is done and catalogued into volumes, sessions, papers and segments, with 22 series followed across sessions; the linking passes (names, then grounding, then CIDOC-CRM) are designed, not built. The Canadian Trade and Navigation tables: 17 volumes staged, table reading not started; the UK side, 1866–1900, is done. The Indian Affairs annual reports: 51 volumes, 1880–1930, OCR'd; their officers are linked to LINCS person URIs. That material stays as data only (next slides but one).</p>
     <p>Sources: ~/Canada50/DESIGN.md, corpus inventory.</p>
+  </aside>
+</section>
+
+<!-- Quinine: the promise of joining the sources (from the SSHA 2026 deck, q1-q3) -->
+<section class="slide" id="c78-quinine">
+  <p class="label">Canada78, the next stage</p>
+  <h2>Quinine: from Ceylon’s hills to Canada</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="One line with four stations: Ceylon's estates, London bark sales, the Stratford works, Canada. It carries cinchona bark as far as Stratford and quinine after it. Beneath each station is the source that records it: Ceylon Blue Books, British trade tables, The Tropical Agriculturist, and the Canadian trade tables and Sessional Papers.">
+    <path class="line" stroke="var(--bark)" d="M170 330 H1090"/>
+    <text class="ln" x="320" y="312" text-anchor="middle" fill="var(--bark)">cinchona bark</text>
+    <text class="ln" x="630" y="312" text-anchor="middle" fill="var(--bark)">cinchona bark</text>
+    <text class="ln" x="935" y="312" text-anchor="middle" fill="var(--bark)">quinine</text>
+    <circle class="st" cx="170" cy="330" r="8"/><text class="stn" x="170" y="268" text-anchor="middle">Ceylon’s estates</text>
+    <circle class="st" cx="480" cy="330" r="8"/><text class="stn" x="480" y="268" text-anchor="middle">London bark sales</text>
+    <circle class="st" cx="780" cy="330" r="8"/><text class="stn" x="780" y="268" text-anchor="middle">Stratford works</text>
+    <circle class="st" cx="1090" cy="330" r="8"/><text class="stn" x="1090" y="268" text-anchor="middle">Canada</text>
+  </svg>
+  <p class="src" style="left:50px"><b>Blue Books</b>bark exported, by destination</p>
+  <p class="src" style="left:360px"><b>British trade tables</b>bark landed from Ceylon</p>
+  <p class="src" style="left:660px"><b>The Tropical Agriculturist</b>Howards &amp; Sons, “principal buyer”</p>
+  <p class="src" style="left:970px"><b>Canadian trade tables</b>quinine imported<br><b style="margin-top:10px">Sessional Papers</b>the militia buys “Howard’s quinine”, 1899</p>
+  <div class="note" style="top:566px"><p>No single source records this line. It appears when they are joined.</p></div>
+  <aside class="notes">
+    <p>72.5–73.5. What Canada78 promises, shown on one commodity from my Ceylon work. Cinchona bark, the raw material of quinine (the malaria drug), grown on Ceylon's estates, sold at the London bark sales, made into quinine by Howards &amp; Sons at their Stratford works, and imported into Canada. No single source records that line. It appears only when five are joined, from three governments and one planters' journal: the Ceylon Blue Books (bark exported, by destination), the UK Annual Statements of trade (bark landed from Ceylon; printed as "Bark, Peruvian"), The Tropical Agriculturist (Howards &amp; Sons as the "principal buyer" at the London sales), the Canadian Tables of Trade and Navigation (quinine imported) and, at the far end, the Sessional Papers.</p>
+    <p>The last one is the Canada78 find: the Auditor General's report for 1898–99 (Sessional Paper no. 1, 1900, Militia and Defence accounts) lists the militia's medical purchases line by line, among them "Howard's quinine, 5 oz., $4" (W. H. Medley) and "Howard's quinine, 2 oz., $1.40" (J. B. McLeod). The brand name carries the chain from a London works to a Canadian militia surgeon. Nobody would think to index an Auditor General's report for quinine; once it is read and joined, it answers the question.</p>
+    <p>Sources: sessional_papers/structured/papers/1900/1900_1/1900_1.md; the rest as on the next two slides and in the SSHA 2026 deck.</p>
+  </aside>
+</section>
+
+<section class="slide" id="c78-bark">
+  <p class="label">Canada78, the next stage</p>
+  <h2>Ceylon flooded London with bark</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Bars for cinchona bark landed in Britain from Ceylon each year from 1880 to 1900: about 10,000 hundredweight in 1880, about 115,000 at the peak in 1886, and under 10,000 again by the late 1890s.">
+    <path d="M106 510 H1174" stroke="var(--neutral)" stroke-width="2"/>
+    <rect x="115" y="487" width="30" height="23" rx="3" fill="var(--bark)"/>
+    <rect x="166" y="493" width="30" height="17" rx="3" fill="var(--bark)"/>
+    <rect x="217" y="458" width="30" height="52" rx="3" fill="var(--bark)"/>
+    <rect x="268" y="402" width="30" height="108" rx="3" fill="var(--bark)"/>
+    <rect x="319" y="333" width="30" height="177" rx="3" fill="var(--bark)"/>
+    <rect x="370" y="269" width="30" height="241" rx="3" fill="var(--bark)"/>
+    <rect x="421" y="250" width="30" height="260" rx="3" fill="var(--bark)"/>
+    <rect x="472" y="272" width="30" height="238" rx="3" fill="var(--bark)"/>
+    <rect x="523" y="273" width="30" height="237" rx="3" fill="var(--bark)"/>
+    <rect x="574" y="327" width="30" height="183" rx="3" fill="var(--bark)"/>
+    <rect x="625" y="346" width="30" height="164" rx="3" fill="var(--bark)"/>
+    <rect x="676" y="402" width="30" height="108" rx="3" fill="var(--bark)"/>
+    <rect x="727" y="380" width="30" height="130" rx="3" fill="var(--bark)"/>
+    <rect x="778" y="442" width="30" height="68" rx="3" fill="var(--bark)"/>
+    <rect x="829" y="458" width="30" height="52" rx="3" fill="var(--bark)"/>
+    <rect x="880" y="491" width="30" height="19" rx="3" fill="var(--bark)"/>
+    <rect x="931" y="482" width="30" height="28" rx="3" fill="var(--bark)"/>
+    <rect x="982" y="500" width="30" height="10" rx="3" fill="var(--bark)"/>
+    <rect x="1033" y="497" width="30" height="13" rx="3" fill="var(--bark)"/>
+    <rect x="1084" y="492" width="30" height="18" rx="3" fill="var(--bark)"/>
+    <rect x="1135" y="492" width="30" height="18" rx="3" fill="var(--bark)"/>
+    <text class="yr" x="130" y="538" text-anchor="middle" style="font-size:18px">1880</text>
+    <text class="yr" x="385" y="538" text-anchor="middle" style="font-size:18px">1885</text>
+    <text class="yr" x="640" y="538" text-anchor="middle" style="font-size:18px">1890</text>
+    <text class="yr" x="895" y="538" text-anchor="middle" style="font-size:18px">1895</text>
+    <text class="yr" x="1150" y="538" text-anchor="middle" style="font-size:18px">1900</text>
+    <text class="stn" x="115" y="444">about 10,000</text>
+    <text class="stn" x="436" y="236" text-anchor="middle">about 115,000 cwt in 1886</text>
+    <text class="stn" x="1165" y="470" text-anchor="end">under 10,000 again</text>
+  </svg>
+  <div class="note" style="top:566px"><p>By 1885 Ceylon sent more than four-fifths of the bark landed in Britain. Then the price collapsed and the planters turned to tea.</p></div>
+  <aside class="notes">
+    <p>73.5–74. Cinchona bark landed in Britain from Ceylon, 1880–1900, from the UK Annual Statements of trade: 10,179 cwt in 1880, 114,932 at the peak in 1886, 4,400 to 8,150 a year in the late 1890s. In 1885 Ceylon sent 106,375 of about 128,000 cwt landed from all countries (83%; the rest mostly Madras, Peru, Colombia and Ecuador). The planters had turned to cinchona after coffee leaf disease; when bark prices collapsed they turned again, to tea.</p>
+    <p>Figures are extracted readings, shown rounded; the 1885 unit value is missing. Sources: ceylon/quinine_chain/quinine_chain_data.tsv, from sri_lanka_history/spine/trade_articles/uk_reread/uk_series.tsv; the 1885 shares from uk_trade_db/exports/_country_year_final.csv.</p>
+  </aside>
+</section>
+
+<section class="slide" id="c78-cheap">
+  <p class="label">Canada78, the next stage</p>
+  <h2>And quinine became cheap in Canada</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Two lines from 1880 to 1900, each starting at 100: the value of Ceylon bark in London and the value of quinine entering Canada. Both fall by four-fifths or more within ten years and stay low.">
+    <path d="M106 510 H1174" stroke="var(--neutral)" stroke-width="2"/>
+    <path d="M106 240 H1174" stroke="var(--rule)" stroke-width="2" stroke-dasharray="2 8"/>
+    <text class="yr" x="100" y="230" style="font-size:16px">1880 level</text>
+    <path class="line" stroke="var(--bark)" stroke-width="5" d="M130 240 L181 246 L232 268 L283 296 L334 350 M436 404 L487 422 L538 437 L589 446 L640 455 L691 467 L742 468 L793 474 L844 477 L895 478 L946 472 L997 449 L1048 472 L1099 472 L1150 465"/>
+    <path class="line" stroke="var(--ring)" stroke-width="5" d="M130 240 L181 262 L232 337 L283 336 L334 363 L385 411 L436 435 L487 453 L538 462 L589 476 L640 478 L691 482 L742 487 L793 488 L844 486 M946 482 L997 491 L1048 488 L1099 484"/>
+    <text class="yr" x="130" y="538" text-anchor="middle" style="font-size:18px">1880</text>
+    <text class="yr" x="385" y="538" text-anchor="middle" style="font-size:18px">1885</text>
+    <text class="yr" x="640" y="538" text-anchor="middle" style="font-size:18px">1890</text>
+    <text class="yr" x="895" y="538" text-anchor="middle" style="font-size:18px">1895</text>
+    <text class="yr" x="1150" y="538" text-anchor="middle" style="font-size:18px">1900</text>
+    <text class="ln" x="350" y="337" fill="var(--bark)">bark in London</text>
+    <text class="ln" x="181" y="474" fill="var(--ring)">quinine entering Canada</text>
+    <text class="stn" x="793" y="386" style="font-size:24px">down by four-fifths or more</text>
+    <text class="yr" x="793" y="412" style="font-size:18px">in ten years, on both sides of the Atlantic</text>
+  </svg>
+  <div class="note" style="top:566px"><p>Canada took nine times as much quinine in 1890 as in 1880, for about the same money.</p></div>
+  <aside class="notes">
+    <p>74–75. The two ends of the chain on one scale, each indexed to 1880: the declared value per hundredweight of Ceylon bark in London (£12.52 in 1880, £2.53 in 1890) and the value per ounce of quinine entering Canada ($2.86 in 1880, $0.34 in 1890). Canada took 11,296 oz in 1880 for about $32,300, and 98,892 oz in 1890 for about $33,700: nearly nine times as much for about the same money. Gaps are years with no usable figure (1885 bark; 1895 and 1900 quinine), not zeros.</p>
+    <p>This is the promise of Canada78: the Canadian tables read against the UK tables, with the Sessional Papers beside them, so a question about a medicine can be followed across three governments' publications. The Canadian figures are plain sums of extracted rows and have not been checked against the pages; the slide states the trend, not exact values. Sources: ceylon/quinine_chain/quinine_chain_data.tsv, from uk_trade_db/exports/canada_imports_article_country_year.csv.</p>
   </aside>
 </section>
 
@@ -71,7 +165,7 @@
     <circle class="st" cx="1150" cy="450" r="8"/><text class="stn" x="1130" y="428" text-anchor="end">Canadian against UK trade tables</text><text class="yr" x="1130" y="484" text-anchor="end">the same trade, recorded at both ends</text>
   </svg>
   <aside class="notes">
-    <p>73.5–75. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
+    <p>75–76. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
     <p>From the customs ledgers: two independent readings of two documents check each other, and the page image settles disagreements. In Canada, the Trade and Navigation tables recorded at Canadian ports against the UK's own trade tables for the same years. That part is planned, not built: the Canadian tables are staged but not yet read.</p>
   </aside>
 </section>
@@ -103,7 +197,7 @@
     </ul>
   </div>
   <aside class="notes">
-    <p>75–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; the 2016 project used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
+    <p>76–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; the 2016 project used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
     <p>What helps most, in order: a stable identifier for every page image (IIIF manifests did more for the Sessional Papers than any model); bulk download of images and text; clear rights statements; and good edition, volume and paper metadata. Question for the chat: which collections of yours would you like to see read this way?</p>
     <p>To open the questions if the chat is quiet: which item in "what helps most" is already true at your institution, and which is hardest to get funded?</p>
   </aside>
