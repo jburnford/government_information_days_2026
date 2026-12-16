@@ -25,7 +25,8 @@ html, body { margin: 0; background: #888; }
          font-family: "Atkinson Next", "Atkinson Hyperlegible", Arial, sans-serif; color: var(--body); }
 .label { position: absolute; left: 96px; top: 54px; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--second); }
 h2 { position: absolute; left: 96px; top: 82px; margin: 0; font-size: 42px; line-height: 1.15; font-weight: 700; color: var(--title); letter-spacing: -0.01em; }
-svg.map { position: absolute; left: 0; top: 0; }
+svg.map { position: absolute; left: 0; top: 0; pointer-events: none; }
+svg.map a { pointer-events: auto; }
 .line { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .st { fill: var(--station); stroke: var(--ring); stroke-width: 3; }
 .stn { font-size: 19px; font-weight: 700; fill: var(--title); }
