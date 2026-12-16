@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Page Image to Open Data</title>
+<!-- Written by src/build_deck.py from the slide files in src/; edit those, not this. 2 slides. -->
+<style>
+@font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; }
+@font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; }
+:root {
+  --ground: #FDFCF9; --title: #22272B; --body: #404040; --second: #5C6166; --accent: #1F5F96; --rule: #D9D5CB;
+  --career: #1F5F96; --iol: #1B7360; --neutral: #8C8880;
+  --tea: #2F8F4A; --bark: #A8462A; --rubber: #7B4FC4; --rice: #C99700; --coconut: #C2600A;
+  --station: #FDFCF9; --ring: #22272B;
+}
+html.dark {
+  --ground: #1C1B19; --title: #E8DFCB; --body: #C4C3C0; --second: #9A9790; --accent: #6699D3; --rule: #3A3935;
+  --career: #6699D3; --iol: #4FAA90; --neutral: #77746D;
+  --tea: #6DBF7B; --bark: #DC7559; --rubber: #B195F0; --rice: #E0B93A; --coconut: #F0A050;
+  --station: #1C1B19; --ring: #E8DFCB;
+}
+html, body { margin: 0; background: #888; }
+.slide { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--ground); margin: 0 0 24px;
+         font-family: "Atkinson Next", "Atkinson Hyperlegible", Arial, sans-serif; color: var(--body); }
+.label { position: absolute; left: 96px; top: 54px; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--second); }
+h2 { position: absolute; left: 96px; top: 82px; margin: 0; font-size: 42px; line-height: 1.15; font-weight: 700; color: var(--title); letter-spacing: -0.01em; }
+svg.map { position: absolute; left: 0; top: 0; }
+.line { fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.st { fill: var(--station); stroke: var(--ring); stroke-width: 3; }
+.stn { font-size: 19px; font-weight: 700; fill: var(--title); }
+.yr { font-size: 16px; fill: var(--second); }
+.ln { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.big { font-size: 36px; font-weight: 700; fill: var(--accent); }
+.cap { font-size: 16px; color: var(--second); }
+p { margin: 0; }
+.where { position: absolute; left: 96px; bottom: 26px; }
+.where text { font-size: 14px; fill: var(--second); }
+/* slide 2 */
+.page { position: absolute; left: 96px; top: 168px; height: 452px; border: 1px solid var(--rule); }
+.pagecap { position: absolute; left: 96px; top: 630px; width: 600px; font-size: 15px; line-height: 1.35; color: var(--second); }
+.side { position: absolute; left: 748px; top: 196px; width: 430px; font-size: 26px; line-height: 1.35; }
+.side p + p { margin-top: 28px; }
+.side b { color: var(--accent); }
+/* slide 3 */
+.video { background: #15161a; }
+.video video, .video img { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; object-fit: contain; }
+.entry { position: absolute; left: 96px; top: 176px; width: 1010px; margin: 0; padding: 4px 0 4px 26px; border-left: 4px solid var(--career); font-size: 23px; line-height: 1.45; color: var(--body); }
+.entry cite { display: block; margin-top: 12px; font-style: normal; font-size: 16px; color: var(--second); }
+/* notes */
+.clause { position: absolute; top: 352px; width: 138px; font-size: 15px; line-height: 1.35; color: var(--body); text-align: center; }
+.note { position: absolute; left: 96px; top: 500px; width: 1000px; font-size: 24px; line-height: 1.4; }
+.note p + p { margin-top: 14px; }
+.note .small { font-size: 17px; color: var(--second); }
+/* slide 6 */
+.statement { position: absolute; left: 96px; top: 150px; width: 1010px; font-size: 50px; line-height: 1.18; font-weight: 700; color: var(--title); letter-spacing: -0.01em; }
+
+/* Ceylon scale slides */
+.maps img { position: absolute; top: 148px; height: 452px; border-radius: 4px; }
+.mapcap { position: absolute; top: 610px; font-size: 18px; line-height: 1.35; color: var(--body); }
+.mapcap b { color: var(--accent); }
+.thick { stroke-width: 12; }
+.thin { stroke-width: 5; }
+
+/* the record behind a station */
+.src { position: absolute; top: 366px; width: 240px; margin: 0; font-size: 17px; line-height: 1.35; color: var(--body); text-align: center; }
+.src b { display: block; color: var(--title); margin-bottom: 4px; }
+
+/* network slide: articles, people, places, commodities */
+.ne { fill: none; stroke-width: 0.6; }
+.ne-bot { stroke: var(--neutral); opacity: 0.16; }
+.ne-person { stroke: var(--career); opacity: 0.13; }
+.ne-place { stroke: var(--iol); opacity: 0.09; }
+.ne-commodity { stroke: var(--coconut); opacity: 0.09; }
+.na { fill: var(--neutral); opacity: 0.75; }
+.na-both { fill: var(--title); opacity: 0.9; }
+.nn { stroke: var(--ground); stroke-width: 2; }
+.nn-person { fill: var(--career); }
+.nn-place { fill: var(--iol); }
+.nn-commodity { fill: var(--coconut); }
+.nn-bot { fill: var(--ground); stroke: var(--career); stroke-width: 5; }
+.nl { font-size: 14px; font-weight: 700; fill: var(--title); paint-order: stroke; stroke: var(--ground); stroke-width: 3.5px; stroke-linejoin: round; }
+.nl-big { font-size: 21px; }
+.key text { font-size: 15px; fill: var(--body); }
+.clock { font-size: 40px; font-weight: 700; fill: var(--accent); cursor: pointer; }
+@keyframes fresh { 0% { opacity: 0; fill: var(--accent); font-size: 20px; } 15% { opacity: 1; fill: var(--accent); font-size: 20px; } 100% { opacity: 1; fill: var(--title); font-size: 14px; } }
+.nl.fresh { animation: fresh 1.5s ease-out backwards; }
+/* a screenshot of the live atlas */
+.atlas { position: absolute; left: 96px; top: 156px; width: 730px; border: 1px solid var(--rule); border-radius: 4px; }
+
+/* build-up slide: dots of a stage drop in when the stage is shown (anim.js playStages) */
+@keyframes dotin { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.stages.playing circle[data-s] { animation: dotin .45s ease-out backwards; }
+.stages .pile { transition: opacity .8s; }
+.stages.finale .pile { opacity: .14; }
+
+/* ---------- GID 2026 additions ---------- */
+:root { --error: #B03A1E; --fixed: #1B7360; --hl-main: #F6E39A; --hl-main-text: currentColor; --hl-second: #D9E5F3; --blue-line: #7FA7D6; }
+html.dark { --error: #DC7559; --fixed: #4FAA90; --hl-main: #6C5119; --hl-main-text: #E8DFCB; --hl-second: #2C4058; --blue-line: #4D719B; }
+aside.notes { display: none; }
+a { color: inherit; }
+.mono { font-family: "Atkinson Mono", ui-monospace, monospace; }
+@font-face { font-family: "Atkinson Mono"; src: url("fonts/AtkinsonHyperlegibleMono-Regular.woff") format("woff"); font-weight: 400; }
+@font-face { font-family: "Atkinson Mono"; src: url("fonts/AtkinsonHyperlegibleMono-Bold.woff") format("woff"); font-weight: 700; }
+.err { color: var(--error); font-weight: 700; }
+.ok { color: var(--fixed); font-weight: 700; }
+
+/* title slide (the SSHA front slide, unscoped) */
+.title-slide .words { position: absolute; left: 96px; top: 56px; width: 640px; }
+.title-slide .label { position: static; font-size: 20px; margin: 0 0 18px; }
+.title-slide h1 { font-size: 56px; line-height: 1.1; font-weight: 700; color: var(--title); margin: 0 0 18px; letter-spacing: -0.01em; }
+.title-slide .sub { font-size: 25px; line-height: 1.35; color: var(--body); margin: 0 0 26px; }
+.title-slide .who { font-size: 22px; line-height: 1.4; margin: 0; }
+.title-slide .who b { color: var(--accent); }
+.title-slide .who span { color: var(--second); }
+.title-slide .qr { position: absolute; right: 72px; top: 64px; width: 240px; font-size: 16px; color: var(--second); }
+.title-slide .qr img { display: block; width: 200px; height: 200px; margin: 10px 0; padding: 10px; background: #FDFCF9; border-radius: 4px; }
+.hub { font-size: 24px; font-weight: 700; fill: var(--title); }
+
+/* timed animation (CLS motion system) */
+.slide.motion [data-at] { opacity: 0; transition: opacity .6s ease, transform .6s ease; }
+.slide.motion .rise[data-at] { transform: translateY(14px); }
+.slide.motion [data-at].on { opacity: 1; transform: none; }
+.slide.motion .mk[data-at] { opacity: 1; border-radius: 3px; padding: 0 .1em; transition: background-color .5s, color .5s, outline-color .5s; }
+.slide.motion .mk[data-at].on { background: var(--hl-main); color: var(--hl-main-text); }
+.slide.motion .mk.co[data-at].on { background: var(--hl-second); color: inherit; }
+.slide.motion .mk.diff[data-at] { outline: 3px solid transparent; outline-offset: 3px; }
+.slide.motion .mk.diff[data-at].on { background: none; color: inherit; outline-color: var(--error); }
+.slide.motion .strike[data-at] { opacity: 1; transition: color .5s; }
+.slide.motion .strike[data-at].on { color: var(--error); text-decoration: line-through 3px var(--error); }
+.slide.motion .win[data-at] { opacity: 1; transition: color .5s; }
+.slide.motion .win[data-at].on { color: var(--fixed); font-weight: 700; }
+.slide.motion path.draw[data-at] { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.5s ease-in-out; }
+.slide.motion path.draw[data-at].on { stroke-dashoffset: 0; }
+.slide.motion.motion-reset [data-at] { transition: none !important; }
+
+html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; }
+#stage > .slide { position: absolute; left: 0; top: 0; margin: 0; display: none; }
+#stage > .slide.on { display: block; }
+#count { position: fixed; right: 14px; bottom: 10px; font: 14px "Atkinson Next", Arial, sans-serif; color: var(--second); opacity: .7; }
+@media print {
+  html, body { height: auto; overflow: visible; }
+  #stage { position: static; transform: none !important; width: auto; height: auto; }
+  #stage > .slide { position: relative; display: block; break-after: page; }
+  #count { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="slide title-slide" id="title">
+  <div class="words">
+    <p class="label">Government Information Days 2026</p>
+    <h1>From Page Image to Open Data</h1>
+    <p class="sub">Government publications, AI and one historian’s snowball, 2016–2026</p>
+    <p class="who"><b>Jim Clifford</b><br><span>Professor of History, University of Saskatchewan</span></p>
+  </div>
+  <div class="qr">
+    Follow along:
+    <a href="https://jimclifford.ca/government_information_days_2026/?motion"><img src="images/deck-qr.svg" alt="QR code linking to these slides"></a>
+    jimclifford.ca/<br>government_information_days_2026
+  </div>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Route map of the workshop, not a map: positions carry no distance. A grey line from 2016, Parliamentary Papers and Early Canadiana Online, runs to the Colonial Office List, the interchange. From there a green line runs to the Ceylon Blue Books and Gazettes, a purple line to the customs ledgers, and a dotted line to Canada78, in progress.">
+    <path class="line" stroke="var(--neutral)" d="M130 540 H560"/>
+    <path class="line" stroke="var(--career)" d="M560 540 H700"/>
+    <path class="line" stroke="var(--tea)" d="M700 540 L780 460 H1150"/>
+    <path class="line" stroke="var(--rubber)" d="M700 540 H1150"/>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M700 540 L780 620 H1150"/>
+    <circle class="st" cx="130" cy="540" r="8"/><text class="stn" x="130" y="510" text-anchor="middle">2016</text><text class="yr" x="130" y="576" text-anchor="middle">Parliamentary Papers,</text><text class="yr" x="130" y="596" text-anchor="middle">Early Canadiana Online</text>
+    <circle class="st" cx="560" cy="540" r="15" stroke-width="4"/><text class="hub" x="560" y="506" text-anchor="middle">Colonial Office List</text><text class="yr" x="560" y="580" text-anchor="middle">1867–1966</text>
+    <circle class="st" cx="1150" cy="460" r="8"/><text class="stn" x="1150" y="434" text-anchor="end">Ceylon Blue Books and Gazettes</text>
+    <circle class="st" cx="1150" cy="540" r="8"/><text class="stn" x="1150" y="514" text-anchor="end">Customs ledgers, by hand</text>
+    <circle class="st" cx="1150" cy="620" r="8" style="stroke:var(--neutral)"/><text class="stn" x="1150" y="656" text-anchor="end" style="fill:var(--second)">Canada78, in progress</text>
+    <text class="ln" x="880" y="452" fill="var(--tea)">print</text>
+    <text class="ln" x="880" y="532" fill="var(--rubber)">handwriting</text>
+  </svg>
+</section>
+<section class="slide" id="overview">
+  <p class="label">Overview</p>
+  <h2>Ninety minutes in seven sections</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Seven sections as stations on one line: Ten years ago; Page to record, with exercise 1; People and places, with exercise 2; Linked open data; Snowballing, Ceylon; Handwriting, the customs ledgers; Canada78, work in progress.">
+    <path class="line" stroke="var(--career)" d="M96 360 H1184"/>
+    <circle class="st" cx="140" cy="360" r="8"/><text class="stn" x="140" y="326" text-anchor="middle">Ten years ago</text><text class="yr" x="140" y="398" text-anchor="middle">2016, ten million pages</text>
+    <circle class="st" cx="307" cy="360" r="8"/><text class="stn" x="307" y="326" text-anchor="middle">Page to record</text><text class="yr" x="307" y="398" text-anchor="middle">OCR, rules, models</text><text class="ln" x="307" y="428" text-anchor="middle" fill="var(--accent)">exercise 1</text>
+    <circle class="st" cx="473" cy="360" r="8"/><text class="stn" x="473" y="326" text-anchor="middle">People and places</text><text class="yr" x="473" y="398" text-anchor="middle">one person, one place</text><text class="ln" x="473" y="428" text-anchor="middle" fill="var(--accent)">exercise 2</text>
+    <circle class="st" cx="640" cy="360" r="8"/><text class="stn" x="640" y="326" text-anchor="middle">Linked open data</text><text class="yr" x="640" y="398" text-anchor="middle">shared identifiers</text>
+    <circle class="st" cx="807" cy="360" r="8"/><text class="stn" x="807" y="326" text-anchor="middle">Snowballing</text><text class="yr" x="807" y="398" text-anchor="middle">Ceylon’s printed record</text>
+    <circle class="st" cx="973" cy="360" r="8"/><text class="stn" x="973" y="326" text-anchor="middle">Handwriting</text><text class="yr" x="973" y="398" text-anchor="middle">customs ledgers</text>
+    <circle class="st" cx="1140" cy="360" r="8"/><text class="stn" x="1140" y="326" text-anchor="middle">Canada78</text><text class="yr" x="1140" y="398" text-anchor="middle">work in progress</text>
+  </svg>
+  <div class="note" style="top:540px">
+    <p>Questions are welcome in the chat at any point; I’ll take them at the end of each section.</p>
+  </div>
+</section>
+</div>
+<div id="count"></div>
+<script>
+// Reveal over time for a slide whose elements carry data-y (when they appear, as YYYYMM) and whose nodes carry
+// data-c ("YYYYMM:cumulative count,...") and data-r (final radius). Used by the network slide.
+// Early years step month by month so that each label can be seen arriving; later years step a year at a time.
+const STAGGER = 120;                                       // milliseconds between labels that arrive together
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function playYears(root) {
+  const els = [...root.querySelectorAll('[data-y]')], nodes = [...root.querySelectorAll('[data-c]')], clock = root.querySelector('.clock');
+  if (!els.length) return;
+  stopYears(root);
+  const steps = [...new Set(els.map(e => +e.dataset.y))].sort((a, b) => a - b);
+  const monthly = new Set(steps.filter(k => k % 100 !== 12).map(k => Math.floor(k / 100)));
+  nodes.forEach(n => { n._c = n.dataset.c.split(',').map(p => p.split(':').map(Number)); n._r = +n.dataset.r; });
+  let i = -1;
+  function draw() {
+    const t = i < 0 ? 0 : steps[i];
+    let fresh = 0;                                       // labels arriving in this step come in one after another
+    els.forEach(e => {
+      const on = +e.dataset.y <= t, was = e.style.display !== 'none';
+      e.style.display = on ? '' : 'none';
+      if (on && !was && e.classList.contains('nl')) {
+        e.classList.remove('fresh'); void e.getBBox();
+        e.style.animationDelay = (fresh++ * STAGGER) + 'ms'; e.classList.add('fresh');
+      }
+    });
+    nodes.forEach(n => {
+      let c = 0; for (const [k, cc] of n._c) { if (k <= t) c = cc; else break; }
+      const tot = n._c[n._c.length - 1][1];
+      n.setAttribute('r', c ? Math.max(2.5, n._r * Math.sqrt(c / tot)).toFixed(1) : 0);
+    });
+    if (clock) { const y = Math.floor(t / 100); clock.textContent = !t ? '' : (monthly.has(y) ? y + '-' + String(t % 100).padStart(2, '0') : y); }
+    return fresh;
+  }
+  function step() {
+    i++; const fresh = draw();
+    if (i >= steps.length - 1) { root._t = null; return; }
+    const y = Math.floor(steps[i] / 100);
+    const base = monthly.has(y) ? 170 : y < 1905 ? 220 : 70;
+    root._t = setTimeout(step, Math.max(base, fresh * STAGGER + (fresh ? 400 : 0)));   // wait for the new labels to arrive
+  }
+  els.forEach(e => { e.style.display = 'none'; }); draw();
+  root._t = setTimeout(step, 600);
+}
+function stopYears(root) {
+  if (root._t) { clearTimeout(root._t); root._t = null; }
+  root.querySelectorAll('[data-y]').forEach(e => { e.style.display = ''; e.classList.remove('fresh'); e.style.animationDelay = ''; });
+  root.querySelectorAll('[data-c]').forEach(n => n.setAttribute('r', n.dataset.r));
+  const c = root.querySelector('.clock'); if (c) c.textContent = c.dataset.all || '';
+}
+
+// Stage-by-stage build for a slide with class "stages": elements with data-s appear from their stage on, and of the
+// elements with data-only just the current stage's is shown. Used by the source-by-source build-up slide.
+const STAGE_MS = 2300;
+function playStages(root) {
+  stopStages(root);
+  const els = [...root.querySelectorAll('[data-s]')], only = [...root.querySelectorAll('[data-only]')];
+  const last = Math.max(...els.map(e => +e.dataset.s));
+  let i = -1; root.classList.add('playing'); root.classList.remove('finale');
+  els.forEach(e => { e.style.display = 'none'; }); only.forEach(e => { e.style.display = 'none'; });
+  function step() {
+    i++;
+    els.forEach(e => { if (+e.dataset.s === i) e.style.display = ''; });
+    only.forEach(e => { e.style.display = +e.dataset.only === i ? '' : 'none'; });
+    root.classList.toggle('finale', i === last);
+    root._s = i < last ? setTimeout(step, i === last - 1 ? STAGE_MS + 1200 : STAGE_MS) : null;
+  }
+  root._s = setTimeout(step, 700);
+}
+function stopStages(root) {
+  if (root._s) { clearTimeout(root._s); root._s = null; }
+  root.classList.remove('playing');
+  const only = [...root.querySelectorAll('[data-only]')]; const last = Math.max(...only.map(e => +e.dataset.only));
+  root.classList.add('finale');
+  root.querySelectorAll('[data-s]').forEach(e => { e.style.display = ''; });
+  only.forEach(e => { e.style.display = +e.dataset.only === last ? '' : 'none'; });
+}
+
+
+// Timed animation (from the CLS deck): on a slide with class "motion", each element with data-at="ms" gets the
+// class "on" that many milliseconds after the slide opens. Reduced motion shows the final frame unless ?motion.
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches && !location.search.includes('motion');
+function finalMotion(s) { (s._m || []).forEach(clearTimeout); s._m = null; s.querySelectorAll('[data-at]').forEach(e => e.classList.add('on')); }
+function playMotion(s) {
+  finalMotion(s);
+  if (REDUCED) return;
+  const els = [...s.querySelectorAll('[data-at]')];
+  s.classList.add('motion-reset'); els.forEach(e => e.classList.remove('on')); void s.offsetWidth; s.classList.remove('motion-reset');
+  s._m = els.map(e => setTimeout(() => e.classList.add('on'), +e.dataset.at));
+}
+if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+const S = [...document.querySelectorAll('#stage > .slide')], stage = document.getElementById('stage'), count = document.getElementById('count');
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('gid-2026-deck') : null;
+let i = Math.min(S.length - 1, Math.max(0, (parseInt(location.hash.slice(1)) || 1) - 1));
+function fit() { const k = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${k}) translate(-50%, -50%)`; }
+function show(n) {
+  i = Math.min(S.length - 1, Math.max(0, n));
+  S.forEach((s, j) => {
+    const here = j === i; s.classList.toggle('on', here);
+    const v = s.querySelector('video'); if (v) { if (here) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
+    if (s.querySelector('.clock')) { if (here) playYears(s); else stopYears(s); }
+    if (s.classList.contains('stages')) { if (here) playStages(s); else stopStages(s); }
+    if (s.classList.contains('motion')) { if (here) playMotion(s); else finalMotion(s); }
+  });
+  history.replaceState(null, '', location.search + '#' + (i + 1)); count.textContent = (i + 1) + ' / ' + S.length;
+  if (chan) chan.postMessage({ slide: i + 1 });
+}
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { show(i + 1); e.preventDefault(); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { show(i - 1); e.preventDefault(); }
+  else if (e.key === 'Home') show(0); else if (e.key === 'End') show(S.length - 1);
+  else if (e.key === 'd') document.documentElement.classList.toggle('dark');
+  else if (e.key === 'n') window.open('notes.html#n' + (i + 1), 'gid-notes', 'width=760,height=900');
+  else if (e.key === 'r') { const s = S[i]; if (s.querySelector('.clock')) playYears(s); else if (s.classList.contains('stages')) playStages(s); else if (s.classList.contains('motion')) playMotion(s); }
+  else if (e.key === 'f') (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+});
+addEventListener('click', e => { if (e.target.closest('video, a, button')) return; show(i + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+if (chan) chan.onmessage = e => { if (e.data && e.data.ask) chan.postMessage({ slide: i + 1 }); };
+fit(); show(i);
+</script>
+</body>
+</html>

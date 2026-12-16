@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker notes: From Page Image to Open Data</title>
+<style>
+@font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; }
+@font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; }
+body { margin: 0 auto; max-width: 46em; padding: 1.5em; background: #FDFCF9; color: #404040; font: 19px/1.45 "Atkinson Next", Arial, sans-serif; }
+h1 { font-size: 1.1em; color: #5C6166; }
+section { padding: .6em 1em 1em; margin: 0 0 .8em; border-left: 4px solid transparent; }
+section.now { border-left-color: #1F5F96; background: #F2EFE6; }
+h2 { font-size: 1.15em; color: #22272B; margin: .2em 0 .5em; }
+h2 span { color: #1F5F96; margin-right: .4em; }
+.none { color: #8C8880; }
+</style>
+</head>
+<body>
+<h1>Speaker notes: From Page Image to Open Data. This page follows the deck when both are open in the same browser.</h1>
+<section id="n1"><h2><span>1</span> From Page Image to Open Data</h2><p>0. On screen as people join. Welcome; thank Hélène LeBlanc and the OCUL Government Information Community for the invitation (Mark Humphries suggested me; I'm a Laurier alum).</p>
+    <p>The link is going into the chat; the slides and these notes are open, so you can follow at your own pace. Two short exercises in a browser later, links in the chat when we get there.</p>
+    <p>The drawing is the workshop: it starts with a project from 2016 that mined Parliamentary Papers and Early Canadiana Online, comes to the Colonial Office List, and runs out from there to Ceylon's printed government record and to handwritten customs ledgers. The dotted line is Canada78, the work in progress where we end: the same methods applied to Canada’s own government record.</p></section>
+<section id="n2"><h2><span>2</span> Ninety minutes in seven sections</h2><p>1–2. The plan. Ten years ago: what a team of five could do with ten million pages of Parliamentary Papers and Canadiana in 2016, and where the tables and the handwriting defeated it. Then the core of the workshop: one government serial, the Colonial Office List, from page image to open data, with two short exercises. Then linked open data: the shared identifiers that let other projects build on it, including the LINCS dataset from the Indian Affairs annual reports. Then how that base let me snowball out to Ceylon's Blue Books and Gazettes, and to handwritten customs ledgers that a model now reads about as well as a person. I end with Canada78, the work in progress where all of this comes home to Canada's own government record.</p></section>
+<script>
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('gid-2026-deck') : null;
+function go(n) { document.querySelectorAll('section').forEach(s => s.classList.toggle('now', s.id === 'n' + n));
+  const el = document.getElementById('n' + n); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+if (chan) { chan.onmessage = e => { if (e.data && e.data.slide) go(e.data.slide); }; chan.postMessage({ ask: true }); }
+if (location.hash) go(location.hash.slice(2));
+</script>
+</body>
+</html>
