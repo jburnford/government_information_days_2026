@@ -48,23 +48,25 @@
   {
    "id": "R8",
    "kind": "identity",
-   "title": "Harris: a supported identity with a disputed birth year?",
-   "source_label": "Colonial Office List 1927, entry col1927-p935b5; retrieved candidate checked 7 October 2026",
+   "title": "Harris: one man, two birth years?",
+   "source_label": "Colonial Office List 1927, entry col1927-p935b5; and the Wikidata item for Charles Alexander Harris, Q5075044, read 7 October 2026",
    "source_quote": "HARRIS, SIR CHARLES ALEXANDER ... B. 1858; scholar, prizeman, and Porteus medallist of Christ's Coll., Camb.; ... gov. and c. in c., Newfoundland, 1st Nov., 1917; assumed govt., 17th Dec., 1917; ret., 1922. [Excerpt from the OCR; omissions marked.]",
-   "source_url": "../outputs/ground-test/harris-evidence.json",
-   "proposal": "Link the entry to the retrieved Charles Alexander Harris item, Q5075044. Keep birth_year_as_printed: 1858, record the item's 1855 separately, and flag the disagreement for review.",
+   "source_url": "https://www.wikidata.org/wiki/Q5075044",
+   "proposal": "Link this entry to Wikidata's Charles Alexander Harris (Q5075044). The 1927 List prints his birth year as 1858; Wikidata gives 28 June 1855. Keep 1858 as the year this edition prints, store Wikidata's 1855 beside it, and flag the two as disagreeing.",
    "evidence_for": [
-    "The full name, Christ's College and the office of Governor of Newfoundland agree.",
-    "The proposal preserves the source reading and records the conflict instead of silently choosing a birth year."
+    "Wikidata's Harris has the same full name, was educated at Christ's College (Cambridge) and was Governor of Newfoundland, as this entry says.",
+    "Other editions of the List print \"B. 1855\": every edition from 1905 to 1921 except 1915, and every one from 1933 to 1940 (OCR readings)."
    ],
    "evidence_against": [
-    "The birth years differ by three years. The OCR excerpt cannot establish whether the discrepancy began in scanning, printing or the external record.",
-    "The item and this entry may share an underlying source; agreement is not necessarily independent corroboration."
+    "The 1927 page really does print 1858 (see the scan), so this is not an OCR error.",
+    "The List itself changes the year: 1858 in the 1915 edition and in every edition from 1924 to 1931 (OCR readings).",
+    "Wikidata's 1855 cites two library authority files (SNAC and the Bibliothèque nationale de France), not the List."
    ],
-   "question": "Accept the identity link while leaving the birth year disputed?",
+   "question": "Accept the link to Q5075044, with the birth year left disputed?",
    "principle": "Ground and source criticism",
    "optional": false,
-   "bio_id": "col1927-p935b5"
+   "bio_id": "col1927-p935b5",
+   "source_link": "Open the Wikidata item"
   },
   {
    "id": "R2",
@@ -168,7 +170,8 @@
    "question": "Accept the identity?",
    "principle": "Ground",
    "optional": true,
-   "bio_id": "col1905-p697b20"
+   "bio_id": "col1905-p697b20",
+   "source_link": "Open the Wikidata item"
   }
  ],
  "fingerprint": "cd5cb3ba4de2"

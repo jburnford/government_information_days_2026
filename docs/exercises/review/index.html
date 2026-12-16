@@ -86,7 +86,7 @@
     const quote = `<div><p class="ocr-label">${fig ? 'The OCR text' : 'The source'}</p><blockquote>${esc(c.source_quote)}</blockquote>${locator(c)}</div>`;
     sec.innerHTML = `
       <h2>${c.id}. ${esc(c.title)} <span class="principle">${esc(c.principle || '')}</span></h2>
-      <p class="meta">${esc(c.source_label)}. <a href="${esc(c.source_url)}" target="_blank" rel="noopener">Open the source note</a></p>
+      <p class="meta">${esc(c.source_label)}. <a href="${esc(c.source_url)}" target="_blank" rel="noopener">${esc(c.source_link || 'Open the source note')}</a></p>
       ${fig ? `<div class="source">${fig}${quote}</div>` : `<div class="quote-only">${quote}</div>`}
       <p class="proposal"><strong>Proposed:</strong> ${md(c.proposal)}</p>
       <div class="cols">
