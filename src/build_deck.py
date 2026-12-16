@@ -33,7 +33,7 @@ ORDER = [
     ("slides_2016.html", ["tc-corpus", "tc-coal", "tc-tables", "tc-kew", "tc-scores", "tc-turn"], 0),
     ("slides_page.html", ["pr-page", "pr-atlas", "pr-base", "pr-questions", "pr-terms", "pr-ocr", "pr-ex", "pr-ex-answer",
                           "pr-rules", "pr-hybrid", "pr-prompt", "pr-ditto", "pr-cost"], 1),
-    ("slides_people.html", ["pp-forty", "pp-abery", "pp-abery-answer", "pp-three", "pp-cricket", "pp-mcp", "pp-qlever", "pp-victoria",
+    ("slides_people.html", ["pp-forty", "pp-abery", "pp-abery-answer", "pp-three", "pp-cricket", "pp-mcp", "pp-qlever", "pp-victoria", "pp-checked",
                             "pp-exercise", "pp-harris", "pp-provenance"], 2),
     ("slides_lod.html", ["lod-coordinates", "lod-territories", "lod-lincs", "lod-join", "lod-open"], 3),
     ("slides_ceylon.html", ["sb-base", "sb-scale", "sb-trade", "sb-growth", "sb-inwood", "sb-wlo"], 4),

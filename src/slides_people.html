@@ -315,8 +315,35 @@ M.B.C.M.
   </svg>
   <p class="rise" data-at="7800" style="position:absolute;left:96px;top:606px;margin:0;font-size:20px;color:var(--body)">The place is now resolved per person, from the surrounding career, and every affected entry was re-emitted.</p>
   <aside class="notes">
-    <p>35–37. A completed repair, shown as one. An earlier atlas placed a British Columbia politician in Australia: one lookup for the printed word "Victoria" was reused for every entry that printed it. The fix resolves the place per person, from the career around it (McBride, the legislative assembly, British Columbia), and re-emits every affected entry; both Lists were rebuilt.</p>
+    <p>35–36. A completed repair, shown as one. An earlier atlas placed a British Columbia politician in Australia: one lookup for the printed word "Victoria" was reused for every entry that printed it. The fix resolves the place per person, from the career around it (McBride, the legislative assembly, British Columbia), and re-emits every affected entry; both Lists were rebuilt.</p>
     <p>Question for the chat: what evidence picks British Columbia? The surrounding career clauses. Points are approximate seats on Natural Earth outlines. Source: Hopkins slides "A past repair: which Victoria?" and "Which Victoria?".</p>
+  </aside>
+</section>
+
+<!-- 25b. What has been checked, and by whom: honesty before the exercise -->
+<section class="slide" id="pp-checked">
+  <style>
+    #pp-checked .rows { position: absolute; left: 96px; top: 176px; width: 1090px; margin: 0; }
+    #pp-checked .row { display: flex; align-items: baseline; gap: 36px; margin: 0 0 30px; }
+    #pp-checked .num { flex: 0 0 190px; text-align: right; font-size: 54px; font-weight: 700; line-height: 1; color: var(--accent); }
+    #pp-checked .txt { flex: 1; font-size: 23px; line-height: 1.35; color: var(--body); }
+    #pp-checked .txt span { display: block; margin-top: 4px; font-size: 18px; color: var(--second); }
+    #pp-checked .note { top: 548px; width: 1090px; }
+  </style>
+  <p class="label">People and places · Exercise 2</p>
+  <h2>What has been checked so far, and by whom</h2>
+  <div class="rows">
+    <p class="row"><b class="num">94%</b><span class="txt">of officials linked to Wikidata have the same birth year there (824 of 879)<span>A stand-in for a gold standard, not a measure of accuracy: birth year was one of the tests for accepting a link.</span></span></p>
+    <p class="row"><b class="num">6%</b><span class="txt">of 286 sampled records had a major error (63% had none)<span>Read against the OCR by Claude, not by a person, in June 2026. Most fell into repeated patterns, which became general rules.</span></span></p>
+    <p class="row"><b class="num">960</b><span class="txt">events drawn at Harare instead of South Africa on the atlas, before the fix<span>Errors like this show up on the maps. Each one found became a general rule that fixed every similar case.</span></span></p>
+  </div>
+  <div class="note"><p>Not yet done: people reading a random sample and measuring the error rate. That review comes before the journal article, and errors remain in the data.</p></div>
+  <aside class="notes">
+    <p>36–37. Honesty before the exercise. Imperial Careers has not been through an extensive human review. Trading Consequences had a hand-annotated gold standard (the F-score slide); this project has not built one yet. Three kinds of checking have happened instead.</p>
+    <p>Wikidata as a stand-in for gold data: of the 1,066 Colonial Office officials grounded to Wikidata, 879 have a birth year both in our record and in Wikidata; 824 agree exactly, 47 differ by one year, 6 by two and 2 by more (Lagden, Lockhart). Live Wikidata read 16 December 2026 against data/kg/graph_stage3/persons.jsonl (27,526 persons). This is not independent: the grounding step accepts a link partly on birth-year agreement, so the figure is inflated by design. It says the extraction and Wikidata mostly agree, not how accurate the extraction is.</p>
+    <p>Model-read audits: every tenth record of the first 1,859 structured (186), then a fresh 100 spread across the corpus. 129 + 51 = 180 of 286 had no finding; 8 + 9 = 17 had a major error. The reader was Claude, comparing each record with its OCR, in June 2026 (col_matching docs/STRUCT_ERROR_CATALOG.md); the error patterns it found (ditto, abbreviations, honorifics, inherited places) became deterministic rules.</p>
+    <p>Looking at the maps: "Union of S. Africa", "S. Africa" and "S.A." had been grounded to the British South Africa Company's territory, so the atlas drew 960 events and 572 transfer arcs at Harare (col_matching docs/REVIEW_2026-09-03.md, item 5; the same case as R5 in the exercise). The cache now points them to Q193619, Union of South Africa (data/kg/places_grounding.jsonl, curated patch). The Victoria repair on the previous slide is another. Jim found many errors like these by looking at the visualizations; Claude Code turned each into a general rule for every similar case.</p>
+    <p>What is not done, and what the article needs: a person reading a random, stratified sample of records, identity links and place links, to give measured error rates with confidence intervals. The project's own plan names the audit of identity links as the number the methods section most lacks (docs/IDENTITY_QA_ROADMAP.md, B1). The goal is not every attribute right: Harris shows the source itself prints three different birth years. The goal is to know how often each kind of field is wrong, and to record where sources disagree. The exercise that follows is a rehearsal of that review: the same decisions, on hand-picked cases, so it gives no rate.</p>
   </aside>
 </section>
 
