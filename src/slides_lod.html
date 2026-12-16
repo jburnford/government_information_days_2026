@@ -18,6 +18,7 @@
     #lod-territories .qid, #lod-lincs .mono { font-family: "Atkinson Mono", ui-monospace, monospace; }
     #lod-territories .qid { font-size: 15px; fill: var(--second); }
     #lod-territories .flag { font-size: 15px; fill: var(--second); }
+    #lod-territories .nat { font-size: 19px; font-weight: 700; fill: var(--coconut); }
     #lod-lincs .rec { position: absolute; left: 96px; top: 168px; width: 560px; margin: 0; padding: 6px 0 6px 22px;
       border-left: 3px solid var(--blue-line); font-size: 17px; line-height: 1.5; color: var(--body); white-space: pre; }
     #lod-lincs .rec b { color: var(--title); }
@@ -65,56 +66,77 @@
   <p class="label">Linked open data</p>
   <h2>A graph of how British territories changed</h2>
   <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
-       aria-label="The Canadian lineage as a route map, each territory with its Wikidata identifier. New France, 1608 to 1763, Q170604, becomes the Province of Quebec, 1763 to 1791, Q251668, which splits into Upper Canada, Q795427, and Lower Canada, Q1134180, in 1791. They merge into the Province of Canada, 1841 to 1867, Q1121436. Nova Scotia, Q98931415, and New Brunswick, Q107499350, join it in the Dominion of Canada in 1867, which has the same identifier as today's Canada, Q16. Rupert's Land, Q738395, joins in 1870 and Prince Edward Island, Q1978, in 1873.">
+       aria-label="The Canadian lineage as a route map, each territory with its Wikidata identifier. New France, 1608 to 1763, Q170604, becomes the Province of Quebec, 1763 to 1791, Q251668, which splits into Upper Canada, Q795427, and Lower Canada, Q1134180, in 1791. They merge into the Province of Canada, 1841 to 1867, Q1121436. Nova Scotia, Q98931415, and New Brunswick, Q107499350, join on a branch line in the Dominion of Canada in 1867, which has the same identifier as today's Canada, Q16. Rupert's Land, the Hudson's Bay Company's charter claim from 1670, Q738395, joins in 1870 on a dashed branch that passes Red River, where the Métis formed a provisional government in 1869 and 1870. Prince Edward Island, Q1978, joins on a branch in 1873. Above, a separate line for the First Nations, Inuit and Métis whose lands Rupert's Land claimed never joins the Canadian line; it is tied to it only by the Numbered Treaties, 1871 to 1921, which the graph has no way to record.">
     <!-- trunk -->
-    <path class="line" stroke="var(--career)" d="M130 340 H380 L440 270 H580 L640 340 H1184"/>
-    <path class="line" stroke="var(--career)" d="M380 340 L440 410 H580 L640 340"/>
+    <path class="line" stroke="var(--career)" d="M130 390 H380 L440 320 H580 L640 390 H1184"/>
+    <path class="line" stroke="var(--career)" d="M380 390 L440 460 H580 L640 390"/>
     <!-- Nova Scotia and New Brunswick, joining in 1867 -->
-    <path class="line" stroke="var(--tea)" d="M570 500 H770 L860 340"/>
-    <circle class="st" cx="130" cy="340" r="8"/>
-    <text class="stn" x="130" y="306" text-anchor="middle">New France</text>
-    <text class="yr" x="130" y="378" text-anchor="middle">1608–1763</text>
-    <text class="qid" x="130" y="398" text-anchor="middle">Q170604</text>
-    <circle class="st" cx="290" cy="340" r="8"/>
-    <text class="stn" x="290" y="306" text-anchor="middle">Province of Quebec</text>
-    <text class="yr" x="290" y="378" text-anchor="middle">1763–1791</text>
-    <text class="qid" x="290" y="398" text-anchor="middle">Q251668</text>
-    <circle class="st" cx="510" cy="270" r="8"/>
-    <text class="stn" x="510" y="224" text-anchor="middle">Upper Canada</text>
-    <text class="yr" x="510" y="246" text-anchor="middle">1791–1841 · <tspan class="qid">Q795427</tspan></text>
-    <circle class="st" cx="510" cy="410" r="8"/>
-    <text class="stn" x="510" y="444" text-anchor="middle">Lower Canada</text>
-    <text class="yr" x="510" y="466" text-anchor="middle">1791–1841 · <tspan class="qid">Q1134180</tspan></text>
-    <circle class="st" cx="720" cy="340" r="8"/>
-    <text class="stn" x="720" y="378" text-anchor="middle">Province of Canada</text>
-    <text class="yr" x="720" y="400" text-anchor="middle">1841–1867 · <tspan class="qid">Q1121436</tspan></text>
-    <circle class="st" cx="590" cy="500" r="8"/>
-    <text class="stn" x="574" y="540" text-anchor="middle">Nova Scotia</text>
-    <text class="qid" x="574" y="560" text-anchor="middle">Q98931415</text>
-    <circle class="st" cx="710" cy="500" r="8"/>
-    <text class="stn" x="716" y="540" text-anchor="middle">New Brunswick</text>
-    <text class="qid" x="716" y="560" text-anchor="middle">Q107499350</text>
-    <circle class="st" cx="860" cy="340" r="15" stroke-width="4"/>
-    <text class="stn" x="860" y="302" text-anchor="middle" style="font-size:21px">Dominion of Canada</text>
-    <text class="yr" x="884" y="386">1867 · <tspan class="qid">Q16</tspan></text>
-    <text class="flag" x="884" y="406">the same identifier</text>
-    <text class="flag" x="884" y="424">as today’s Canada</text>
-    <circle class="st" cx="1040" cy="340" r="8"/>
-    <text class="stn" x="1040" y="306" text-anchor="middle">Rupert’s Land</text>
-    <text class="yr" x="1040" y="260" text-anchor="middle">joins 1870</text>
-    <text class="qid" x="1040" y="282" text-anchor="middle">Q738395</text>
-    <circle class="st" cx="1130" cy="340" r="8"/>
-    <text class="stn" x="1130" y="378" text-anchor="middle">Prince Edward Island</text>
-    <text class="yr" x="1130" y="400" text-anchor="middle">joins 1873 · <tspan class="qid">Q1978</tspan></text>
+    <path class="line" stroke="var(--tea)" d="M600 515 H770 L860 390"/>
+    <!-- Prince Edward Island, joining in 1873 -->
+    <path class="line" stroke="var(--tea)" d="M990 515 H1080 L1150 390"/>
+    <!-- Rupert's Land: the Crown's claim, joining in 1870 -->
+    <path class="line" stroke="var(--neutral)" stroke-dasharray="16 10" d="M660 270 H970 L1030 390"/>
+    <!-- the nations whose land it was: a line that never joins -->
+    <path class="line" stroke="var(--coconut)" d="M660 196 H1184"/>
+    <!-- treaties tie the two lines -->
+    <path d="M1100 204 V382" stroke="var(--coconut)" stroke-width="3" stroke-dasharray="3 7" fill="none"/>
+
+    <text class="nat" x="660" y="170">First Nations, Inuit and Métis: the land Rupert’s Land claimed</text>
+    <circle class="st" cx="1100" cy="196" r="8"/>
+    <text class="stn" x="1114" y="236">Numbered</text>
+    <text class="stn" x="1114" y="258">Treaties</text>
+    <text class="yr" x="1114" y="280">1871–1921</text>
+
+    <circle class="st" cx="710" cy="270" r="8"/>
+    <text class="stn" x="710" y="240" text-anchor="middle">Rupert’s Land</text>
+    <text class="yr" x="710" y="302" text-anchor="middle">HBC charter, 1670</text>
+    <text class="qid" x="710" y="320" text-anchor="middle">Q738395</text>
+    <circle class="st" cx="900" cy="270" r="8"/>
+    <text class="stn" x="900" y="240" text-anchor="middle">Red River, 1869–70</text>
+    <text class="yr" x="900" y="302" text-anchor="middle">Métis provisional</text>
+    <text class="yr" x="900" y="320" text-anchor="middle">government</text>
+    <text class="yr" x="1040" y="374">1870</text>
+
+    <circle class="st" cx="130" cy="390" r="8"/>
+    <text class="stn" x="130" y="356" text-anchor="middle">New France</text>
+    <text class="yr" x="130" y="428" text-anchor="middle">1608–1763</text>
+    <text class="qid" x="130" y="448" text-anchor="middle">Q170604</text>
+    <circle class="st" cx="290" cy="390" r="8"/>
+    <text class="stn" x="290" y="356" text-anchor="middle">Province of Quebec</text>
+    <text class="yr" x="290" y="428" text-anchor="middle">1763–1791</text>
+    <text class="qid" x="290" y="448" text-anchor="middle">Q251668</text>
+    <circle class="st" cx="510" cy="320" r="8"/>
+    <text class="stn" x="510" y="274" text-anchor="middle">Upper Canada</text>
+    <text class="yr" x="510" y="296" text-anchor="middle">1791–1841 · <tspan class="qid">Q795427</tspan></text>
+    <circle class="st" cx="510" cy="460" r="8"/>
+    <text class="stn" x="510" y="494" text-anchor="middle">Lower Canada</text>
+    <text class="yr" x="510" y="516" text-anchor="middle">1791–1841 · <tspan class="qid">Q1134180</tspan></text>
+    <circle class="st" cx="720" cy="390" r="8"/>
+    <text class="stn" x="720" y="428" text-anchor="middle">Province of Canada</text>
+    <text class="yr" x="720" y="450" text-anchor="middle">1841–1867 · <tspan class="qid">Q1121436</tspan></text>
+    <circle class="st" cx="616" cy="515" r="8"/>
+    <text class="stn" x="610" y="550" text-anchor="middle">Nova Scotia</text>
+    <text class="qid" x="610" y="570" text-anchor="middle">Q98931415</text>
+    <circle class="st" cx="750" cy="515" r="8"/>
+    <text class="stn" x="762" y="550" text-anchor="middle">New Brunswick</text>
+    <text class="qid" x="762" y="570" text-anchor="middle">Q107499350</text>
+    <circle class="st" cx="860" cy="390" r="15" stroke-width="4"/>
+    <text class="stn" x="860" y="362" text-anchor="middle" style="font-size:21px">Dominion of Canada</text>
+    <text class="yr" x="884" y="428">1867 · <tspan class="qid">Q16</tspan>, the same</text>
+    <text class="flag" x="884" y="448">identifier as today’s Canada</text>
+    <circle class="st" cx="1020" cy="515" r="8"/>
+    <text class="stn" x="1020" y="550" text-anchor="middle">Prince Edward Island</text>
+    <text class="yr" x="1020" y="570" text-anchor="middle">joins 1873 · <tspan class="qid">Q1978</tspan></text>
   </svg>
-  <div class="note" style="top:584px">
-    <p>The whole graph: 747 territories and 1,203 typed relationships, each with a Wikidata identifier. Where one item spans several periods (Q16), the graph mints its own for each.</p>
+  <div class="note" style="top:598px">
+    <p>The graph records the Crown’s claim changing hands in 1870. It has no entries for the nations whose land it was, and no way to record a treaty between them and Canada.</p>
   </div>
   <aside class="notes">
     <p>48–50. Before I could link careers to colonies I needed a list of the colonies, and how they changed. This is the Canadian part of that graph, redrawn from its data: New France becomes the Province of Quebec, which splits into Upper and Lower Canada in 1791, merges again as the Province of Canada in 1841, and joins Nova Scotia and New Brunswick in the Dominion in 1867; Rupert's Land comes in 1870 and PEI in 1873 (Newfoundland, 1949, is in the graph but off this slide). Each stage is its own territory with its own identifier.</p>
     <p>The catch for linked data: Wikidata does not always have an item for the period. The Dominion of Canada carries Q16, the same item as today's Canada; PEI's colony and province share Q1978; Nova Scotia before and after the 1784 partition share Q98931415. So the CIDOC-CRM version of the graph mints its own URI for every territory (base jimclifford.ca/empire-evolution-wpcs/) and links to Wikidata with skos:relatedMatch, with a scope note where the match is broader than the territory.</p>
     <p>Checking: coding agents "regularly hallucinated Wikidata QIDs". Most were reviewed by hand on a page that showed each colony beside its Wikidata description; then Claude checked every row and I reviewed what it flagged. The review file lists 117 problems, 21 of them critical. One example: Ajmer-Merwara had been given Q4700553, which is a Japanese musical scale (the Akebono scale); the province is Q412980.</p>
-    <p>Limits: the graph records British claims, not control on the ground (Rupert's Land is the obvious case), and modelling Indigenous nations here runs into the OCAP principles.</p>
+    <p>Rupert's Land, the complication. The graph's own record calls it a Hudson's Bay Company territory "sold to Canada 1870" (ruperts_land_1670_1870, with Red River Colony and the North-Western Territory partitioned from it). That is a transfer of a charter claim between the Company, the Crown and Canada. The land was Cree, Anishinaabe, Dene, Nakoda, Blackfoot, Inuit and Métis land, and none of them were party to the sale. At Red River the Métis formed a provisional government in 1869–70, and the Manitoba Act followed from its negotiations. Canada then made the Numbered Treaties, 1871–1921, which the nations understood as agreements between nations. The orange line never merges into Canada on this slide because the graph has no entries for those nations and no relationship type for a treaty: its types (EVOLVED_INTO, PARTITIONED_INTO, TRANSFERRED_SOVEREIGNTY and the rest) all run between Crown territories.</p>
+    <p>For this room: a gap like this is a description decision, not a technical one. Adding the nations means deciding who describes them, with what authority, under the OCAP and CARE principles; that is not mine to do alone. The territory graph as a whole: 747 territories and 1,203 typed relationships, each with a Wikidata identifier.</p>
     <p>Source: Jim Clifford, "A Cypher Knowledge Graph of British Imperial Territorial Evolution", Working Papers in Critical Search 002, 14 May 2026, doi:10.5281/zenodo.20189978. Counts from data/britishempire_kg_export.cypher (747 territory nodes, 433 of them princely states; 1,203 relationships); identifiers from data/qid_manifest.tsv; review from data/wikidata_qid_issues.csv. The paper's own Sankey of this lineage is images/lod-paper002-canada-lineage.png (too dense to read over Zoom); the interactive version is in the paper.</p>
   </aside>
 </section>
