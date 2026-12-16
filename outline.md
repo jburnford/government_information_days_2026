@@ -15,64 +15,65 @@
 | 2 | 1–2 | `overview` | Ninety minutes in seven sections |
 | | | **1. Trading Consequences, 2012–2016** (`slides_2016.html`) | |
 | 3 | 2–3 | `tc-corpus` | Ten million pages of government publications, 2012–2016 |
-| 4 | 3–5 | `tc-tables` | The trade tables became one long sentence |
-| 5 | 5–6 | `tc-kew` | Handwritten letters could not be read |
-| 6 | 6–8 | `tc-scores` | How well the 2016 system worked |
-| 7 | 8–9 | `tc-turn` | Statement: from 2012 to 2016 the tables and the handwriting were out of reach; now they are the data |
+| 4 | 3–4 | `tc-coal` ★ | How it was meant to work: coal near Edmonton, 1857 (from the 2017 ProQuest talk) |
+| 5 | 4–5 | `tc-tables` ★ | The trade tables became one long sentence |
+| 6 | 5–6 | `tc-kew` | Handwritten letters could not be read |
+| 7 | 6–8 | `tc-scores` | How well the 2016 system worked |
+| 8 | 8–9 | `tc-turn` | Statement: from 2012 to 2016 the tables and the handwriting were out of reach; now they are the data |
 | | | **2. Page to record** (`slides_page.html`) | |
-| 8 | 9–10 | `pr-page` | Thousands of pages like this |
-| 9 | 10–11 | `pr-atlas` 🎬 | The Imperial Careers atlas |
-| 10 | 11–12 | `pr-base` | From pages to ground others can build on |
-| 11 | 12–13 | `pr-questions` | Three steps between the OCR and the atlas |
-| 12 | 13–14 | `pr-terms` | Three kinds of AI in this workshop |
-| 13 | 14–15 | `pr-ocr` | Every block of OCR keeps its place on the page |
-| 14 | 15–20 | `pr-ex` | Exercise 1: mark up Balmer (three minutes, answers in the chat) |
-| 15 | 20–21 | `pr-ex-answer` | Balmer: the last two positions (debrief) |
-| 16 | 21–22 | `pr-rules` ★ | Rules: mostly right, quietly wrong |
-| 17 | 22–23 | `pr-hybrid` | Python, then the model, then Python |
-| 18 | 23–24 | `pr-prompt` | The prompt is the decisions |
-| 19 | 24–26 | `pr-ditto` ★ | Balmer's ditto, resolved |
-| 20 | 26–28 | `pr-cost` ✂ | What reading the corpus cost |
+| 9 | 9–10 | `pr-page` | Thousands of pages like this |
+| 10 | 10–11 | `pr-atlas` 🎬 | The Imperial Careers atlas |
+| 11 | 11–12 | `pr-base` | From pages to ground others can build on |
+| 12 | 12–13 | `pr-questions` | Three steps between the OCR and the atlas |
+| 13 | 13–14 | `pr-terms` | Three kinds of AI in this workshop |
+| 14 | 14–15 | `pr-ocr` | Every block of OCR keeps its place on the page |
+| 15 | 15–20 | `pr-ex` | Exercise 1: mark up Balmer (three minutes, answers in the chat) |
+| 16 | 20–21 | `pr-ex-answer` | Balmer: the last two positions (debrief) |
+| 17 | 21–22 | `pr-rules` ★ | Rules: mostly right, quietly wrong |
+| 18 | 22–23 | `pr-hybrid` | Python, then the model, then Python |
+| 19 | 23–24 | `pr-prompt` | The prompt is the decisions |
+| 20 | 24–26 | `pr-ditto` ★ | Balmer's ditto, resolved |
+| 21 | 26–28 | `pr-cost` ✂ | What reading the corpus cost |
 | | | **3. People and places** (`slides_people.html`) | |
-| 21 | 28–29 | `pp-forty` | Forty editions, one person |
-| 22 | 29–30 | `pp-abery` | Abery or Carbery: one person or two? (chat vote) |
-| 23 | 30–31 | `pp-abery-answer` | The ledger merged them, and kept the reason |
-| 24 | 31–33 | `pp-three` | One entry, three kinds of link |
-| 25 | 33–34 | `pp-mcp` | Wikidata search: by meaning, then read |
-| 26 | 34–35 | `pp-qlever` | For people, ask an exact question |
-| 27 | 35–36 | `pp-victoria` | Which Victoria? A completed repair |
-| 28 | 36–37 | `pp-asitwas` | Use the place as it was, and mint it if it is missing |
-| 29 | 37–43 | `pp-exercise` | Exercise 2: decide three saved records (seven minutes, decisions in the chat) |
-| 30 | 43–44 | `pp-harris` | Harris: link the person, keep the disagreement (debrief) |
-| 31 | 44–46 | `pp-provenance` | Every record points back to its page |
+| 22 | 28–29 | `pp-forty` | Forty editions, one person |
+| 23 | 29–30 | `pp-abery` | Abery or Carbery: one person or two? (chat vote) |
+| 24 | 30–31 | `pp-abery-answer` | The ledger merged them, and kept the reason |
+| 25 | 31–33 | `pp-three` | One entry, three kinds of link |
+| 26 | 33–34 | `pp-mcp` | Wikidata search: by meaning, then read |
+| 27 | 34–35 | `pp-qlever` | For people, ask an exact question |
+| 28 | 35–36 | `pp-victoria` | Which Victoria? A completed repair |
+| 29 | 36–37 | `pp-asitwas` | Use the place as it was, and mint it if it is missing |
+| 30 | 37–43 | `pp-exercise` | Exercise 2: decide three saved records (seven minutes, decisions in the chat) |
+| 31 | 43–44 | `pp-harris` | Harris: link the person, keep the disagreement (debrief) |
+| 32 | 44–46 | `pp-provenance` | Every record points back to its page |
 | | | **4. Linked open data** (`slides_lod.html`) | |
-| 32 | 46–48 | `lod-coordinates` | Wikidata gives every project the same coordinates |
-| 33 | 48–50 | `lod-territories` | A graph of how British territories changed (Working Paper 002) |
-| 34 | 50–52 | `lod-lincs` | An Indian Affairs officer as linked data (LINCS, already public) |
-| 35 | 52–53 | `lod-join` | One person in both datasets: John A. Macdonald (Imperial Careers → Wikidata → VIAF → LINCS) |
-| 36 | 53–54 | `lod-open` | Three open datasets, each with a DOI |
+| 33 | 46–48 | `lod-coordinates` | Wikidata gives every project the same coordinates |
+| 34 | 48–50 | `lod-territories` | A graph of how British territories changed (Working Paper 002) |
+| 35 | 50–52 | `lod-lincs` | An Indian Affairs officer as linked data (LINCS, already public) |
+| 36 | 52–53 | `lod-join` | One person in both datasets: John A. Macdonald (Imperial Careers → Wikidata → VIAF → LINCS) |
+| 37 | 53–54 | `lod-open` | Three open datasets, each with a DOI |
 | | | **5. Snowballing** (`slides_ceylon.html`) | |
-| 37 | 54–55 | `sb-base` | A base world for others to build on |
-| 38 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
-| 39 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
-| 40 | 57–59 | `sb-growth` ★ | Each source adds people and institutions to the base |
-| 41 | 59–60.5 | `sb-inwood` | Eight minutes from question to source |
-| 42 | 60.5–62 | `sb-wlo` ★ | Crown claims moved north after 1910 |
+| 38 | 54–55 | `sb-base` | A base world for others to build on |
+| 39 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
+| 40 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
+| 41 | 57–59 | `sb-growth` ★ | Each source adds people and institutions to the base |
+| 42 | 59–60.5 | `sb-inwood` | Eight minutes from question to source |
+| 43 | 60.5–62 | `sb-wlo` ★ | Crown claims moved north after 1910 |
 | | | **6. Handwriting** (`slides_ledgers.html`) | |
-| 43 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
-| 44 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
-| 45 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
-| 46 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
-| 47 | 69–70 | `cu-century` | A century of customs ledgers |
-| 48 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, every fifth year 1810–1895 (reach, not value) |
+| 44 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
+| 45 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
+| 46 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
+| 47 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
+| 48 | 69–70 | `cu-century` | A century of customs ledgers |
+| 49 | 70–71.5 | `cu-reach` 🎬 | Video: every place the ledgers name, every fifth year 1810–1895 (reach, not value) |
 | | | **7. Canada78** (`slides_canada78.html`) | |
-| 49 | 71.5–72.5 | `c78-build` | Canada's government record, built the same way |
-| 50 | 72.5–73.5 | `c78-quinine` | Quinine: from Ceylon's hills to Canada (five sources joined; the militia's "Howard's quinine", 1899) |
-| 51 | 73.5–74 | `c78-bark` | Ceylon flooded London with bark |
-| 52 | 74–75 | `c78-cheap` | And quinine became cheap in Canada |
-| 53 | 75–76 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
-| 54 | 76–78 | `c78-lists` | What this work is built on |
-| 55 | 78–90 | `closing` | Questions |
+| 50 | 71.5–72.5 | `c78-build` | Canada's government record, built the same way |
+| 51 | 72.5–73.5 | `c78-quinine` | Quinine: from Ceylon's hills to Canada (five sources joined; the militia's "Howard's quinine", 1899) |
+| 52 | 73.5–74 | `c78-bark` | Ceylon flooded London with bark |
+| 53 | 74–75 | `c78-cheap` | And quinine became cheap in Canada |
+| 54 | 75–76 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 55 | 76–78 | `c78-lists` | What this work is built on |
+| 56 | 78–90 | `closing` | Questions |
 
 ## Lessons from the Hopkins session (15 October 2026), now in the deck
 

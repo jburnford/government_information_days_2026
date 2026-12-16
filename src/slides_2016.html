@@ -16,6 +16,24 @@
     #tc-corpus .cname { font-size: 20px; font-weight: 700; fill: var(--title); }
     #tc-corpus .cnum { font-size: 20px; fill: var(--body); }
     #tc-corpus .csub { font-size: 17px; fill: var(--second); }
+    #tc-coal .ocr { position: absolute; left: 96px; top: 176px; width: 560px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line);
+                    font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.6; color: var(--body); }
+    #tc-coal .ocr cite, #tc-coal .recs cite { display: block; margin-top: 14px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
+    #tc-coal .recs { position: absolute; left: 790px; top: 176px; width: 400px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line);
+                     font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.45; color: var(--body); }
+    #tc-coal .recs p { margin: 0; }
+    #tc-coal .recs p + p { margin-top: 22px; }
+    #tc-coal .recs b { color: var(--title); }
+    #tc-coal .recs span { display: block; font-size: 18px; color: var(--second); }
+    #tc-coal .key { position: absolute; left: 96px; top: 560px; margin: 0; font-size: 20px; color: var(--second); }
+    #tc-coal .key .mk { padding: 0 .3em; border-radius: 3px; color: var(--body); }
+    #tc-coal .key .k1 { background: var(--hl-main); } #tc-coal .key .k2 { background: var(--hl-second); }
+    #tc-coal .key .k3 { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; padding: 0 .2em; color: var(--body); }
+    #tc-coal .mk.dt[data-at] { outline: 3px solid transparent; outline-offset: 2px; }
+    #tc-coal .mk.dt[data-at].on { background: none; outline-color: var(--accent); }
+    #tc-coal .note { top: 606px; width: 1090px; }
+    #tc-tables .key { position: absolute; left: 790px; top: 470px; margin: 0; font-size: 20px; color: var(--second); }
+    #tc-tables .key span { padding: 0 .3em; border-radius: 3px; color: var(--body); }
     #tc-tables .ocr { position: absolute; left: 96px; top: 168px; width: 620px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--neutral);
                       font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 19px; line-height: 1.5; color: var(--body); }
     #tc-tables .ocr cite { display: block; margin-top: 14px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
@@ -57,18 +75,45 @@
   </aside>
 </section>
 
+<!-- 3b. How it was meant to work -->
+<section class="slide motion" id="tc-coal">
+  <p class="label">Trading Consequences</p>
+  <h2>How it was meant to work: coal near Edmonton, 1857</h2>
+  <p class="ocr"><span class="mk dt" data-at="3000">1857</span>-033389 Mr. (iordoii?\ In traversing the course of the <span class="mk co" data-at="1400">Saskatchewan</span> had you an opportunity of making any observations upon its mineral resources ? — Very slight. I ascertained that in the neighbourhood of <span class="mk co" data-at="1800">Edmonton</span>, one of the sorts most to the eastward, <span class="mk" data-at="600">coal</span> is to be "found, and workable <span class="mk" data-at="600">coal</span>, because it was used by the blacksmith for his forge
+    <cite>OCR of a House of Commons Parliamentary Paper, 1857 (ProQuest); document 1857-033389</cite></p>
+  <svg style="position:absolute;left:676px;top:300px" width="96" height="40" aria-hidden="true">
+    <path class="draw" pathLength="1" data-at="3600" d="M6 20 H84" stroke="var(--blue-line)" stroke-width="3" fill="none"/>
+    <path d="M72 11 L86 20 L72 29" stroke="var(--blue-line)" stroke-width="3" fill="none" class="rise" data-at="4400"/>
+  </svg>
+  <div class="recs">
+    <p class="rise" data-at="4400"><b>coal · Edmonton</b><span>commodity–place · 53.53, −113.5</span></p>
+    <p class="rise" data-at="5200"><b>coal · Saskatchewan</b><span>commodity–place · 55, −106</span></p>
+    <p class="rise" data-at="6000"><b>coal · 1857</b><span>commodity–date</span></p>
+    <cite class="rise" data-at="6000">The records extracted, each place with its coordinates</cite>
+  </div>
+  <p class="key"><span class="mk k1">commodity</span>&nbsp;&nbsp; <span class="mk k2">place</span>&nbsp;&nbsp; <span class="k3">date</span></p>
+  <div class="note rise" data-at="7000"><p>Despite the OCR errors, the system linked coal to both places and to the date.</p></div>
+  <aside class="notes">
+    <p>3–4. Animated, about 7 seconds. Before the failure, the success: this is how Trading Consequences was meant to work, and in prose like this it usually did. One answer in the evidence printed in an 1857 Parliamentary Paper: asked about the mineral resources along the Saskatchewan, the witness says that near Edmonton coal "is to be found, and workable coal, because it was used by the blacksmith for his forge".</p>
+    <p>The pipeline, in four steps: tag the commodity (coal, from a lexicon we built from the customs ledgers, CUST 5 at Kew, and extended with DBpedia); tag the places (Saskatchewan, Edmonton); ground each place to coordinates with the Edinburgh Geoparser, which uses all the place names in a document to decide each one; and record the relations, commodity–place and commodity–date. Run over ten million pages, that put each commodity on a map, decade by decade.</p>
+    <p>It works through the OCR errors: "Mr. (iordoii?\" is a garbled name, and "one of the sorts most to the eastward" is probably "forts". It is also only right enough: "Saskatchewan" here is the river (the province did not exist until 1905), and the geoparser placed it at the centre of the present province (55, −106). At the scale of a decade-by-decade map of where coal was mentioned, that is close enough; for a single claim it is not.</p>
+    <p>Source: my 2017 talk at ProQuest (Clifford_Proquest_NEW.pptx, slides 12–16): the sentence, document ID and extracted relations as shown there. 1857 is the year of the Select Committee on the Hudson's Bay Company; I have not checked that this answer is from its evidence.</p>
+  </aside>
+</section>
+
 <!-- 4. The tables -->
-<section class="slide" id="tc-tables">
+<section class="slide motion" id="tc-tables">
   <p class="label">Trading Consequences</p>
   <h2>The trade tables became one long sentence</h2>
-  <p class="ocr">GLASS— continued : „ Manufactures, Unenumerated” (I” L) D«nm&amp;amp;rlc (lncludltiR I’nrOo IslnntU) Nether- lands Franco Spain Italy Turkey Egypt Japan (Including Konnoaa) …. United States ot America …. Braril Argen- tine Ilopubllo Other Forolgn Countries Total to Forolgn Countries Capo ot Good Hopo British India Auttrolln Kow Zealand Canada Other British l»ogao»«Ion« ToUlto Urttlah VomomIoiib ; ; TOTAIi ; ; ; ; GLUE, SIZE, and GELATINE…
+  <p class="ocr"><span class="mk" data-at="500">GLASS</span>— continued : „ Manufactures, Unenumerated” (I” L) <span class="mk co" data-at="1500">D«nm&amp;amp;rlc</span> (lncludltiR I’nrOo IslnntU) <span class="mk co" data-at="1620">Nether- lands</span> <span class="mk co" data-at="1740">Franco</span> <span class="mk co" data-at="1860">Spain</span> <span class="mk co" data-at="1980">Italy</span> <span class="mk co" data-at="2100">Turkey</span> <span class="mk co" data-at="2220">Egypt</span> <span class="mk co" data-at="2340">Japan</span> (Including <span class="mk co" data-at="2460">Konnoaa</span>) …. <span class="mk co" data-at="2580">United States ot America</span> …. <span class="mk co" data-at="2700">Braril</span> <span class="mk co" data-at="2820">Argen- tine Ilopubllo</span> Other Forolgn Countries Total to Forolgn Countries <span class="mk co" data-at="2940">Capo ot Good Hopo</span> <span class="mk co" data-at="3060">British India</span> <span class="mk co" data-at="3180">Auttrolln</span> <span class="mk co" data-at="3300">Kow Zealand</span> <span class="mk co" data-at="3420">Canada</span> Other British l»ogao»«Ion« ToUlto Urttlah VomomIoiib ; ; TOTAIi ; ; ; ; <span class="mk" data-at="900">GLUE</span>, <span class="mk" data-at="900">SIZE</span>, and <span class="mk" data-at="900">GELATINE</span>…
     <cite>65 words of one 210-word “sentence”: the OCR of a table in the Annual Statement of the Trade of the United Kingdom. Clifford et al. 2016, p. 118.</cite></p>
   <div class="side">
     <p><b>On the page: a table.</b> Each country is a row; glass and glue are separate headings.</p>
-    <p class="err">✗ The system linked glass, glue and gelatine to every country in it.</p>
+    <p class="err rise" data-at="4000">✗ The system linked glass, glue and gelatine to every country in it.</p>
   </div>
+  <p class="key"><span style="background:var(--hl-main)">commodity</span>&nbsp;&nbsp; <span style="background:var(--hl-second)">place</span></p>
   <aside class="notes">
-    <p>3–5. Read a few words aloud: "Forolgn Countries", "Capo ot Good Hopo", "Kow Zealand". The OCR of the day, much of it run years earlier and some from microfilm, gave no table structure, so the sentence splitter turned a whole table into one "sentence" of 210 words (p. 118). The quotation is exact, including "D«nm&amp;amp;rlc", where an XML escape survived into the published text.</p>
+    <p>4–5. Animated, about 4 seconds: the commodities highlight, then the countries, then the verdict. Same pipeline, a table instead of prose. Read a few words aloud: "Forolgn Countries", "Capo ot Good Hopo", "Kow Zealand". The OCR of the day, much of it run years earlier and some from microfilm, gave no table structure, so the sentence splitter turned a whole table into one "sentence" of 210 words (p. 118). The quotation is exact, including "D«nm&amp;amp;rlc", where an XML escape survived into the published text.</p>
     <p>The paper checked the page image: "a standard table where it is clear that 'glass', 'glue', and 'gelatine' are not actually related to all the locations found in the table" (p. 118). Our fix in 2016 was to find the table-heavy documents (titles with "Trade and navigation" and the Annual Statement) and compare results with and without them (Figures 2 and 3, copper). The tables amplified the patterns, mostly correctly, but they could not be read as tables.</p>
     <p>For this room: the statistical tables are exactly what economic historians want from these government series, and they were the part we could not use.</p>
   </aside>
@@ -138,12 +183,12 @@
   <p class="statement">From 2012 to 2016 the tables<br>and the handwriting were out of reach.<br>Now they are the data.</p>
   <div class="note">
     <p><b>2012–2016, Trading Consequences:</b> a team of five in two countries,<br>with a Digging into Data grant.</p>
-    <p><b>2026, Imperial Careers:</b> one historian with a coding agent; no grant, no research-assistant hours, about $15 of cloud computing.</p>
+    <p><b>2026, Imperial Careers:</b> one historian with a coding agent; no grant, no research-assistant hours;<br>subscriptions to Claude and Gemini, and about $15 of cloud computing.</p>
   </div>
   <aside class="notes">
-    <p>8–9. The hinge of the talk. The contrast is the one I drew at Johns Hopkins (AI and History conference, 15 October 2026, session S10: proflouishyman.github.io/ai_conference_2026/talks/S10.html): Trading Consequences was five people in two countries on a Digging into Data grant; Imperial Careers was me with a coding agent, no grant, zero RA hours and about $15 of cloud computing, not $500. (The zero RA hours is Imperial Careers only: the hand transcription of the customs ledgers in section 6 was made by a research assistant on a different project.)</p>
+    <p>8–9. The hinge of the talk. The contrast is the one I drew at Johns Hopkins (AI and History conference, 15 October 2026, session S10: proflouishyman.github.io/ai_conference_2026/talks/S10.html): Trading Consequences was five people in two countries on a Digging into Data grant; Imperial Careers was me with a coding agent, no grant, zero RA hours, my subscriptions to Claude (Claude Code) and Gemini, and about $15 of cloud computing, not $500. (The zero RA hours is Imperial Careers only: the hand transcription of the customs ledgers in section 6 was made by a research assistant on a different project.)</p>
     <p> From 2012 to 2016 it took a funded international team to mine ten million pages, and the two things this room cares about most, the statistical tables and the handwritten records, were out of reach. Today one historian with a coding agent and open-weight and commercial models reads a government serial in full, its tables cell by cell, and handwritten customs ledgers about as accurately as a person. Next: the Colonial Office List, from page image to open data.</p>
-    <p>Before moving on, ask the chat (wait 30 seconds; read out what comes in): which government serial in your collection would you read in full first, if it cost about $15?</p>
+    <p>Before moving on, ask the chat (wait 30 seconds; read out what comes in): which government serial in your collection would you read in full first, if it cost a model subscription and about $15 of computing?</p>
   </aside>
 </section>
 

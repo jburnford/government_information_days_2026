@@ -29,7 +29,7 @@ SECTIONS = ["Trading Consequences", "Page to record", "People and places", "Link
 # (slide file, [slide ids], section index or None for no route)
 ORDER = [
     ("slides_open.html", ["title", "overview"], None),
-    ("slides_2016.html", ["tc-corpus", "tc-tables", "tc-kew", "tc-scores", "tc-turn"], 0),
+    ("slides_2016.html", ["tc-corpus", "tc-coal", "tc-tables", "tc-kew", "tc-scores", "tc-turn"], 0),
     ("slides_page.html", ["pr-page", "pr-atlas", "pr-base", "pr-questions", "pr-terms", "pr-ocr", "pr-ex", "pr-ex-answer",
                           "pr-rules", "pr-hybrid", "pr-prompt", "pr-ditto", "pr-cost"], 1),
     ("slides_people.html", ["pp-forty", "pp-abery", "pp-abery-answer", "pp-three", "pp-mcp", "pp-qlever", "pp-victoria",

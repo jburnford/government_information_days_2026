@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colonial Office Lists, British Empire Documents and Linked Open Data</title>
-<!-- Written by src/build_deck.py from the slide files in src/; edit those, not this. 55 slides. -->
+<!-- Written by src/build_deck.py from the slide files in src/; edit those, not this. 56 slides. -->
 <style>
 @font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; }
 @font-face { font-family: "Atkinson Next"; src: url("fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; }
@@ -200,6 +200,24 @@ html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidde
     #tc-corpus .cname { font-size: 20px; font-weight: 700; fill: var(--title); }
     #tc-corpus .cnum { font-size: 20px; fill: var(--body); }
     #tc-corpus .csub { font-size: 17px; fill: var(--second); }
+    #tc-coal .ocr { position: absolute; left: 96px; top: 176px; width: 560px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line);
+                    font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.6; color: var(--body); }
+    #tc-coal .ocr cite, #tc-coal .recs cite { display: block; margin-top: 14px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
+    #tc-coal .recs { position: absolute; left: 790px; top: 176px; width: 400px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line);
+                     font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.45; color: var(--body); }
+    #tc-coal .recs p { margin: 0; }
+    #tc-coal .recs p + p { margin-top: 22px; }
+    #tc-coal .recs b { color: var(--title); }
+    #tc-coal .recs span { display: block; font-size: 18px; color: var(--second); }
+    #tc-coal .key { position: absolute; left: 96px; top: 560px; margin: 0; font-size: 20px; color: var(--second); }
+    #tc-coal .key .mk { padding: 0 .3em; border-radius: 3px; color: var(--body); }
+    #tc-coal .key .k1 { background: var(--hl-main); } #tc-coal .key .k2 { background: var(--hl-second); }
+    #tc-coal .key .k3 { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; padding: 0 .2em; color: var(--body); }
+    #tc-coal .mk.dt[data-at] { outline: 3px solid transparent; outline-offset: 2px; }
+    #tc-coal .mk.dt[data-at].on { background: none; outline-color: var(--accent); }
+    #tc-coal .note { top: 606px; width: 1090px; }
+    #tc-tables .key { position: absolute; left: 790px; top: 470px; margin: 0; font-size: 20px; color: var(--second); }
+    #tc-tables .key span { padding: 0 .3em; border-radius: 3px; color: var(--body); }
     #tc-tables .ocr { position: absolute; left: 96px; top: 168px; width: 620px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--neutral);
                       font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 19px; line-height: 1.5; color: var(--body); }
     #tc-tables .ocr cite { display: block; margin-top: 14px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
@@ -236,15 +254,35 @@ html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidde
   <div class="note" style="top:574px"><p>10,527,507 page images and 6.96 billion words, mined for commodities, places and dates by a team of historians and computational linguists.</p></div>
   <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="6" fill="var(--accent)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="4" fill="var(--neutral)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Trading Consequences</text></svg>
 </section>
-<section class="slide" id="tc-tables">
+<section class="slide motion" id="tc-coal">
+  <p class="label">Trading Consequences</p>
+  <h2>How it was meant to work: coal near Edmonton, 1857</h2>
+  <p class="ocr"><span class="mk dt" data-at="3000">1857</span>-033389 Mr. (iordoii?\ In traversing the course of the <span class="mk co" data-at="1400">Saskatchewan</span> had you an opportunity of making any observations upon its mineral resources ? — Very slight. I ascertained that in the neighbourhood of <span class="mk co" data-at="1800">Edmonton</span>, one of the sorts most to the eastward, <span class="mk" data-at="600">coal</span> is to be "found, and workable <span class="mk" data-at="600">coal</span>, because it was used by the blacksmith for his forge
+    <cite>OCR of a House of Commons Parliamentary Paper, 1857 (ProQuest); document 1857-033389</cite></p>
+  <svg style="position:absolute;left:676px;top:300px" width="96" height="40" aria-hidden="true">
+    <path class="draw" pathLength="1" data-at="3600" d="M6 20 H84" stroke="var(--blue-line)" stroke-width="3" fill="none"/>
+    <path d="M72 11 L86 20 L72 29" stroke="var(--blue-line)" stroke-width="3" fill="none" class="rise" data-at="4400"/>
+  </svg>
+  <div class="recs">
+    <p class="rise" data-at="4400"><b>coal · Edmonton</b><span>commodity–place · 53.53, −113.5</span></p>
+    <p class="rise" data-at="5200"><b>coal · Saskatchewan</b><span>commodity–place · 55, −106</span></p>
+    <p class="rise" data-at="6000"><b>coal · 1857</b><span>commodity–date</span></p>
+    <cite class="rise" data-at="6000">The records extracted, each place with its coordinates</cite>
+  </div>
+  <p class="key"><span class="mk k1">commodity</span>&nbsp;&nbsp; <span class="mk k2">place</span>&nbsp;&nbsp; <span class="k3">date</span></p>
+  <div class="note rise" data-at="7000"><p>Despite the OCR errors, the system linked coal to both places and to the date.</p></div>
+  <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="6" fill="var(--accent)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="4" fill="var(--neutral)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Trading Consequences</text></svg>
+</section>
+<section class="slide motion" id="tc-tables">
   <p class="label">Trading Consequences</p>
   <h2>The trade tables became one long sentence</h2>
-  <p class="ocr">GLASS— continued : „ Manufactures, Unenumerated” (I” L) D«nm&amp;amp;rlc (lncludltiR I’nrOo IslnntU) Nether- lands Franco Spain Italy Turkey Egypt Japan (Including Konnoaa) …. United States ot America …. Braril Argen- tine Ilopubllo Other Forolgn Countries Total to Forolgn Countries Capo ot Good Hopo British India Auttrolln Kow Zealand Canada Other British l»ogao»«Ion« ToUlto Urttlah VomomIoiib ; ; TOTAIi ; ; ; ; GLUE, SIZE, and GELATINE…
+  <p class="ocr"><span class="mk" data-at="500">GLASS</span>— continued : „ Manufactures, Unenumerated” (I” L) <span class="mk co" data-at="1500">D«nm&amp;amp;rlc</span> (lncludltiR I’nrOo IslnntU) <span class="mk co" data-at="1620">Nether- lands</span> <span class="mk co" data-at="1740">Franco</span> <span class="mk co" data-at="1860">Spain</span> <span class="mk co" data-at="1980">Italy</span> <span class="mk co" data-at="2100">Turkey</span> <span class="mk co" data-at="2220">Egypt</span> <span class="mk co" data-at="2340">Japan</span> (Including <span class="mk co" data-at="2460">Konnoaa</span>) …. <span class="mk co" data-at="2580">United States ot America</span> …. <span class="mk co" data-at="2700">Braril</span> <span class="mk co" data-at="2820">Argen- tine Ilopubllo</span> Other Forolgn Countries Total to Forolgn Countries <span class="mk co" data-at="2940">Capo ot Good Hopo</span> <span class="mk co" data-at="3060">British India</span> <span class="mk co" data-at="3180">Auttrolln</span> <span class="mk co" data-at="3300">Kow Zealand</span> <span class="mk co" data-at="3420">Canada</span> Other British l»ogao»«Ion« ToUlto Urttlah VomomIoiib ; ; TOTAIi ; ; ; ; <span class="mk" data-at="900">GLUE</span>, <span class="mk" data-at="900">SIZE</span>, and <span class="mk" data-at="900">GELATINE</span>…
     <cite>65 words of one 210-word “sentence”: the OCR of a table in the Annual Statement of the Trade of the United Kingdom. Clifford et al. 2016, p. 118.</cite></p>
   <div class="side">
     <p><b>On the page: a table.</b> Each country is a row; glass and glue are separate headings.</p>
-    <p class="err">✗ The system linked glass, glue and gelatine to every country in it.</p>
+    <p class="err rise" data-at="4000">✗ The system linked glass, glue and gelatine to every country in it.</p>
   </div>
+  <p class="key"><span style="background:var(--hl-main)">commodity</span>&nbsp;&nbsp; <span style="background:var(--hl-second)">place</span></p>
   <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="6" fill="var(--accent)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="4" fill="var(--neutral)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Trading Consequences</text></svg>
 </section>
 <section class="slide" id="tc-kew">
@@ -299,7 +337,7 @@ html, body { margin: 0; height: 100%; background: var(--ground); overflow: hidde
   <p class="statement">From 2012 to 2016 the tables<br>and the handwriting were out of reach.<br>Now they are the data.</p>
   <div class="note">
     <p><b>2012–2016, Trading Consequences:</b> a team of five in two countries,<br>with a Digging into Data grant.</p>
-    <p><b>2026, Imperial Careers:</b> one historian with a coding agent; no grant, no research-assistant hours, about $15 of cloud computing.</p>
+    <p><b>2026, Imperial Careers:</b> one historian with a coding agent; no grant, no research-assistant hours;<br>subscriptions to Claude and Gemini, and about $15 of cloud computing.</p>
   </div>
   <svg class="where" width="500" height="20" aria-hidden="true"><path d="M6 10 H222" stroke="var(--neutral)" stroke-width="3"/><circle cx="6" cy="10" r="6" fill="var(--accent)"/><circle cx="42" cy="10" r="4" fill="var(--neutral)"/><circle cx="78" cy="10" r="4" fill="var(--neutral)"/><circle cx="114" cy="10" r="4" fill="var(--neutral)"/><circle cx="150" cy="10" r="4" fill="var(--neutral)"/><circle cx="186" cy="10" r="4" fill="var(--neutral)"/><circle cx="222" cy="10" r="4" fill="var(--neutral)"/><text x="240" y="15">Trading Consequences</text></svg>
 </section>
