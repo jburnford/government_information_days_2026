@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 2: Page to record</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py takes the
+     <section class="slide"> elements. Sources: the Johns Hopkins workshop (~/johnhopkins, outputs/structure/),
+     the SSHA deck (~/ceylon/ssha_talk/slides_02_06.html) and Imperial Careers (~/col_matching). -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 8. The printed page (SSHA s02) -->
+<section class="slide" id="pr-page">
+  <style>
+    /* Section 2 styles, scoped to the pr- slides */
+    #pr-terms .def { position: absolute; left: 96px; width: 1090px; display: grid; grid-template-columns: 300px 1fr; column-gap: 40px; }
+    #pr-terms .term { font-size: 27px; font-weight: 700; color: var(--accent); line-height: 1.3; }
+    #pr-terms .what { font-size: 24px; line-height: 1.4; color: var(--body); }
+    #pr-terms .eg { font-size: 19px; line-height: 1.4; color: var(--second); margin-top: 8px; }
+    .pr-q { font-size: 20px; fill: var(--body); }
+    .pr-d { font-size: 17px; fill: var(--second); }
+    .pr-raw { margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--blue-line); font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 21px; line-height: 1.45; color: var(--body); }
+    .pr-src { font-size: 16px; color: var(--second); margin-top: 10px; }
+    #pr-ocr .raw { position: absolute; left: 450px; top: 176px; width: 730px; }
+    #pr-ocr .loc { position: absolute; left: 450px; top: 336px; width: 730px; display: grid; grid-template-columns: 210px 1fr; row-gap: 6px; font-size: 19px; }
+    #pr-ocr .loc dt { color: var(--second); }
+    #pr-ocr .loc dd { margin: 0; font-family: "Atkinson Mono", ui-monospace, monospace; color: var(--title); }
+    #pr-ocr .note { left: 450px; width: 730px; top: 556px; font-size: 21px; }
+    #pr-ex .steps { position: absolute; left: 96px; top: 168px; width: 560px; font-size: 25px; line-height: 1.4; }
+    #pr-ex .steps li { margin: 0 0 16px; padding-left: 6px; }
+    #pr-ex .steps ol { margin: 0; padding-left: 30px; }
+    #pr-ex .addr { position: absolute; left: 96px; top: 536px; font-size: 25px; font-weight: 700; color: var(--accent); }
+    #pr-ex .addr a { text-decoration: underline; text-underline-offset: 4px; }
+    #pr-ex .shot { position: absolute; left: 700px; top: 168px; width: 490px; border: 1px solid var(--rule); border-radius: 4px; }
+    #pr-ex .shotcap { position: absolute; left: 700px; top: 372px; width: 490px; font-size: 16px; color: var(--second); }
+    #pr-ex .qr { position: absolute; left: 700px; top: 428px; width: 150px; height: 150px; padding: 8px; background: #FDFCF9; border-radius: 4px; }
+    #pr-ex .qrcap { position: absolute; left: 880px; top: 470px; width: 300px; font-size: 18px; color: var(--second); line-height: 1.4; }
+    #pr-rules .lead { position: absolute; left: 96px; top: 150px; width: 1090px; font-size: 21px; line-height: 1.4; }
+    #pr-rules .rows { position: absolute; left: 96px; top: 244px; width: 1090px; display: grid; grid-template-columns: 170px 400px 300px 220px; row-gap: 14px; font-size: 19px; line-height: 1.3; align-items: baseline; }
+    #pr-rules .h { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--second); }
+    #pr-rules .who { color: var(--second); }
+    #pr-rules .cl { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 17px; color: var(--title); padding-right: 16px; }
+    #pr-rules .got { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 17px; color: var(--body); padding-right: 12px; }
+    #pr-rules .score { position: absolute; left: 96px; top: 524px; width: 1090px; display: flex; gap: 36px; }
+    #pr-rules .score div { font-size: 18px; line-height: 1.35; color: var(--body); width: 340px; }
+    #pr-rules .score b { display: block; font-size: 30px; color: var(--accent); }
+    #pr-rules .cap { position: absolute; left: 96px; top: 618px; width: 1090px; font-size: 20px; color: var(--body); }
+    #pr-prompt .quotes { position: absolute; left: 96px; top: 160px; width: 1090px; }
+    #pr-prompt .pr-raw { font-size: 20px; margin-bottom: 18px; }
+    #pr-prompt .pr-raw b { color: var(--title); }
+    #pr-prompt .note { top: 560px; width: 1090px; }
+    #pr-ditto .quote { position: absolute; left: 96px; top: 160px; width: 1090px; }
+    #pr-ditto .pr-raw { font-size: 20px; }
+    #pr-ditto .step { position: absolute; top: 330px; width: 300px; font-size: 20px; line-height: 1.35; }
+    #pr-ditto .step .k { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--second); display: block; margin-bottom: 8px; }
+    #pr-ditto .step .v { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 20px; display: block; margin-bottom: 8px; }
+    #pr-ditto .step .c { font-size: 17px; color: var(--second); display: block; }
+    #pr-ditto .log { position: absolute; left: 96px; top: 496px; width: 1090px; font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 18px; color: var(--body); }
+    #pr-ditto .strip { position: absolute; left: 96px; top: 560px; width: 1090px; font-size: 20px; color: var(--body); }
+    #pr-cost .nums { position: absolute; left: 96px; top: 176px; width: 470px; }
+    #pr-cost .nums p { font-size: 20px; line-height: 1.35; margin-bottom: 26px; color: var(--body); }
+    #pr-cost .nums b { display: block; font-size: 38px; color: var(--accent); }
+    #pr-cost .note { left: 96px; top: 560px; width: 1090px; font-size: 21px; }
+  </style>
+  <p class="label">Page to record</p>
+  <h2>Thousands of pages like this</h2>
+  <img class="page" src="images/col1913-pp561-562.webp" alt="Two facing pages of the Colonial Office List for 1913: dense columns of abbreviated biographies from Kelly to King">
+  <p class="pagecap">The Colonial Office List for 1913, pp. 561–562. Scan digitised by Google, from the Internet Archive.</p>
+  <div class="side">
+    <p><b>Two facing pages, about forty compressed lives.</b></p>
+    <p>85 volumes read, 1867 to 1966, with the India Office List alongside.</p>
+    <p>The same official returns in edition after edition, so one person may be printed forty times.</p>
+  </div>
+  <aside class="notes">
+    <p>9–10. One simple point before the video: this pipeline turned thousands of printed pages like these into the animated atlas that follows. Two facing pages of the Record of Services hold about forty compressed biographies.</p>
+    <p>The project read 85 volumes, 1867–1966: the Colonial Office Lists, with the 1935 Dominions Office List and the 1951–65 Commonwealth Relations Office Lists, plus the India Office List. The List was first published in 1862; the project’s digitised run starts in 1867.</p>
+    <p>Credit where it is due: the Colonial Office List scans are Internet Archive copies of volumes Google digitised; the first page of each still carries the Google Books notice. The India Office Lists came from the British Library. None of this work starts without that digitisation and its metadata. (Source: col_matching/docs/OCR_AND_PARSING.md.)</p>
+  </aside>
+</section>
+
+<!-- 9. The atlas video (SSHA s03) -->
+<section class="slide video" id="pr-atlas">
+  <video controls muted playsinline preload="metadata" poster="images/pr-combined-mobility-poster.jpg" aria-label="Animated atlas of imperial career postings, from the Colonial and India Office Lists">
+    <source src="videos/pr-combined-mobility.mp4" type="video/mp4">
+  </video>
+  <aside class="notes">
+    <p>10–11. Let the 56-second video run; it starts muted when the slide opens. It is an earlier export of the atlas: the counts on the next slide supersede its caption. Each arc joins two recorded postings in order; these are not observed journeys, and capitals are plotting points, not residences. Zoom: share with "Optimize for video clip" on. The video is a local copy in this site (videos/pr-combined-mobility.mp4), so it plays without the network; the live atlas is at jimclifford.ca/col_matching.</p>
+  </aside>
+</section>
+
+<!-- 10. From pages to a base (SSHA s04) -->
+<section class="slide" id="pr-base">
+  <p class="label">Page to record</p>
+  <h2>From pages to ground others can build on</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="A trunk line with stations: 85 volumes, about 199,000 printed entries, about 47,000 people, about 305,000 career events, arriving at the base. From the base three branches leave: Ceylon, Canada78, and a dotted branch for a build that is not yet there.">
+    <path class="line" stroke="var(--career)" d="M130 350 H800"/>
+    <path class="line" stroke="var(--career)" d="M800 350 H856 L936 270 H1180"/>
+    <path class="line" stroke="var(--career)" d="M800 350 H1180"/>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M856 350 L936 430 H1180"/>
+    <circle class="st" cx="130" cy="350" r="8"/><text class="big" x="130" y="296" text-anchor="middle">85</text><text class="stn" x="130" y="392" text-anchor="middle">volumes</text><text class="yr" x="130" y="414" text-anchor="middle">1867–1966</text>
+    <circle class="st" cx="300" cy="350" r="8"/><text class="big" x="300" y="296" text-anchor="middle">199,000</text><text class="stn" x="300" y="392" text-anchor="middle">printed entries</text><text class="yr" x="300" y="414" text-anchor="middle">Colonial Office List</text>
+    <circle class="st" cx="470" cy="350" r="8"/><text class="big" x="470" y="296" text-anchor="middle">47,000</text><text class="stn" x="470" y="392" text-anchor="middle">people</text><text class="yr" x="470" y="414" text-anchor="middle">across both Lists</text>
+    <circle class="st" cx="640" cy="350" r="8"/><text class="big" x="640" y="296" text-anchor="middle">305,000</text><text class="stn" x="640" y="392" text-anchor="middle">career events</text><text class="yr" x="640" y="414" text-anchor="middle">dated and placed</text>
+    <circle class="st" cx="800" cy="350" r="15" stroke-width="4"/><text class="stn" x="800" y="296" text-anchor="middle" style="font-size:24px">The base</text><text class="yr" x="800" y="398" text-anchor="middle">places, people,</text><text class="yr" x="800" y="418" text-anchor="middle">years</text>
+    <circle class="st" cx="1050" cy="270" r="8"/><text class="stn" x="1050" y="244" text-anchor="middle">Ceylon</text>
+    <circle class="st" cx="1050" cy="350" r="8"/><text class="stn" x="1050" y="324" text-anchor="middle">Canada78</text>
+    <circle class="st" cx="1050" cy="430" r="8" style="stroke:var(--neutral)"/><text class="stn" x="1050" y="466" text-anchor="middle" style="fill:var(--second)">your build</text>
+  </svg>
+  <div class="note" style="top:530px">
+    <p>The Lists give the terrain: places as they were, the people who ran them, and the years. Other sources are built on top.</p>
+    <p class="small">Counts are rounded.</p>
+  </div>
+  <aside class="notes">
+    <p>11–12. The headline numbers, rounded (October 2026 build, as on the SSHA slide): 85 volumes; about 199,000 printed entries in the Colonial Office List (199,099 in the September build used on the identity slide; the SSHA slide rounded an October recount to 196,000 — [TBD: Jim to confirm which build to cite]); about 47,000 people across both Lists (27,526 Colonial Office and 19,400 India Office person records, resolved within each List, so the sum includes some cross-service overlap); about 305,000 career events (180,470 + 124,694, from the Imperial Careers README).</p>
+    <p>The point for this section: the base is a set of places as they were, people and years that other projects can build on. Ceylon and Canada78 are two such builds, later in the workshop; the dotted line is anyone else’s.</p>
+  </aside>
+</section>
+
+<!-- 11. Three questions -->
+<section class="slide" id="pr-questions">
+  <p class="label">Page to record</p>
+  <h2>Three questions a historian owns</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="The pipeline as a line with five stations: OCR text from 85 volumes; Structure, asking what is a record here, where the historian decides what counts as an event; Clean, asking one person or two, deciding to merge, keep apart or review; Ground, asking which place and which person, deciding supported, unresolved or wrong; Graph and atlas. A return line runs back from the atlas to Structure: see, fix the rule, rerun every affected record.">
+    <path class="line" stroke="var(--career)" d="M110 300 H1170"/>
+    <path class="line" stroke="var(--blue-line)" stroke-width="4" d="M1170 300 V470 H390 V316"/>
+    <path d="M381 330 L390 314 L399 330" fill="none" stroke="var(--blue-line)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle class="st" cx="150" cy="300" r="8"/><text class="stn" x="150" y="268" text-anchor="middle">OCR text</text><text class="pr-d" x="150" y="338" text-anchor="middle">85 volumes</text>
+    <circle class="st" cx="390" cy="300" r="8"/><text class="stn" x="390" y="268" text-anchor="middle">Structure</text>
+    <text class="pr-q" x="404" y="342">What is a record here?</text><text class="pr-d" x="404" y="368">You decide what counts</text><text class="pr-d" x="404" y="390">as an event</text>
+    <circle class="st" cx="630" cy="300" r="8"/><text class="stn" x="630" y="268" text-anchor="middle">Clean</text>
+    <text class="pr-q" x="644" y="342">One person or two?</text><text class="pr-d" x="644" y="368">Merge, keep apart,</text><text class="pr-d" x="644" y="390">or review</text>
+    <circle class="st" cx="870" cy="300" r="8"/><text class="stn" x="870" y="268" text-anchor="middle">Ground</text>
+    <text class="pr-q" x="884" y="342">Which place? Which person?</text><text class="pr-d" x="884" y="368">Supported, unresolved,</text><text class="pr-d" x="884" y="390">or wrong</text>
+    <circle class="st" cx="1110" cy="300" r="8"/><text class="stn" x="1110" y="268" text-anchor="middle">Graph and atlas</text>
+    <text class="ln" x="780" y="500" text-anchor="middle" fill="var(--accent)">see · fix the rule · rerun every affected record</text>
+  </svg>
+  <div class="note" style="top:560px">
+    <p>The coding agent writes scripts that apply these decisions at scale. The decisions stay with the historian.</p>
+  </div>
+  <aside class="notes">
+    <p>12–13. A historian turning a text into data asks three questions of it, and each has a decision the historian must own: what counts as an event (structure), which entries are one person (clean), and what a retrieved identifier asserts (ground). Models and scripts carry those decisions across the collection; their output still needs review.</p>
+    <p>The return line is the working loop: build, extract, visualise, see a problem, fix the rule, rerun it for every affected record. We start after OCR. This section is the first question; the next section is the other two. (Hopkins workshop, "Three questions".)</p>
+  </aside>
+</section>
+
+<!-- 12. Definitions -->
+<section class="slide" id="pr-terms">
+  <p class="label">Page to record</p>
+  <h2>Three kinds of AI in this workshop</h2>
+  <div class="def" style="top:180px">
+    <div class="term">OCR model</div>
+    <div><p class="what">Turns a page image into text, block by block, and records where on the page each block sits.</p>
+    <p class="eg">For example: Infinity-Parser2-Pro, an open model, read the Colonial Office Lists on the Alliance’s Nibi cluster.</p></div>
+  </div>
+  <div class="def" style="top:336px">
+    <div class="term">Coding agent</div>
+    <div><p class="what">Writes and runs code on your own computer from plain-language instructions, with your permission.</p>
+    <p class="eg">For example: Claude Code (Anthropic, commercial) built the pipeline. It did not read the careers.</p></div>
+  </div>
+  <div class="def" style="top:492px">
+    <div class="term">Open-weight model</div>
+    <div><p class="what">A language model whose trained weights anyone can download and run on their own hardware.</p>
+    <p class="eg">For example: Qwen3.6-35B-A3B, from Alibaba’s Qwen team, read all 65,239 careers.</p></div>
+  </div>
+  <aside class="notes">
+    <p>13–14. Three terms, because "AI" hides three different jobs. The OCR model turns the scan into text with positions (Infinity-Parser2-Pro, FP8, served with vLLM on an H100 GPU on the Alliance's Nibi cluster; the India Office Lists were read with Chandra 2 — col_matching/docs/OCR_AND_PARSING.md). The coding agent is the interactive tool I worked with: it read samples, discussed the approach and wrote the scripts; it is a commercial service. The open-weight model is what the scripts called to read each entry; because the weights are downloadable, the same work can run on a desktop, a university cluster or a hosted service, and it can be rerun years from now.</p>
+    <p>For this room: open weights matter for reproducibility and preservation in the same way open formats do.</p>
+  </aside>
+</section>
+
+<!-- 13. The raw OCR, with its locator -->
+<section class="slide" id="pr-ocr">
+  <p class="label">Page to record</p>
+  <h2>Every block of OCR keeps its place on the page</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="A diagram of page 614 of the 1936 Dominions Office and Colonial Office List as the OCR model saw it: two columns of text blocks, each a box. Block 11, Balmer's entry, near the foot of the left column, is highlighted. A footer block at the bottom reads Digitized by Google.">
+    <rect x="96" y="168" width="278" height="420" fill="var(--ground)" stroke="var(--rule)" stroke-width="2"/>
+    <rect x="120.7" y="183.6" width="12.4" height="7.1" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="147.0" y="183.1" width="184.3" height="7.6" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="195.8" width="117.2" height="36.9" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="231.3" width="116.5" height="36.1" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="266.6" width="116.5" height="16.1" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="281.8" width="116.0" height="25.7" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="306.7" width="116.0" height="31.0" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="336.8" width="116.0" height="20.7" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="356.7" width="116.0" height="71.1" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="426.4" width="116.0" height="31.8" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="457.4" width="116.0" height="81.3" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="120.0" y="537.9" width="116.0" height="25.4" rx="1.5" fill="var(--hl-main)" stroke="var(--accent)" stroke-width="2.5"/>
+    <rect x="119.2" y="562.4" width="116.9" height="11.0" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="195.8" width="121.8" height="96.5" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="291.5" width="118.7" height="25.9" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="316.5" width="118.2" height="46.6" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="361.7" width="117.4" height="51.7" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="412.0" width="116.3" height="20.8" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="432.4" width="116.9" height="50.5" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="482.0" width="116.5" height="26.6" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="239.6" y="507.7" width="116.3" height="65.7" rx="1.5" fill="none" stroke="var(--neutral)" stroke-width="1.2"/>
+    <rect x="257.7" y="571.2" width="57.2" height="12.4" rx="1.5" fill="none" stroke="var(--second)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text class="pr-d" x="96" y="614">Page 614: 22 blocks, as the model saw them.</text><text class="pr-d" x="96" y="636" style="font-weight:700;fill:var(--accent)">Highlighted: block 11, Balmer’s entry.</text>
+  </svg>
+  <div class="raw">
+    <p class="pr-raw">BALMER, F. E.—Dep. chief acctnt., G.P.O., E. Africa Prot., Mar., 1919; ch. acctnt., G.P.O., Kenya, Oct., 1919; ch. acctnt., Kenya-Uganda-Tanganyika post and tel. service, 1933; senr. dep. P.M.G., do., 1935.</p>
+  </div>
+  <dl class="loc">
+    <dt>edition</dt><dd>1936</dd>
+    <dt>printed page</dt><dd>614</dd>
+    <dt>OCR page index</dt><dd>832</dd>
+    <dt>block</dt><dd>11 · category: text</dd>
+    <dt>bounding box</dt><dd>[142, 2184, 827, 2334]</dd>
+    <dt>record ID</dt><dd>kgp_col1936-p832b11</dd>
+  </dl>
+  <div class="note">
+    <p>The model also read the scan’s own credit line as a block: <b>“Digitized by Google”</b>.</p>
+  </div>
+  <aside class="notes">
+    <p>14–15. This is the actual OCR output for one entry, before anything else touched it: F. E. Balmer, 1936 edition (Dominions Office and Colonial Office List), printed page 614. The OCR model returns the page as blocks, each with a category (text, header, footer) and a bounding box in pixels; the diagram on the left is drawn from those boxes for this page. Every record in the dataset keeps this path back to the page: edition, page index, block, box. Its ID, kgp_col1936-p832b11, is built from them.</p>
+    <p>Source: col_matching raw_ocr/json/ColonialOfficeList1936.pdf/result.json, page index 832, block 11 (saved for the workshop as johnhopkins/outputs/structure/balmer-raw-ocr.json). OCR by Infinity-Parser2-Pro.</p>
+    <p>For this room: the footer block is the Google digitisation notice, so the provenance of the scan survives inside the OCR. What was not recorded, and should be next time: the model checkpoint revision, decoding settings and batch job IDs (OCR_AND_PARSING.md says plainly that these are not recoverable).</p>
+  </aside>
+</section>
+
+<!-- 14. Exercise 1 -->
+<section class="slide" id="pr-ex">
+  <p class="label">Page to record · Exercise 1</p>
+  <h2>Exercise 1: mark up Balmer</h2>
+  <div class="steps">
+    <ol>
+      <li>Open the link in the chat and choose <b>entry 2</b>, Balmer.</li>
+      <li>Tag the last two positions, with their places and years. <b>Three minutes.</b></li>
+      <li>Then answer in the chat: what does <b>“do.”</b> inherit, and where should that decision be recorded?</li>
+    </ol>
+  </div>
+  <p class="addr"><a href="exercises/annotate/" target="_blank" rel="noopener">jimclifford.ca/government_information_days_2026/<br>exercises/annotate/</a></p>
+  <img class="shot" src="images/pr-annotate.webp" alt="The mark-up page: an entry from the Colonial Office List with buttons for tagging positions, places and years">
+  <p class="shotcap">The mark-up page. It runs in the browser; nothing is sent anywhere.</p>
+  <img class="qr" src="images/pr-qr-annotate.svg" alt="QR code for the mark-up exercise">
+  <p class="qrcap">Or scan this with a phone.</p>
+  <aside class="notes">
+    <p>15–20. Paste the address into the Zoom chat now: jimclifford.ca/government_information_days_2026/exercises/annotate/ (or ask the host to). Three minutes marking, then answers in the chat. Protect this time: say "three minutes, starting now", stop talking, and don't advance until at least three answers are in the chat. If the link fails for someone, they can answer from the quotation on the screen. The next slide is the debrief.</p>
+    <p>Ask for reasons, not a show of confidence: what does "do." (ditto, "the same as before") point back to? The preceding place, Kenya-Uganda-Tanganyika. Where should that decision be recorded? In the record itself, flagged as inherited, not silently filled in, so anyone can see it was an inference.</p>
+    <p>The page loads only its own list of entries (bios.json) and keeps the tags in the browser; "Copy summary for chat" puts a one-line summary on the clipboard to paste into the Zoom chat. It also has a Compare button that shows what the pipeline extracted for the same entry.</p>
+  </aside>
+</section>
+
+<!-- 14b. Exercise 1 debrief -->
+<section class="slide" id="pr-ex-answer">
+  <style>
+    #pr-ex-answer .quote { position: absolute; left: 96px; top: 160px; width: 1090px; }
+    #pr-ex-answer .pr-raw { font-size: 20px; }
+    #pr-ex-answer .grid { position: absolute; left: 96px; top: 300px; width: 1090px; display: grid; grid-template-columns: 300px 230px 360px 160px; column-gap: 16px; row-gap: 18px; font-size: 21px; line-height: 1.35; }
+    #pr-ex-answer .grid .h { font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--second); }
+    #pr-ex-answer .grid .m { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 19px; }
+    #pr-ex-answer .note { top: 516px; }
+  </style>
+  <p class="label">Page to record · Exercise 1</p>
+  <h2>Balmer: the last two positions</h2>
+  <div class="quote">
+    <p class="pr-raw">… ch. acctnt., Kenya-Uganda-Tanganyika post and tel. service, 1933; senr. dep. P.M.G., <b>do.</b>, 1935.</p>
+  </div>
+  <div class="grid">
+    <span class="h">Printed clause</span><span class="h">Position</span><span class="h">Place</span><span class="h">Year</span>
+    <span class="m">ch. acctnt., … 1933</span><span>chief accountant</span><span>Kenya-Uganda-Tanganyika post and telegraph service</span><span>1933</span>
+    <span class="m">senr. dep. P.M.G., do., 1935</span><span>senior deputy postmaster general</span><span><b>the same service</b>, from “do.”</span><span>1935</span>
+  </div>
+  <div class="note">
+    <p><b>“do.”</b> is ditto: the place carries over from the clause before.</p>
+    <p>Record that as a decision, in the record itself: the place is flagged as inherited, with the reason, so anyone can see it was inferred and not printed.</p>
+  </div>
+  <aside class="notes">
+    <p>20–21. Debrief: don't skip this. At Hopkins the exercise ran about two minutes and nobody came back to it. Read two or three answers from the chat aloud, with the names people chose to show, then put up this slide.</p>
+    <p>The answer: "do." (ditto) means the same as before, so the 1935 position inherits the place from the 1933 clause, the Kenya-Uganda-Tanganyika post and telegraph service. Where the decision belongs: in the record, flagged as inherited, not silently filled in. Ask the librarians: is this an authority-control decision or a transcription decision? Both answers are defensible; what matters is that it is written down.</p>
+    <p>Next slide: what the project's own rules made of the same clause. Source: Colonial Office List 1936, printed page 614, record kgp_col1936-p832b11.</p>
+  </aside>
+</section>
+
+<!-- 15. Rules: mostly right, quietly wrong (animated) -->
+<section class="slide motion" id="pr-rules">
+  <p class="label">Page to record</p>
+  <h2>Rules: mostly right, quietly wrong</h2>
+  <p class="lead rise" data-at="300">The project’s own rule-based parser: <b>258 lines of Python</b>, run on every printed biography in 66 editions. It knows months, abbreviations and ditto marks, and refuses a whole entry it cannot parse.</p>
+  <div class="rows">
+    <span class="h">Entry</span><span class="h">Printed clause</span><span class="h">The rules returned</span><span class="h">Verdict</span>
+    <span class="who rise" data-at="1100">Balmer, 1936</span><span class="cl rise" data-at="1100">ch. acctnt., G.P.O., Kenya, Oct., 1919</span><span class="got" data-at="1600">place: Kenya · 1919</span><span data-at="2050"><span class="ok">✓ regular shape works</span></span>
+    <span class="who rise" data-at="2600">Balmer, 1936</span><span class="cl rise" data-at="2600">senr. dep. P.M.G., do., 1935</span><span class="got" data-at="3100">place: Dominions Office · 1935</span><span data-at="3550"><span class="err">✗ two rules collide</span></span>
+    <span class="who rise" data-at="4100">Connolly, 1940</span><span class="cl rise" data-at="4100">agt. gen. in London for Malta, 1930</span><span class="got" data-at="4600">place: Western Australia · 1930</span><span data-at="5050"><span class="err">✗ accepted, and wrong</span></span>
+    <span class="who rise" data-at="5600">Wodehouse, 1867</span><span class="cl rise" data-at="5600">and in 1861 was appointed governor of the Cape of Good Hope</span><span class="got" data-at="6100">entry refused; the model read it: 9 events</span><span data-at="6550"><span class="ok">✓ refused, not guessed</span></span>
+  </div>
+  <div class="score">
+    <div class="rise" data-at="7300"><b>78%</b>of 202,100 biographies parsed by rules</div>
+    <div class="rise" data-at="7300"><b>61% → 96%</b>rules’ share, 1888 against 1960</div>
+    <div class="rise" data-at="7300"><b>3,755</b>places dropped, recovered later</div>
+  </div>
+  <p class="cap rise" data-at="8100">Rules are fast and exact on regular entries. The dangerous errors are the confident ones.</p>
+  <aside class="notes">
+    <p>21–22. Animated, about 8 seconds; press r to replay. These are the project's real rule-based parser and its saved output, not a mock-up (johnhopkins/outputs/structure/rules-parser-examples.json; col_matching col_match/services/rules_parse.py). The parser is not naive: it splits at semicolons because the printer did, and it has a month list, an abbreviation gazetteer, ditto handling and all-or-nothing refusal.</p>
+    <p>It parsed 157,108 of 202,100 printed Colonial Office biographies across 66 editions (77.7%); its share rises from 61% (1888) to 96% (1960) as house style became more regular. The refusal works: Wodehouse's 1867 prose entry was refused and the model read all nine events. The problem is what the rules accept. Balmer's "do." became Dominions Office, because the abbreviation "do" fires before the ditto rule; Connolly's Malta posting was accepted with Western Australia carried forward. A later pass recovered 3,755 places the rules had dropped because the colony sat mid-clause.</p>
+    <p>Question for the chat: what rule would you add next, and what would it break?</p>
+  </aside>
+</section>
+
+<!-- 16. The hybrid -->
+<section class="slide" id="pr-hybrid">
+  <p class="label">Page to record</p>
+  <h2>Python, then the model, then Python</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="The final records as a line with four stations: Python expands known abbreviations and keeps the rest as printed; Qwen reads every career, 65,239 of them, one entry in and one JSON record out; Python checks, dropping any place or year not in the source and applying logged fixes; the record, with its way back to the page.">
+    <text class="ln" x="110" y="214" fill="var(--second)">The final records, 65,239 careers</text>
+    <path class="line" stroke="var(--career)" d="M110 300 H1170"/>
+    <circle class="st" cx="170" cy="300" r="8"/><text class="stn" x="170" y="268" text-anchor="middle">Python</text>
+    <text class="pr-d" x="170" y="338" text-anchor="middle">expands known</text><text class="pr-d" x="170" y="360" text-anchor="middle">abbreviations; keeps</text><text class="pr-d" x="170" y="382" text-anchor="middle">the rest as printed</text>
+    <circle class="st" cx="470" cy="300" r="15" stroke-width="4"/><text class="stn" x="470" y="262" text-anchor="middle">Qwen reads every career</text>
+    <text class="pr-d" x="470" y="344" text-anchor="middle">one entry in, one JSON record out:</text><text class="pr-d" x="470" y="366" text-anchor="middle">position, place and dates, bound across</text><text class="pr-d" x="470" y="388" text-anchor="middle">ditto, elided and concurrent clauses</text>
+    <circle class="st" cx="800" cy="300" r="8"/><text class="stn" x="800" y="268" text-anchor="middle">Python checks</text>
+    <text class="pr-d" x="800" y="338" text-anchor="middle">drops any place or year</text><text class="pr-d" x="800" y="360" text-anchor="middle">not in the source;</text><text class="pr-d" x="800" y="382" text-anchor="middle">applies logged fixes</text>
+    <circle class="st" cx="1080" cy="300" r="8"/><text class="stn" x="1080" y="268" text-anchor="middle">The record</text>
+    <text class="pr-d" x="1080" y="338" text-anchor="middle">with its edition,</text><text class="pr-d" x="1080" y="360" text-anchor="middle">page and block</text>
+  </svg>
+  <div class="note" style="top:480px">
+    <p><b>Claude Code helped build the pipeline. Qwen read the entries.</b></p>
+    <p>Python does what is regular and checkable; the model does what needs reading.</p>
+  </div>
+  <aside class="notes">
+    <p>22–23. The design is a division of work, developed with Claude Code from samples of the raw OCR. There were two stages. Stage 1 read every printed edition to link entries into people: Python rules parsed the regular entries and refused the rest whole, and Qwen read the refused ones (78% rules overall). Stage 2, shown here, produced the final records: after the rules' silent errors on the previous slide, Qwen read every one of the 65,239 deduplicated careers, after Python expanded known abbreviations; Python then checked every place and year against the source text and applied logged corrections.</p>
+    <p>Model: Qwen3.6-35B-A3B, an open-weight model, about 3 billion parameters active per token, so one GPU runs it quickly. Compare sample outputs with the OCR before increasing the run size. (Hopkins workshop, "Develop the hybrid with Claude Code".)</p>
+  </aside>
+</section>
+
+<!-- 17. The prompt -->
+<section class="slide" id="pr-prompt">
+  <p class="label">Page to record</p>
+  <h2>The prompt is the decisions</h2>
+  <div class="quotes">
+    <p class="pr-raw">Extract ONLY what is printed; never invent or infer facts.</p>
+    <p class="pr-raw"><b>events:</b> one object per distinct posting. EXPLODE compound/concurrent clauses into separate events</p>
+    <p class="pr-raw"><b>place:</b> … AS PRINTED … If the clause names no place, carry over the previous clause’s place and set place_inherited=true … Inheritance stops when a transfer is stated.</p>
+    <p class="pr-raw"><b>birth_year:</b> only if explicitly printed (‘B. 1872’); else null. NEVER infer from the earliest career date.</p>
+    <p class="pr-src">From the system prompt sent with each of 65,239 career records (extraction-prompt.txt).</p>
+  </div>
+  <div class="note">
+    <p>Each rule is a historian’s decision written down. Most exist because an earlier run broke them.</p>
+  </div>
+  <aside class="notes">
+    <p>23–24. The system prompt is the standing instruction sent with every career record; the entry itself follows. These four lines are quoted from the saved prompt (johnhopkins/outputs/structure/extraction-prompt.txt, lines 1, 3, 5 and 10; the place line is shortened with ellipses). The place rule is the ditto decision from the exercise, written down. The birth-year rule exists because an early run read "Apl., 1898", an appointment date, as a birth year.</p>
+    <p>For this room: the prompt is documentation. It belongs with the dataset, versioned, like a cataloguing manual.</p>
+  </aside>
+</section>
+
+<!-- 18. Balmer's ditto, resolved (animated error and fix) -->
+<section class="slide motion" id="pr-ditto">
+  <p class="label">Page to record</p>
+  <h2>Balmer’s ditto, resolved</h2>
+  <div class="quote">
+    <p class="pr-raw">BALMER, F. E.—… ch. acctnt., <span class="mk co" data-at="2200">Kenya-Uganda-Tanganyika</span> post and tel. service, 1933; senr. dep. P.M.G., <span class="mk" data-at="700">do.</span>, 1935.</p>
+  </div>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" aria-hidden="true">
+    <g class="rise" data-at="3000"><path d="M412 366 H458" stroke="var(--blue-line)" stroke-width="3"/><path d="M450 359 L462 366 L450 373" fill="none" stroke="var(--blue-line)" stroke-width="3"/></g>
+    <g class="rise" data-at="4300"><path d="M790 366 H836" stroke="var(--blue-line)" stroke-width="3"/><path d="M828 359 L840 366 L828 373" fill="none" stroke="var(--blue-line)" stroke-width="3"/></g>
+  </svg>
+  <div class="step rise" data-at="1500" style="left:96px">
+    <span class="k">✗ Before</span>
+    <span class="v">place: <span class="strike" data-at="2800">"do."</span></span>
+    <span class="c">saved extraction output, event 4</span>
+  </div>
+  <div class="step rise" data-at="3000" style="left:476px">
+    <span class="k">Checked</span>
+    <span class="v" style="font-family:inherit">Does the previous event have a place?</span>
+    <span class="c">yes: Kenya-Uganda-Tanganyika</span>
+  </div>
+  <div class="step rise" data-at="4300" style="left:856px">
+    <span class="k">✓ After</span>
+    <span class="v"><span class="win" data-at="4800">place: "Kenya-Uganda-Tanganyika"</span></span>
+    <span class="c">place_inherited: true</span>
+  </div>
+  <p class="log rise" data-at="5800">+ logged: “Printed ditto; previous event has a place.”</p>
+  <p class="strip rise" data-at="6800">3 saved records, 12 events: 1 place changed, every other field unchanged, a second run changes nothing. With no earlier place, the event is left for review.</p>
+  <aside class="notes">
+    <p>24–26. Animated, about 7 seconds. The error and its fix, as a completed correction. Before: the model kept the printer's ditto literally, place "do.", flagged as inherited. The check: a literal ditto, and the previous event has a resolved place. After: Kenya-Uganda-Tanganyika, still flagged place_inherited, with the reason logged. This is the decision participants made in the exercise, now a deterministic rule that can be rerun.</p>
+    <p>Source: johnhopkins/outputs/structure/ditto-fix-replay.json, a replay on three saved pre-normalisation audit records (Balmer, Blakely, Connolly): 12 events checked, 1 changed; other fields preserved; a second run unchanged; a missing predecessor left unresolved (that last check is a constructed test). It is a workshop replay, not a corpus rerun or an accuracy estimate.</p>
+    <p>Ask: what else must be checked before applying this across the corpus? Every affected record, the boundary cases, and a fresh sample afterwards.</p>
+  </aside>
+</section>
+
+<!-- 19. Cost -->
+<section class="slide" id="pr-cost">
+  <p class="label">Page to record</p>
+  <h2>What reading the corpus cost</h2>
+  <div class="nums">
+    <p><b>~640</b>tokens read per entry: the prompt, then the entry</p>
+    <p><b>~330</b>tokens written per entry: the JSON record</p>
+    <p><b>30,496</b>India Office List entries in the worked example</p>
+  </div>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Three places the same model ran, as stations: OpenRouter, a hosted service, about 22 dollars for 30,496 entries at an October promotion, about 45 at the regular price; a DGX Spark desktop, 8.24 hours with no bill per request; the Alliance research cluster, 3,539 identity pairs judged in 35 minutes on one GPU.">
+    <path class="line" stroke="var(--career)" d="M640 190 V470"/>
+    <circle class="st" cx="640" cy="200" r="8"/><text class="stn" x="666" y="194">Hosted service: OpenRouter</text><text class="pr-d" x="666" y="218">≈ $22 at an October promotion; ≈ $45 at the regular price</text>
+    <circle class="st" cx="640" cy="330" r="8"/><text class="stn" x="666" y="324">Desktop GPU: NVIDIA DGX Spark</text><text class="pr-d" x="666" y="348">8.24 hours overnight; no bill per request</text>
+    <circle class="st" cx="640" cy="460" r="8"/><text class="stn" x="666" y="454">Research cluster: Alliance Canada</text><text class="pr-d" x="666" y="478">3,539 identity pairs judged in 35 minutes, one GPU</text>
+  </svg>
+  <div class="note">
+    <p>Almost all of the hosted cost is the writing: the record the model returns, not the text it reads.</p>
+  </div>
+  <aside class="notes">
+    <p>26–28. Cut if short of time. A worked estimate, not an invoice. Token counts use the Qwen tokenizer on a random 2,000 India Office entries and 2,000 saved Qwen records; a token is roughly three-quarters of a word, and services price reading and writing separately. 30,496 × 640 ≈ 19.5 million tokens read ≈ $0.47; 30,496 × 330 ≈ 10 million written ≈ $22, at OpenRouter's price for Qwen3.8-27B on 8 October 2026 ($0.0239 read / $2.175 written per million tokens, a 50% promotion); about twice that at the regular price. Add retries and failures. Check current prices before quoting them.</p>
+    <p>The desktop run is what actually happened for the India Office List: Qwen3.6 on a DGX Spark through vLLM, 30,496 entries in 8.24 hours, 25–26 June. No per-request bill, but the machine, power and the historian's time are real costs. The cluster example is later identity work, not structuring: Narval job 2430423, Qwen3.8-27B, one A100, 3,539 pairs in 35 minutes. The same script ran everywhere; only the address it sends requests to changed. (Hopkins workshop, "What reading the corpus costs" and "Three ways to run Qwen".)</p>
+    <p>End of section, ask the chat: if your library published records like these, which way back to the page would your catalogue keep (edition, page, block, bounding box), and which would it drop?</p>
+  </aside>
+</section>
+
+<script>
+if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+document.querySelectorAll('[data-at]').forEach(e => e.classList.add('on'));   // standalone preview: final frame
+</script>
+</body>
+</html>

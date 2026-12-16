@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 6: Handwriting (the CUST 4 customs ledgers)</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py takes the
+     <section class="slide"> elements. Figures: spark-drive-archive/layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md
+     (9 December 2026 run) and CUST4_INGEST_REPORT.md (14 December 2026 build). The year marks on cu-century are
+     written by the generator block below (see the comment there). -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 39. The ledgers -->
+<section class="slide" id="cu-ledgers">
+  <style>
+    #cu-ledgers .pg { position: absolute; top: 156px; height: 400px; border: 1px solid var(--rule); }
+    #cu-ledgers .pcap { position: absolute; top: 568px; font-size: 16px; line-height: 1.35; color: var(--second); }
+    #cu-ledgers .side { left: 900px; top: 176px; width: 300px; font-size: 24px; }
+    #cu-parity .rd { font-size: 19px; fill: var(--body); }
+    #cu-parity .gt { font-size: 21px; font-weight: 700; fill: var(--title); }
+    #cu-parity .gs { font-size: 16px; fill: var(--second); }
+    #cu-parity .vg { font-size: 20px; font-weight: 700; fill: var(--accent); }
+    #cu-parity .vh { font-size: 20px; fill: var(--second); }
+    #cu-parity .note { top: 590px; }
+    #cu-decide .desc { font-size: 16px; fill: var(--second); }
+    #cu-decide .note { top: 470px; width: 1060px; }
+    #cu-cocoa .crop { position: absolute; left: 96px; top: 158px; width: 1088px; border: 1px solid var(--rule); background: #fff; }
+    #cu-cocoa .ccap { position: absolute; left: 96px; top: 240px; font-size: 16px; color: var(--second); }
+    #cu-cocoa .stepx { position: absolute; top: 300px; width: 330px; font-size: 18px; line-height: 1.35; color: var(--body); }
+    #cu-cocoa .stepx .h { font-size: 20px; font-weight: 700; color: var(--title); margin-bottom: 64px; }
+    #cu-cocoa .stepx .v { font-size: 36px; font-weight: 700; margin-bottom: 6px; }
+    #cu-cocoa .v.bad { color: var(--error); text-decoration: line-through 3px var(--error); }
+    #cu-cocoa .v.good { color: var(--fixed); }
+    #cu-cocoa .note { top: 560px; width: 1060px; }
+    #cu-century .rl { font-size: 21px; fill: var(--body); }
+    #cu-century .ax { font-size: 18px; fill: var(--second); }
+    #cu-century .note { top: 520px; width: 1060px; }
+  </style>
+  <p class="label">Handwriting</p>
+  <h2>The handwritten ledgers behind the printed trade tables</h2>
+  <img class="pg" style="left:96px" src="images/cu-ledger-1820-prussia.webp" alt="A ledger page for 1820, Prussia: every heading, quantity and value written by hand in columns for London and the Out-Ports">
+  <img class="pg" style="left:576px" src="images/cu-ledger-1899-belgium.webp" alt="A ledger page for 1899, imports from Belgium: printed article names and column headings, with the quantities and declared values written in by hand">
+  <p class="pcap" style="left:96px; width:456px">1820, Prussia: everything by hand. CUST 4/15.</p>
+  <p class="pcap" style="left:576px; width:290px">1899, Belgium: printed form, figures by hand. CUST 4/94.</p>
+  <div class="side">
+    <p><b>CUST 4, The National Archives:</b> Britain’s import ledgers, country by country, 1809–1899.</p>
+    <p>The printed Annual Statement of Trade was compiled from them.</p>
+  </div>
+  <aside class="notes">
+    <p>62–63. Back to the tables from the start of the workshop. CUST 4 at The National Archives (Kew) is the Customs ledgers of imports, by country and by article, London and the out-ports, every year from 1809 to 1899 (1813 does not survive). The printed Annual Statement of Trade, the series whose OCR became a 210-word sentence in 2016, was compiled from ledgers like these.</p>
+    <p>Left: CUST 4/15, 1820, Prussia (TNA image, file CUST-4-15_1.pdf, page 30), written entirely by hand. Right: CUST 4/94, 1899, imports from Belgium (TNA image 1899_CUST-4-94_01, page-33_L): a printed form with the figures written in. The cocoa line on this page comes back in two slides.</p>
+    <p>[TBD: check TNA image terms before publishing. These are Crown copyright images from The National Archives; the project's own manifest marks the PDFs "tier2_tna_crown_copyright_private". Fine to show live; confirm before the deck goes public on GitHub Pages.]</p>
+  </aside>
+</section>
+
+<!-- 40. Two readings -->
+<section class="slide" id="cu-parity">
+  <p class="label">Handwriting</p>
+  <h2>Gemini Neon and a person read the same 4,042 figures</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Error rates of two readings of the same 4,042 ledger figures. Any figure misread: Gemini Neon 1.98 percent, hand transcription 1.58 percent. Material misreadings, 1 percent of the figure and 10 pounds or more: Gemini Neon 0.37 percent, 15 figures; hand transcription 0.52 percent, 21 figures. Pounds misstated, of 15.2 million pounds compared: Gemini Neon 0.20 percent, hand transcription 0.28 percent.">
+    <path d="M600 168 V556" stroke="var(--rule)" stroke-width="2"/>
+    <!-- 240 px = 1 percent -->
+    <text class="gt" x="96" y="196">Any figure misread</text><text class="gs" x="96" y="220">every digit counts</text>
+    <text class="rd" x="588" y="196" text-anchor="end">Gemini Neon</text>
+    <path d="M600 178 H1071 a4 4 0 0 1 4 4 V198 a4 4 0 0 1 -4 4 H600 Z" fill="var(--accent)"/><text class="vg" x="1087" y="197">1.98%</text>
+    <text class="rd" x="588" y="232" text-anchor="end">Hand transcription</text>
+    <path d="M600 214 H975 a4 4 0 0 1 4 4 V234 a4 4 0 0 1 -4 4 H600 Z" fill="var(--neutral)"/><text class="vh" x="991" y="233">1.58%</text>
+
+    <text class="gt" x="96" y="346">Material misreadings</text><text class="gs" x="96" y="370">1% of the figure and £10 or more</text>
+    <text class="rd" x="588" y="346" text-anchor="end">Gemini Neon</text>
+    <path d="M600 328 H685 a4 4 0 0 1 4 4 V348 a4 4 0 0 1 -4 4 H600 Z" fill="var(--accent)"/><text class="vg" x="701" y="347">0.37% (15)</text>
+    <text class="rd" x="588" y="382" text-anchor="end">Hand transcription</text>
+    <path d="M600 364 H721 a4 4 0 0 1 4 4 V384 a4 4 0 0 1 -4 4 H600 Z" fill="var(--neutral)"/><text class="vh" x="737" y="383">0.52% (21)</text>
+
+    <text class="gt" x="96" y="496">Pounds misstated</text><text class="gs" x="96" y="520">of £15.2 million compared</text>
+    <text class="rd" x="588" y="496" text-anchor="end">Gemini Neon</text>
+    <path d="M600 478 H644 a4 4 0 0 1 4 4 V498 a4 4 0 0 1 -4 4 H600 Z" fill="var(--accent)"/><text class="vg" x="660" y="497">0.20%</text>
+    <text class="rd" x="588" y="532" text-anchor="end">Hand transcription</text>
+    <path d="M600 514 H663 a4 4 0 0 1 4 4 V534 a4 4 0 0 1 -4 4 H600 Z" fill="var(--neutral)"/><text class="vh" x="679" y="533">0.28%</text>
+  </svg>
+  <div class="note"><p><b>About the same as a person</b>, and under 1% wherever a misreading changes a total.</p></div>
+  <aside class="notes">
+    <p>63–66. The measurement, with its method, because this room will ask. Source: CUST4_TWO_READINGS_REPORT.md, generated by compare_cust4_two_readings.py, run of 9 December 2026 (161 page-image answers); the cust4-chart worktree's copy is identical.</p>
+    <p>What was compared: a research assistant's hand transcription of the British North America lines, 1809–1852, against Gemini Neon's reading of the same ledger pages. 1,571 lines matched by year, place and commodity, never by their figures: 4,042 figures (1,855 quantities, 2,187 values). Neither reading is taken as right.</p>
+    <p>Results. Read alike: 3,847 (95.18%). Decided misreadings: Gemini Neon 80, 1.98% (95% interval 1.59–2.46%); hand 64, 1.58% (1.24–2.02%). These counts include the 11 figures both misread. Material misreadings (1% of the figure and £10 or more): Gemini Neon 15, hand 21, 17 undecided; if both erred equally often, the chance of Gemini losing 15 or fewer of 36 is 0.2. Weighed in money: the figures stand for £15,214,879; Gemini Neon misstated £30,356 (0.200%), the hand £42,099 (0.277%). Bars are to scale, 240 px to 1%.</p>
+    <p>Say it straight: on raw digits the person is slightly better; where an error would change a total, they are about the same, and both are well under 1%. Gemini's large errors cluster in the blurred 1842 ledger; the hand's in 1811–12. The claim is parity, not superiority.</p>
+  </aside>
+</section>
+
+<!-- 41. How disagreements were decided -->
+<section class="slide" id="cu-decide">
+  <p class="label">Handwriting</p>
+  <h2>Neither reading is taken as the truth</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Five stations on one line. 195 of 4,042 figures disagree. Test the line's own sums: London plus Out Ports equals England. Test the official rate: value per unit from other lines. Look at the page image: it decided 116 of 122. Decided: 69 misread by Gemini Neon, 53 by the hand transcription; 56 undecided.">
+    <path class="line" stroke="var(--career)" d="M110 330 H1170"/>
+    <circle class="st" cx="150" cy="330" r="8"/><text class="stn" x="150" y="296" text-anchor="middle">195 disagree</text><text class="desc" x="150" y="370" text-anchor="middle">of 4,042 figures</text><text class="desc" x="150" y="392" text-anchor="middle">read twice</text>
+    <circle class="st" cx="392" cy="330" r="8"/><text class="stn" x="392" y="296" text-anchor="middle">The line’s own sums</text><text class="desc" x="392" y="370" text-anchor="middle">London + Out Ports</text><text class="desc" x="392" y="392" text-anchor="middle">= England</text>
+    <circle class="st" cx="634" cy="330" r="8"/><text class="stn" x="634" y="296" text-anchor="middle">The official rate</text><text class="desc" x="634" y="370" text-anchor="middle">value per unit,</text><text class="desc" x="634" y="392" text-anchor="middle">from other lines</text>
+    <circle class="st" cx="876" cy="330" r="8"/><text class="stn" x="876" y="296" text-anchor="middle">The page image</text><text class="desc" x="876" y="370" text-anchor="middle">decided 116</text><text class="desc" x="876" y="392" text-anchor="middle">of the 122</text>
+    <circle class="st" cx="1118" cy="330" r="15" stroke-width="4"/><text class="stn" x="1118" y="296" text-anchor="middle">122 decided</text><text class="desc" x="1118" y="376" text-anchor="middle">69 Gemini Neon misread</text><text class="desc" x="1118" y="398" text-anchor="middle">53 the hand misread</text><text class="desc" x="1118" y="420" text-anchor="middle">56 still undecided</text>
+  </svg>
+  <div class="note"><p>Every disagreement is settled by evidence neither reader produced, and every one is listed with its evidence.</p></div>
+  <aside class="notes">
+    <p>66–67. Method, briefly. Of the 4,042 figures, 3,847 were read alike; 195 differ: 69 misread by Gemini Neon, 53 by the hand transcription, 11 by both, 6 that Gemini marked not legible, 56 that no check decides. Disagreements are tested by the ledger's own sums on the line (London + Out Ports = England; England + Scotland = Great Britain), by the official rate per unit (from the line's other divisions or other countries' lines of the same heading that year), and by looking at the page image.</p>
+    <p>Evidence for the 122 decided for one reader: page image 116 (115 strong, 1 marked not sure), official rate 6. Every disagreement and its evidence is in cust4_two_readings.tsv. A list of figures collected by looking only for the machine's errors is deliberately not used as a verdict, because it would score one reader with more scrutiny than the other.</p>
+    <p>For librarians: the same logic as two independent catalogue records for one item. Agreement between independent readings is the evidence.</p>
+  </aside>
+</section>
+
+<!-- 42. Cocoa -->
+<section class="slide" id="cu-cocoa">
+  <p class="label">Handwriting</p>
+  <h2>The printed total catches a misread digit</h2>
+  <img class="crop" src="images/cu-cocoa-line.webp" alt="The cocoa line of the 1899 Belgium ledger page: 381,683 hundredweight, declared value 13,432 pounds, the second digit written heavily">
+  <p class="ccap">Cocoa from Belgium, 1899. CUST 4/94, volume 1, page 33.</p>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Three stations: before, Gemini Neon read 10,432 pounds, struck through; checked against the printed Annual Statement, 13,432 pounds, and the ledger's own total for all countries, 1,318,415 pounds; after, 13,432 pounds.">
+    <path class="line" stroke="var(--neutral)" d="M110 352 H1170"/>
+    <circle class="st" cx="150" cy="352" r="8" style="stroke:var(--error)"/>
+    <circle class="st" cx="530" cy="352" r="8"/>
+    <circle class="st" cx="910" cy="352" r="8" style="stroke:var(--fixed)"/>
+  </svg>
+  <div class="stepx" style="left:140px"><p class="h err">✗ Before: Gemini Neon read</p><p class="v bad">£10,432</p><p>the second digit heavily inked</p></div>
+  <div class="stepx" style="left:520px"><p class="h">Checked against</p><p>the printed Annual Statement for 1899: <b>£13,432</b></p><p>the ledger’s own total for raw cocoa, all countries: <b>£1,318,415</b></p></div>
+  <div class="stepx" style="left:900px"><p class="h ok">✓ After</p><p class="v good">£13,432</p><p>confirmed on the page image</p></div>
+  <div class="note"><p>As first read, the 33 country lines for raw cocoa fell £3,000 short of the total. With £13,432 they add up exactly.</p></div>
+  <aside class="notes">
+    <p>67–69. One correction, completed. Record c4_1899_CUST-4-94_01_064_046_unitedkingdom in curated_cust4_hand_checked_figures.tsv: Gemini Neon read the value of raw cocoa from Belgium in 1899 as 10432. The printed Annual Statement of Trade for 1899 (as read in uk-trade-db, country_year_final, COCOA, Belgium) gives £13,432. On the ledger image (CUST 4/94 vol. 1, page-33_L, seq 64) the figure is 13432; the second digit is a 3, heavily inked. With £13,432 the 33 country lines of raw cocoa for 1899 add to £1,318,415, the ledger's All Countries abstract and the printed total; as read they fall £3,000 short. Fixed in the build (merged December 2026).</p>
+    <p>It works both ways: the ledger also catches the print. In the ledger-against-print comparison, every figure that matched a neighbouring line was the print reader's slip, not Gemini's; and some figures were changed by the compilers between ledger and print (1899 Mexico dye woods: ledger 656, print 686). Neither document is the truth; each grounds the other.</p>
+    <p>[TBD: same TNA image-terms check as the ledger-page slide.]</p>
+  </aside>
+</section>
+
+<!-- 43. A century of ledgers -->
+<section class="slide motion" id="cu-century">
+  <p class="label">Handwriting</p>
+  <h2>A century of customs ledgers</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Years of the CUST 4 import ledgers read, one mark per year, 1809 to 1899. By hand, British North America only: 43 years, 1809 to 1852. By Gemini Neon, every country and every line: 55 years read so far, some in part; dashed outlines mark the other 35 surviving years, not yet read. Linked to ports: 1899.">
+<!-- GENERATED:START -->
+<!-- Generated by a one-off script from CUST4_INGEST_REPORT.md (14 Dec 2026): x = 150 + (year-1809) * 11. -->
+<g data-at="400"><text class="rl" x="146" y="192">By hand: British North America only</text>
+<rect x="146.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="157.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="168.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="179.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="201.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="212.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="223.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="234.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="245.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="256.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="267.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="278.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="289.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="300.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="311.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="322.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="333.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="344.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="355.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="366.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="377.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="388.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="399.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="410.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="421.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="432.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="443.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="454.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="465.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="476.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="487.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="498.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="509.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="520.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="531.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="542.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="553.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="564.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="575.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="586.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="597.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="608.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+<rect x="619.5" y="208" width="7" height="34" rx="1" fill="var(--neutral)"/>
+</g>
+<text class="rl" data-at="1400" x="146" y="302">By Gemini Neon: every country, every line</text>
+<rect data-at="1900" x="146.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2000" x="157.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2100" x="168.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2200" x="179.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2300" x="201.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2400" x="212.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2500" x="223.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2600" x="234.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2700" x="267.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2800" x="278.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="2900" x="289.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3000" x="300.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3100" x="311.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3200" x="322.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3300" x="344.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3400" x="377.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3500" x="388.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3600" x="399.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3700" x="432.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3800" x="454.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="3900" x="487.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4000" x="498.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4100" x="509.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4200" x="531.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4300" x="542.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4400" x="564.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4500" x="597.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4600" x="619.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4700" x="652.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4800" x="674.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="4900" x="707.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5000" x="718.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5100" x="729.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5200" x="740.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5300" x="751.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5400" x="762.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5500" x="784.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5600" x="817.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5700" x="839.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5800" x="872.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="5900" x="894.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6000" x="927.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6100" x="938.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6200" x="949.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6300" x="960.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6400" x="971.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6500" x="982.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6600" x="993.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6700" x="1004.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6800" x="1015.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="6900" x="1037.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="7000" x="1059.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="7100" x="1092.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="7200" x="1114.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<rect data-at="7300" x="1136.5" y="318" width="7" height="34" rx="1" fill="var(--accent)"/>
+<g data-at="7600">
+<rect x="246.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="257.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="334.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="356.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="367.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="411.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="422.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="444.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="466.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="477.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="521.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="554.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="576.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="587.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="609.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="631.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="642.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="664.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="686.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="697.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="774.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="796.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="807.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="829.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="851.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="862.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="884.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="906.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="917.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1027.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1049.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1071.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1082.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1104.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<rect x="1126.0" y="318.75" width="6" height="32.5" rx="1" fill="none" stroke="var(--neutral)" stroke-width="1.5" stroke-dasharray="3 2"/>
+</g>
+<g data-at="400"><path d="M144 380 H1146" stroke="var(--rule)" stroke-width="2"/>
+<text class="ax" x="161.0" y="410" text-anchor="middle">1810</text>
+<text class="ax" x="381.0" y="410" text-anchor="middle">1830</text>
+<text class="ax" x="601.0" y="410" text-anchor="middle">1850</text>
+<text class="ax" x="821.0" y="410" text-anchor="middle">1870</text>
+<text class="ax" x="1041.0" y="410" text-anchor="middle">1890</text>
+</g>
+<g data-at="8600"><path d="M1140.0 362 V440" stroke="var(--accent)" stroke-width="3"/><circle cx="1140.0" cy="452" r="10" fill="var(--ground)" stroke="var(--accent)" stroke-width="3"/><text x="1120.0" y="459" text-anchor="end" style="font-size:21px;font-weight:700;fill:var(--accent)">Linked to ports: 1899</text></g>
+<!-- GENERATED:END -->
+  </svg>
+  <div class="note rise" data-at="9400"><p><b>43 years</b> by hand, one region. <b>55 years</b> by Gemini Neon so far, every country, some years in part. 35 surviving years to go.</p></div>
+  <aside class="notes">
+    <p>69–70. The scale, on one source. Top row: what research assistants transcribed by hand, the lines for British North America only, 43 years from 1809 to 1852 (1813 does not survive). Middle row: years with ledger lines read by Gemini Neon, every country and every line, in the 14 December 2026 build: 55 years, 489,642 entry lines (CUST4_INGEST_REPORT.md, Coverage by year). Some of these years are read only in part (the README of 11 December lists 34 complete years and notes partial parts such as 1841, 44 of 98 pages), so say "read so far", not "complete". Dashed outlines: the other 35 of the 90 surviving years. Reading them all by the end of December is a plan, not a result.</p>
+    <p>The marks have no height: this is about which years we have, not how much was traded. Bottom: 1899 is the first year linked down to ports, through a shipping guide. That is where Global Ghost Acres goes next.</p>
+    <p>End of section, ask the chat: a machine transcription with an error rate about equal to a trained research assistant's. Should a catalogue label it differently from a hand transcription, and how?</p>
+  </aside>
+</section>
+
+<script>
+if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+// Standalone preview: show the final frame of animated slides.
+document.querySelectorAll('.slide.motion [data-at]').forEach(e => e.classList.add('on'));
+</script>
+</body>
+</html>

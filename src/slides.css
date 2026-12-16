@@ -98,9 +98,9 @@ a { color: inherit; }
 .ok { color: var(--fixed); font-weight: 700; }
 
 /* title slide (the SSHA front slide, unscoped) */
-.title-slide .words { position: absolute; left: 96px; top: 56px; width: 640px; }
+.title-slide .words { position: absolute; left: 96px; top: 56px; width: 800px; }
 .title-slide .label { position: static; font-size: 20px; margin: 0 0 18px; }
-.title-slide h1 { font-size: 56px; line-height: 1.1; font-weight: 700; color: var(--title); margin: 0 0 18px; letter-spacing: -0.01em; }
+.title-slide h1 { font-size: 46px; line-height: 1.1; font-weight: 700; color: var(--title); margin: 0 0 18px; letter-spacing: -0.01em; }
 .title-slide .sub { font-size: 25px; line-height: 1.35; color: var(--body); margin: 0 0 26px; }
 .title-slide .who { font-size: 22px; line-height: 1.4; margin: 0; }
 .title-slide .who b { color: var(--accent); }

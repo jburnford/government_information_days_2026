@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 4: Linked open data</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py takes the
+     <section class="slide"> elements; the <link> is only so the file can be opened on its own.
+     Sources: ~/ceylon/ssha_talk/slides_transition.html (t2); ~/wpcs/paper-002-empire-evolution/data
+     (britishempire_kg_export.cypher, qid_manifest.tsv, wikidata_qid_issues.csv); src/data/lod-agent-query.rq
+     and .json (LINCS SPARQL, run 16 December 2026). -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 29. Shared identifiers (SSHA t2) -->
+<section class="slide" id="lod-coordinates">
+  <style>
+    #lod-territories .qid, #lod-lincs .mono { font-family: "Atkinson Mono", ui-monospace, monospace; }
+    #lod-territories .qid { font-size: 15px; fill: var(--second); }
+    #lod-territories .flag { font-size: 15px; fill: var(--second); }
+    #lod-lincs .rec { position: absolute; left: 96px; top: 168px; width: 560px; margin: 0; padding: 6px 0 6px 22px;
+      border-left: 3px solid var(--blue-line); font-size: 17px; line-height: 1.5; color: var(--body); white-space: pre; }
+    #lod-lincs .rec b { color: var(--title); }
+    #lod-lincs .rec .c { color: var(--second); }
+    #lod-lincs .rec-src { position: absolute; left: 118px; top: 540px; width: 560px; font-size: 15px; line-height: 1.4; color: var(--second); margin: 0; }
+    #lod-lincs .read { position: absolute; left: 772px; top: 168px; width: 412px; font-size: 21px; line-height: 1.35; }
+    #lod-lincs .read p + p { margin-top: 22px; }
+    #lod-lincs .read b { display: block; color: var(--accent); margin-bottom: 4px; }
+    #lod-lincs .foot { position: absolute; left: 96px; top: 600px; width: 1090px; font-size: 18px; line-height: 1.35; color: var(--body); margin: 0; }
+    #lod-lincs .foot a, #lod-open a { color: var(--accent); }
+    #lod-open .ds { position: absolute; left: 96px; width: 660px; margin: 0; font-size: 19px; line-height: 1.4; color: var(--body); }
+    #lod-open .ds b { display: block; font-size: 24px; color: var(--title); margin-bottom: 4px; }
+    #lod-open .ds a { font-weight: 700; }
+  </style>
+  <p class="label">Linked open data</p>
+  <h2>Wikidata gives every project the same coordinates</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Five lines, one for each source, arrive from different places and run together through a single station, British Ceylon 1795 to 1948, with one Wikidata identifier, Q918153, then continue as one graph.">
+    <path class="line" stroke="var(--career)" stroke-width="6" d="M110 210 H368 L500 342 H1150"/>
+    <text class="ln" x="110" y="196" fill="var(--career)">The Colonial and India Office Lists</text>
+    <path class="line" stroke="var(--bark)" stroke-width="6" d="M110 285 H434 L500 351 H1150"/>
+    <text class="ln" x="110" y="271" fill="var(--bark)">Ceylon Blue Books</text>
+    <path class="line" stroke="var(--tea)" stroke-width="6" d="M110 360 H1150"/>
+    <text class="ln" x="110" y="346" fill="var(--tea)">The Tropical Agriculturist</text>
+    <path class="line" stroke="var(--rubber)" stroke-width="6" d="M110 435 H434 L500 369 H1150"/>
+    <text class="ln" x="110" y="421" fill="var(--rubber)">British trade tables</text>
+    <path class="line" stroke="var(--rice)" stroke-width="6" d="M110 510 H368 L500 378 H1150"/>
+    <text class="ln" x="110" y="496" fill="var(--rice)">Canadian trade tables</text>
+    <rect class="st" x="668" y="330" width="22" height="60" rx="11" stroke-width="4"/>
+    <text class="stn" x="679" y="296" text-anchor="middle" style="font-size:26px">British Ceylon, 1795–1948</text>
+    <text class="yr" x="679" y="428" text-anchor="middle" style="font-size:18px">one Wikidata identifier: Q918153</text>
+    <rect class="st" x="1139" y="330" width="22" height="60" rx="11"/>
+    <text class="stn" x="1150" y="296" text-anchor="middle">one graph</text>
+  </svg>
+  <div class="note" style="top:566px"><p>Five sources name the same colony. One shared identifier lets them meet, and lets anyone else’s data join them.</p></div>
+  <aside class="notes">
+    <p>46–48. This section is about the part of the work I think matters most to this room: the identifiers. A knowledge graph is only open in a useful sense if other people can join their data to it without asking me.</p>
+    <p>Five of my sources name Ceylon: the Colonial and India Office Lists, the Ceylon Blue Books, The Tropical Agriculturist, the British trade tables and the Canadian trade tables. Each spells and scopes it its own way. Ground all five to one Wikidata item for the colony of the period, British Ceylon 1795–1948, Q918153, and they meet at the same station. The same identifier is what lets a library catalogue, a gazetteer or another historian's dataset meet them too.</p>
+    <p>Source: the identifier is from the territories graph's QID manifest (`qid_manifest.tsv`, row `ceylon_1795_1948`). Slide adapted from the SSHA 2026 deck.</p>
+    <p>Grounding method, if asked: semantic search over Wikidata (the WikidataMCP vector search), then every candidate read back before it is accepted. String search alone matches "Sarnia" to a genus of molluscs.</p>
+  </aside>
+</section>
+
+<!-- 30. The territories graph (Working Papers in Critical Search 002), the Canadian lineage redrawn from its data -->
+<section class="slide" id="lod-territories">
+  <p class="label">Linked open data</p>
+  <h2>A graph of how British territories changed</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="The Canadian lineage as a route map, each territory with its Wikidata identifier. New France, 1608 to 1763, Q170604, becomes the Province of Quebec, 1763 to 1791, Q251668, which splits into Upper Canada, Q795427, and Lower Canada, Q1134180, in 1791. They merge into the Province of Canada, 1841 to 1867, Q1121436. Nova Scotia, Q98931415, and New Brunswick, Q107499350, join it in the Dominion of Canada in 1867, which has the same identifier as today's Canada, Q16. Rupert's Land, Q738395, joins in 1870 and Prince Edward Island, Q1978, in 1873.">
+    <!-- trunk -->
+    <path class="line" stroke="var(--career)" d="M130 340 H380 L440 270 H580 L640 340 H1184"/>
+    <path class="line" stroke="var(--career)" d="M380 340 L440 410 H580 L640 340"/>
+    <!-- Nova Scotia and New Brunswick, joining in 1867 -->
+    <path class="line" stroke="var(--tea)" d="M570 500 H770 L860 340"/>
+    <circle class="st" cx="130" cy="340" r="8"/>
+    <text class="stn" x="130" y="306" text-anchor="middle">New France</text>
+    <text class="yr" x="130" y="378" text-anchor="middle">1608–1763</text>
+    <text class="qid" x="130" y="398" text-anchor="middle">Q170604</text>
+    <circle class="st" cx="290" cy="340" r="8"/>
+    <text class="stn" x="290" y="306" text-anchor="middle">Province of Quebec</text>
+    <text class="yr" x="290" y="378" text-anchor="middle">1763–1791</text>
+    <text class="qid" x="290" y="398" text-anchor="middle">Q251668</text>
+    <circle class="st" cx="510" cy="270" r="8"/>
+    <text class="stn" x="510" y="224" text-anchor="middle">Upper Canada</text>
+    <text class="yr" x="510" y="246" text-anchor="middle">1791–1841 · <tspan class="qid">Q795427</tspan></text>
+    <circle class="st" cx="510" cy="410" r="8"/>
+    <text class="stn" x="510" y="444" text-anchor="middle">Lower Canada</text>
+    <text class="yr" x="510" y="466" text-anchor="middle">1791–1841 · <tspan class="qid">Q1134180</tspan></text>
+    <circle class="st" cx="720" cy="340" r="8"/>
+    <text class="stn" x="720" y="378" text-anchor="middle">Province of Canada</text>
+    <text class="yr" x="720" y="400" text-anchor="middle">1841–1867 · <tspan class="qid">Q1121436</tspan></text>
+    <circle class="st" cx="590" cy="500" r="8"/>
+    <text class="stn" x="574" y="540" text-anchor="middle">Nova Scotia</text>
+    <text class="qid" x="574" y="560" text-anchor="middle">Q98931415</text>
+    <circle class="st" cx="710" cy="500" r="8"/>
+    <text class="stn" x="716" y="540" text-anchor="middle">New Brunswick</text>
+    <text class="qid" x="716" y="560" text-anchor="middle">Q107499350</text>
+    <circle class="st" cx="860" cy="340" r="15" stroke-width="4"/>
+    <text class="stn" x="860" y="302" text-anchor="middle" style="font-size:21px">Dominion of Canada</text>
+    <text class="yr" x="884" y="386">1867 · <tspan class="qid">Q16</tspan></text>
+    <text class="flag" x="884" y="406">the same identifier</text>
+    <text class="flag" x="884" y="424">as today’s Canada</text>
+    <circle class="st" cx="1040" cy="340" r="8"/>
+    <text class="stn" x="1040" y="306" text-anchor="middle">Rupert’s Land</text>
+    <text class="yr" x="1040" y="260" text-anchor="middle">joins 1870</text>
+    <text class="qid" x="1040" y="282" text-anchor="middle">Q738395</text>
+    <circle class="st" cx="1130" cy="340" r="8"/>
+    <text class="stn" x="1130" y="378" text-anchor="middle">Prince Edward Island</text>
+    <text class="yr" x="1130" y="400" text-anchor="middle">joins 1873 · <tspan class="qid">Q1978</tspan></text>
+  </svg>
+  <div class="note" style="top:584px">
+    <p>The whole graph: 747 territories and 1,203 typed relationships, each with a Wikidata identifier. Where one item spans several periods (Q16), the graph mints its own for each.</p>
+  </div>
+  <aside class="notes">
+    <p>48–50. Before I could link careers to colonies I needed a list of the colonies, and how they changed. This is the Canadian part of that graph, redrawn from its data: New France becomes the Province of Quebec, which splits into Upper and Lower Canada in 1791, merges again as the Province of Canada in 1841, and joins Nova Scotia and New Brunswick in the Dominion in 1867; Rupert's Land comes in 1870 and PEI in 1873 (Newfoundland, 1949, is in the graph but off this slide). Each stage is its own territory with its own identifier.</p>
+    <p>The catch for linked data: Wikidata does not always have an item for the period. The Dominion of Canada carries Q16, the same item as today's Canada; PEI's colony and province share Q1978; Nova Scotia before and after the 1784 partition share Q98931415. So the CIDOC-CRM version of the graph mints its own URI for every territory (base jimclifford.ca/empire-evolution-wpcs/) and links to Wikidata with skos:relatedMatch, with a scope note where the match is broader than the territory.</p>
+    <p>Checking: coding agents "regularly hallucinated Wikidata QIDs". Most were reviewed by hand on a page that showed each colony beside its Wikidata description; then Claude checked every row and I reviewed what it flagged. The review file lists 117 problems, 21 of them critical. One example: Ajmer-Merwara had been given Q4700553, which is a Japanese musical scale (the Akebono scale); the province is Q412980.</p>
+    <p>Limits: the graph records British claims, not control on the ground (Rupert's Land is the obvious case), and modelling Indigenous nations here runs into the OCAP principles.</p>
+    <p>Source: Jim Clifford, "A Cypher Knowledge Graph of British Imperial Territorial Evolution", Working Papers in Critical Search 002, 14 May 2026, doi:10.5281/zenodo.20189978. Counts from data/britishempire_kg_export.cypher (747 territory nodes, 433 of them princely states; 1,203 relationships); identifiers from data/qid_manifest.tsv; review from data/wikidata_qid_issues.csv. The paper's own Sankey of this lineage is images/lod-paper002-canada-lineage.png (too dense to read over Zoom); the interactive version is in the paper.</p>
+  </aside>
+</section>
+
+<!-- 31. One record from the LINCS Historical Indian Affairs Agents graph -->
+<section class="slide" id="lod-lincs">
+  <p class="label">Linked open data</p>
+  <h2>An Indian Affairs officer as linked data</h2>
+  <div class="rec mono" aria-label="The saved SPARQL result, simplified"><b>lincs:Q7nS3KEWIHX</b>  a crm:E21_Person
+  "McNaughton, J.G., M.D."
+  "McNaughton, J.C., M.D."
+  "McNaughton, J.I., M.D."
+
+<b>lincs:4iPIPLicMX1</b>  a crm:E7_Activity
+  "Medical Officer occupation of
+   McNaughton, J.G., M.D. starting in 1916"
+  P14 carried out by   lincs:Q7nS3KEWIHX
+  P11 had participant  Okanagan agency
+  P7 took place at     <b>geonames:5990579</b>
+                       "Kilowna, British Columbia"
+  P4 time-span         1916</div>
+  <p class="rec-src mono">src/data/lod-agent-query.rq, run 16 December 2026</p>
+  <div class="read">
+    <p><b>One person, three spellings</b>His initials appear as J.G., J.C. and J.I. in four annual reports, 1912–1916. One identifier joins them.</p>
+    <p><b>The place as printed, and where it is</b>“Kilowna” is kept as a label; the place is GeoNames 5990579, Kelowna.</p>
+    <p><b>Back to the page</b>Each report links to its page image at Library and Archives Canada: <a href="http://central.bac-lac.gc.ca/.redirect?app=indaffannrep&amp;id=27942&amp;lang=eng&amp;ecopy=1916a168">1916, page 1916a168</a>.</p>
+  </div>
+  <p class="foot">LINCS, <a href="https://portal.lincsproject.ca/docs/explore-lod/project-datasets/ind-affairs/">Historical Indian Affairs Agents</a>: 2,470 officers and employees, 1875–1916. CIDOC-CRM, CC BY 4.0, <a href="https://doi.org/10.5683/SP3/C0O4TS">doi:10.5683/SP3/C0O4TS</a>.</p>
+  <aside class="notes">
+    <p>50–53. The same approach, published as linked open data by someone else's infrastructure. This is LINCS, the Linked Infrastructure for Networked Cultural Scholarship. Its Historical Indian Affairs Agents dataset describes 2,470 officers and employees of the Department of Indian Affairs, 1875–1916, from Library and Archives Canada's Indian Affairs Annual Reports: a government serial, like the Colonial Office List. Benjamin Hoy gathered the data for A Line of Blood and Dirt (2021); the LINCS team linked, matched and geolocated it under my leadership. Contributors: Benjamin Hoy, Jim Clifford, Susan Brown, Tyla Betke, Natalie Hervieux, Matthew Kunkel, Jakob McLellan, Sarah Roger, Zach Shoenberger, Thomas Smith, Jessica Ye. Supported by LAC, CFI and an SSHRC Partnership Development Grant.</p>
+    <p>One officer: Dr J.G. McNaughton, medical officer for the Okanagan agency at Kelowna. Four annual reports print his initials three ways; the dataset keeps every form as a label and joins them under one person identifier. The place keeps the report's spelling, "Kilowna", as a label, and points to GeoNames for Kelowna. And the person points back to the four report pages in LAC's database (1912b135, 1913b133, 1915a180, 1916a168), so anyone can check the record against the page. The Department itself is linked to Wikidata and VIAF.</p>
+    <p>Whether J.C. and J.I. are the printer's errors or the transcription's, the record does not say; the page image would. That is the point of the link back.</p>
+    <p>The graph: http://graph.lincsproject.ca/hist-canada/ind-affairs; SPARQL endpoint https://fuseki.lincsproject.ca/lincs/sparql; browse in ResearchSpace (rs.lincsproject.ca). The slide shows the saved result of src/data/lod-agent-query.rq (src/data/lod-agent-query.json), simplified: prefixes shortened, one of the four appointments shown. If time allows, run the query live; the saved result is the fallback.</p>
+    <p>LINCS's naming note, which I'd read out: the collection name "reflects the former official name (which has varied over time) of a branch of the Canadian government and does not condone the terminology, which persists in legislative and political contexts in Canada and the USA." The portal also notes that "Not all information in the source reports is included here" and that some data concerns employees at residential schools; I chose a medical officer, not a school record.</p>
+    <p>If asked about Canada78's own Indian Affairs material: that stays as data for researchers, with no public site, until consultation with Indigenous colleagues (section 7). This LINCS dataset is already public.</p>
+  </aside>
+</section>
+
+<!-- 32. Three open datasets -->
+<section class="slide" id="lod-open">
+  <p class="label">Linked open data</p>
+  <h2>Three open datasets, each with a DOI</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Three lines, one for each dataset, run from the left and meet at one station on the right: shared identifiers, Wikidata, GeoNames and VIAF.">
+    <path class="line" stroke="var(--career)" d="M780 214 H880 L1000 370"/>
+    <path class="line" stroke="var(--rubber)" d="M780 370 H1000"/>
+    <path class="line" stroke="var(--tea)" d="M780 526 H880 L1000 370"/>
+    <circle class="st" cx="780" cy="214" r="8"/>
+    <circle class="st" cx="780" cy="370" r="8"/>
+    <circle class="st" cx="780" cy="526" r="8"/>
+    <circle class="st" cx="1000" cy="370" r="15" stroke-width="4"/>
+    <text class="stn" x="1030" y="364">shared identifiers</text>
+    <text class="yr" x="1030" y="390">Wikidata, GeoNames, VIAF</text>
+  </svg>
+  <p class="ds" style="top:172px"><b>Imperial Careers</b>Colonial and India Office Lists. CC0; plain JSONL; places prepared for the World Historical Gazetteer. <a href="https://doi.org/10.5281/zenodo.21079938">doi:10.5281/zenodo.21079938</a></p>
+  <p class="ds" style="top:328px"><b>British imperial territories</b>747 territories, 1,203 relationships. CC0; Cypher and CIDOC-CRM Turtle. <a href="https://doi.org/10.5281/zenodo.20189978">doi:10.5281/zenodo.20189978</a></p>
+  <p class="ds" style="top:484px"><b>Historical Indian Affairs Agents</b>LINCS, 2,470 people. CC BY 4.0; CIDOC-CRM, SPARQL. <a href="https://doi.org/10.5683/SP3/C0O4TS">doi:10.5683/SP3/C0O4TS</a></p>
+  <aside class="notes">
+    <p>53–54. Three datasets, each citable and each linked outward. Imperial Careers: the Colonial and India Office Lists, CC0, as plain JSONL anyone can load (and two ready-made graph databases), DOI 10.5281/zenodo.21079938. The British imperial territories graph from Working Paper 002: CC0, as Cypher and as CIDOC-CRM Turtle, DOI 10.5281/zenodo.20189978. And the LINCS Historical Indian Affairs Agents: CC BY 4.0, CIDOC-CRM, queryable by SPARQL, DOI 10.5683/SP3/C0O4TS.</p>
+    <p>What joins them is the shared identifiers: Wikidata for places, territories, people and institutions; GeoNames and VIAF in the LINCS data. Wikidata itself has limits I'm wary of (period entities that don't exist, how it models gender), which is why the territory graph mints its own URIs and links to Wikidata rather than living in it.</p>
+    <p>Precision for questions: the World Historical Gazetteer files (every place named in the biographies, LP-TSV and Linked Places JSON) are built but not yet uploaded to WHG (col_matching/docs/WHG_GAZETTEER.md). The Imperial Careers Wikidata grounding covers places, roles, schools and honours widely, but people only where Wikidata has them (governors and judges, not most clerks).</p>
+    <p>Preservation, if asked: Zenodo holds versioned snapshots of the GitHub repositories with the data included; Borealis (Dataverse) holds the LINCS dataset.</p>
+    <p>End of section, ask the chat: which of these would your users actually reach, a Zenodo DOI, a SPARQL endpoint or a Wikidata link? What would you add to the description so they could?</p>
+  </aside>
+</section>
+
+<script>if (location.search.includes('dark')) document.documentElement.classList.add('dark');</script>
+</body>
+</html>

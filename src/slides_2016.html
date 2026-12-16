@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 1: Ten years ago (Trading Consequences, 2016)</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py takes the
+     <section class="slide"> elements. Source for every figure: Clifford, Alex, Coates, Klein and Watson,
+     "Geoparsing history", Historical Methods 49.3 (2016), 115–131, doi:10.1080/01615440.2015.1116419. -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 3. The corpus -->
+<section class="slide" id="tc-corpus">
+  <style>
+    #tc-corpus .cname { font-size: 20px; font-weight: 700; fill: var(--title); }
+    #tc-corpus .cnum { font-size: 20px; fill: var(--body); }
+    #tc-corpus .csub { font-size: 17px; fill: var(--second); }
+    #tc-tables .ocr { position: absolute; left: 96px; top: 168px; width: 620px; margin: 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--neutral);
+                      font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 19px; line-height: 1.5; color: var(--body); }
+    #tc-tables .ocr cite { display: block; margin-top: 14px; font-family: "Atkinson Next", Arial, sans-serif; font-style: normal; font-size: 16px; line-height: 1.35; color: var(--second); }
+    #tc-tables .side { left: 790px; top: 196px; width: 400px; font-size: 25px; }
+    #tc-kew .note { top: 548px; width: 1060px; }
+    #tc-scores .bn { font-size: 20px; fill: var(--body); }
+    #tc-scores .bv { font-size: 20px; fill: var(--second); }
+    #tc-scores .bv-b { font-size: 20px; font-weight: 700; fill: var(--accent); }
+    #tc-scores .grp { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--second); }
+    #tc-scores .note { top: 548px; width: 1060px; }
+    #tc-turn .statement { top: 196px; width: 1000px; }
+    #tc-turn .note { top: 450px; width: 1060px; }
+  </style>
+  <p class="label">Ten years ago</p>
+  <h2>Ten million pages of government publications, 2016</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Four collections as lines whose length is in proportion to their page images. British House of Commons Parliamentary Papers, ProQuest: 6,448,739 page images. Early Canadiana Online, Canadiana.org: 3,938,758. Confidential Prints, Adam Matthew: 140,010. Kew Gardens Directors' Correspondence: 24,765 handwritten letters, not read by OCR, drawn dotted.">
+    <text class="cname" x="100" y="190">British House of Commons Parliamentary Papers</text><text class="csub" x="1110" y="190" text-anchor="end">ProQuest</text>
+    <path class="line" stroke="var(--neutral)" d="M110 212 H1110"/><circle class="st" cx="110" cy="212" r="8"/><circle class="st" cx="1110" cy="212" r="8"/>
+    <text class="cnum" x="110" y="248">6,448,739 page images · 118,526 documents</text>
+
+    <text class="cname" x="100" y="300">Early Canadiana Online</text><text class="csub" x="721" y="300" text-anchor="end">Canadiana.org</text>
+    <path class="line" stroke="var(--neutral)" d="M110 322 H721"/><circle class="st" cx="110" cy="322" r="8"/><circle class="st" cx="721" cy="322" r="8"/>
+    <text class="cnum" x="110" y="358">3,938,758 page images · 83,016 documents</text>
+
+    <text class="cname" x="100" y="410">Confidential Prints: Africa, Latin America, Middle East, North America</text>
+    <path class="line" stroke="var(--neutral)" d="M110 432 H132"/><circle class="st" cx="110" cy="432" r="8"/><circle class="st" cx="132" cy="432" r="8"/>
+    <text class="cnum" x="152" y="438">140,010 page images · Adam Matthew</text>
+
+    <text class="cname" x="100" y="500">Kew Gardens Directors’ Correspondence</text>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M110 522 H190"/><circle class="st" cx="110" cy="522" r="8" style="stroke:var(--neutral)"/>
+    <text class="cnum" x="210" y="528">24,765 handwritten letters: no OCR</text>
+  </svg>
+  <div class="note" style="top:574px"><p>10,527,507 page images and 6.96 billion words, mined for commodities, places and dates by a team of historians and computational linguists.</p></div>
+  <aside class="notes">
+    <p>2–3. Ten years ago. Trading Consequences, funded by the Digging into Data program; the paper is Clifford, Alex, Coates, Klein and Watson, "Geoparsing history: Locating commodities in ten million pages of nineteenth-century sources", Historical Methods 49.3 (2016), 115–131. Five authors at Saskatchewan, Edinburgh and York.</p>
+    <p>Every number is from the paper's Table 1 (p. 116): Parliamentary Papers via ProQuest, 118,526 documents and 6,448,739 page images; Early Canadiana Online from Canadiana.org, 83,016 documents and 3,938,758 images; the Confidential Prints from Adam Matthew, 1,315 documents and 140,010 images; Kew's Directors' Correspondence, 24,765 letters. Total 227,928 documents, 10,527,507 images, 6,955,547,159 word tokens. Line lengths are in proportion to page images.</p>
+    <p>Say plainly: government publications were the heart of it. "We knew government documents would be useful sources" (p. 116). And it rested on digitisation other people had done: ProQuest, Canadiana, Adam Matthew, Kew. We filtered out non-English documents, which removed much of the bilingual Canadian government material.</p>
+  </aside>
+</section>
+
+<!-- 4. The tables -->
+<section class="slide" id="tc-tables">
+  <p class="label">Ten years ago</p>
+  <h2>The trade tables became one long sentence</h2>
+  <p class="ocr">GLASS— continued : „ Manufactures, Unenumerated” (I” L) D«nm&amp;amp;rlc (lncludltiR I’nrOo IslnntU) Nether- lands Franco Spain Italy Turkey Egypt Japan (Including Konnoaa) …. United States ot America …. Braril Argen- tine Ilopubllo Other Forolgn Countries Total to Forolgn Countries Capo ot Good Hopo British India Auttrolln Kow Zealand Canada Other British l»ogao»«Ion« ToUlto Urttlah VomomIoiib ; ; TOTAIi ; ; ; ; GLUE, SIZE, and GELATINE…
+    <cite>65 words of one 210-word “sentence”: the OCR of a table in the Annual Statement of the Trade of the United Kingdom. Clifford et al. 2016, p. 118.</cite></p>
+  <div class="side">
+    <p><b>On the page: a table.</b> Each country is a row; glass and glue are separate headings.</p>
+    <p class="err">✗ The system linked glass, glue and gelatine to every country in it.</p>
+  </div>
+  <aside class="notes">
+    <p>3–5. Read a few words aloud: "Forolgn Countries", "Capo ot Good Hopo", "Kow Zealand". The OCR of the day, much of it run years earlier and some from microfilm, gave no table structure, so the sentence splitter turned a whole table into one "sentence" of 210 words (p. 118). The quotation is exact, including "D«nm&amp;amp;rlc", where an XML escape survived into the published text.</p>
+    <p>The paper checked the page image: "a standard table where it is clear that 'glass', 'glue', and 'gelatine' are not actually related to all the locations found in the table" (p. 118). Our fix in 2016 was to find the table-heavy documents (titles with "Trade and navigation" and the Annual Statement) and compare results with and without them (Figures 2 and 3, copper). The tables amplified the patterns, mostly correctly, but they could not be read as tables.</p>
+    <p>For this room: the statistical tables are exactly what economic historians want from these government series, and they were the part we could not use.</p>
+  </aside>
+</section>
+
+<!-- 5. Handwriting -->
+<section class="slide" id="tc-kew">
+  <p class="label">Ten years ago</p>
+  <h2>Handwritten letters could not be read</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Two routes to the text-mining pipeline. Printed pages: scan, then OCR, then text mining. Kew's handwritten letters: scan, then no OCR, marked with a cross, so the route goes through a description written for each letter by Kew's project team, then text mining.">
+    <text class="ln" x="110" y="200" fill="var(--second)">Printed pages</text>
+    <path class="line" stroke="var(--neutral)" d="M110 236 H1020"/>
+    <circle class="st" cx="150" cy="236" r="8"/><text class="stn" x="150" y="276" text-anchor="middle">Scan</text>
+    <circle class="st" cx="480" cy="236" r="8"/><text class="stn" x="480" y="276" text-anchor="middle">OCR</text>
+    <circle class="st" cx="1020" cy="236" r="15" stroke-width="4"/><text class="stn" x="1046" y="242">Text mining</text>
+
+    <text class="ln" x="110" y="344" fill="var(--second)">Kew’s handwritten letters</text>
+    <path class="line" stroke="var(--neutral)" d="M110 380 H380"/>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M380 380 H580"/>
+    <path class="line" stroke="var(--neutral)" d="M380 380 L440 440 H760 L1009 247"/>
+    <circle class="st" cx="150" cy="380" r="8"/><text class="stn" x="150" y="418" text-anchor="middle">Scan</text>
+    <circle class="st" cx="480" cy="380" r="8" style="stroke:var(--error)"/><text class="stn" x="480" y="358" text-anchor="middle" style="fill:var(--error)">✗ no OCR</text>
+    <circle class="st" cx="600" cy="440" r="8"/><text class="stn" x="600" y="478" text-anchor="middle">A description written for each letter</text>
+  </svg>
+  <div class="note">
+    <p>24,765 letters to the Royal Botanic Gardens were mined through the short descriptions Kew’s project team wrote for each one. That cataloguing made them usable.</p>
+  </div>
+  <aside class="notes">
+    <p>5–6. Kew's Directors' Correspondence project digitised thousands of letters sent to the Royal Botanic Gardens. "The original letters were generally handwritten and therefore could not be processed with Optical Character Recognition (OCR) software"; instead their project team "composed short electronic descriptions of each one. We mined the descriptions, the titles, and any relevant metadata of the letters, which proved very effective" (p. 116).</p>
+    <p>A point for this room: the descriptions were library and archive labour, and they were the only way in. Hold on to the handwriting: section 6 is about handwritten government ledgers a model now reads.</p>
+  </aside>
+</section>
+
+<!-- 6. Scores -->
+<section class="slide" id="tc-scores">
+  <p class="label">Ten years ago</p>
+  <h2>How well the 2016 system worked</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="F-scores, where 1.0 is full agreement with a test set annotated by hand. Two historians annotating the same pages agreed at 0.82 on places and 0.72 on commodities. The system scored 0.62 on commodities and 0.61 on places.">
+    <text class="grp" x="96" y="176">Two historians, same pages</text>
+    <text class="bn" x="400" y="216" text-anchor="end">Places</text>
+    <path d="M412 196 H1006 a4 4 0 0 1 4 4 V224 a4 4 0 0 1 -4 4 H412 Z" fill="var(--neutral)"/><text class="bv" x="1022" y="219">0.82</text>
+    <text class="bn" x="400" y="266" text-anchor="end">Commodities</text>
+    <path d="M412 246 H934 a4 4 0 0 1 4 4 V274 a4 4 0 0 1 -4 4 H412 Z" fill="var(--neutral)"/><text class="bv" x="954" y="269">0.72</text>
+
+    <text class="grp" x="96" y="336">The text-mining system</text>
+    <text class="bn" x="400" y="376" text-anchor="end" style="font-weight:700">Commodities</text>
+    <path d="M412 356 H861 a4 4 0 0 1 4 4 V384 a4 4 0 0 1 -4 4 H412 Z" fill="var(--accent)"/><text class="bv-b" x="881" y="379">0.62</text>
+    <text class="bn" x="400" y="426" text-anchor="end" style="font-weight:700">Places</text>
+    <path d="M412 406 H853 a4 4 0 0 1 4 4 V434 a4 4 0 0 1 -4 4 H412 Z" fill="var(--accent)"/><text class="bv-b" x="873" y="429">0.61</text>
+    <path d="M412 186 V448" stroke="var(--rule)" stroke-width="2"/>
+  </svg>
+  <div class="note">
+    <p>F-score: 1.0 is full agreement with pages annotated by hand.<br>The historians disagreed too, and 14.9% of the places in the test set contained OCR errors.</p>
+  </div>
+  <aside class="notes">
+    <p>6–8. From the evaluation (pp. 122–123). We built a gold standard of pages annotated by hand and scored the system against it with a balanced F-score (the harmonic mean of precision and recall; 1.0 is full agreement). Inter-annotator agreement on a double-annotated subset: 0.72 for commodities, 0.82 for places. Final system F-scores: 0.62 for commodities and 0.61 for places. Bars are drawn to scale from zero (730 px = 1.0).</p>
+    <p>Why the people disagreed: "14.9% of all locations contain OCR errors" and 9.1% of commodities (Alex and Burns 2014); and one annotator tagged the Latin names of plants as commodities. "Even highly trained environmental historians are unlikely to agree on all parameters of what to consider a commodity."</p>
+    <p>We argued the results were still useful at scale, because documents that matter repeat their places and commodities. That argument returns later in a better form: two independent readings checking each other.</p>
+  </aside>
+</section>
+
+<!-- 7. The turn -->
+<section class="slide" id="tc-turn">
+  <p class="label">Ten years ago</p>
+  <p class="statement">In 2016 the tables and the handwriting were out of reach. Now they are the data.</p>
+  <div class="note">
+    <p><b>2016, Trading Consequences:</b> a team of five in two countries, with a Digging into Data grant.</p>
+    <p><b>2026, Imperial Careers:</b> one historian with a coding agent; no grant, no research-assistant hours, about $15 of cloud computing.</p>
+  </div>
+  <aside class="notes">
+    <p>8–9. The hinge of the talk. The contrast is the one I drew at Johns Hopkins (AI and History conference, 15 October 2026, session S10: proflouishyman.github.io/ai_conference_2026/talks/S10.html): Trading Consequences was five people in two countries on a Digging into Data grant; Imperial Careers was me with a coding agent, no grant, zero RA hours and about $15 of cloud computing, not $500. (The zero RA hours is Imperial Careers only: the hand transcription of the customs ledgers in section 6 was made by a research assistant on a different project.)</p>
+    <p> In 2016 it took a funded international team to mine ten million pages, and the two things this room cares about most, the statistical tables and the handwritten records, were out of reach. Today one historian with a coding agent and open-weight and commercial models reads a government serial in full, its tables cell by cell, and handwritten customs ledgers about as accurately as a person. Next: the Colonial Office List, from page image to open data.</p>
+    <p>Before moving on, ask the chat (wait 30 seconds; read out what comes in): which government serial in your collection would you read in full first, if it cost about $15?</p>
+  </aside>
+</section>
+
+<script>if (location.search.includes('dark')) document.documentElement.classList.add('dark');</script>
+</body>
+</html>

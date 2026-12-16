@@ -16,8 +16,8 @@ Facts come from the projects' own files, cited in the speaker notes: Imperial Ca
 
 | | |
 |---|---|
-| Title | **TBD.** Working title: *From Page Image to Open Data* |
-| Event | Government Information Day(s) 2026, OCUL-GIC. **Online, Zoom.** 14–17 December 2026, noon–4 p.m. Eastern. Jim's day and time: TBD |
+| Title | *Colonial Office Lists, British Empire Documents and Linked Open Data* (the GID schedule's title). Subtitle: *Text mining government publications at a new scale, 2016–2026* |
+| Event | Government Information Day(s) 2026, OCUL-GIC. **Online, Zoom.** 14–17 December 2026, noon–4 p.m. Eastern. Jim's session: **16 December 2026, 1:50–3:20 p.m. Eastern (12:50 Saskatchewan)**, 90 minutes |
 | Length | **90 minutes**: about 78 of workshop with two short exercises, 12 of questions. Use the extra time over Hopkins for participation and questions, not more slides |
 | Speaker | Jim Clifford, Professor of History, University of Saskatchewan |
 | Sections | Ten years ago · Page to record · People and places · Linked open data · Snowballing · Handwriting · Canada78 |

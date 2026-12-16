@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 3: People and places</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py takes the
+     <section class="slide"> elements; styles for this file sit inside the first section, scoped to section.pp.
+     Sources: the Hopkins workshop (~/johnhopkins), SSHA slide t3, ~/col_matching data and docs. -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 20. Forty editions, one person -->
+<section class="slide pp" id="pp-forty">
+<style>
+section.pp .yr { font-size: 18px; }
+section.pp .stn { font-size: 21px; }
+section.pp .note .small { font-size: 18px; }
+section.pp .ppq { position: absolute; margin: 0; padding: 6px 0 6px 22px; border-left: 3px solid var(--blue-line); font-size: 22px; line-height: 1.45; color: var(--body); }
+section.pp .ppq.mono { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 20px; line-height: 1.5; white-space: pre-line; }
+section.pp .ppq .cite { display: block; margin-top: 10px; font-family: "Atkinson Next", Arial, sans-serif; font-size: 16px; line-height: 1.35; color: var(--second); white-space: normal; }
+section.pp .tag { position: absolute; margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+section.pp .ask { position: absolute; left: 96px; margin: 0; font-size: 36px; line-height: 1.2; font-weight: 700; color: var(--title); }
+section.pp .asksub { position: absolute; left: 96px; margin: 0; font-size: 24px; line-height: 1.4; color: var(--body); }
+section.pp .cols { position: absolute; left: 96px; display: flex; gap: 48px; }
+section.pp .col { width: 520px; }
+section.pp .col h3 { margin: 0 0 14px; font-size: 22px; font-weight: 700; color: var(--accent); }
+section.pp .col ul { list-style: none; margin: 0; padding: 0; }
+section.pp .col li { position: relative; padding-left: 22px; margin: 0 0 12px; font-size: 21px; line-height: 1.35; color: var(--body); }
+section.pp .col li::before { content: "•"; position: absolute; left: 2px; color: var(--second); }
+section.pp .col li.x::before { content: "✗"; color: var(--error); }
+section.pp .col li.x b { color: var(--error); }
+section.pp .lanes { position: absolute; left: 96px; top: 372px; display: flex; gap: 40px; }
+section.pp .lane { width: 336px; font-size: 19px; line-height: 1.4; color: var(--body); }
+section.pp .lane .lt { display: block; margin: 0 0 10px; font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+section.pp .lane p { margin: 0 0 8px; }
+section.pp .lane .qid { color: var(--second); font-size: 17px; }
+section.pp .lane .tot { display: block; margin-top: 10px; font-weight: 700; color: var(--accent); }
+section.pp .lane .miss { color: var(--second); }
+section.pp .entry { font-size: 21px; }
+section.pp .entry .mk { border-radius: 3px; padding: 0 .1em; }
+section.pp .sparql { position: absolute; left: 96px; top: 238px; width: 560px; margin: 0; padding: 6px 0 6px 18px; border-left: 3px solid var(--blue-line); font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 16px; line-height: 1.5; color: var(--body); white-space: pre; }
+section.pp .sparql b { color: var(--accent); }
+section.pp .steps { position: absolute; left: 96px; top: 452px; width: 560px; margin: 0; padding: 0; list-style: none; }
+section.pp .steps li { margin: 0 0 10px; font-size: 20px; line-height: 1.35; }
+section.pp .steps li b { color: var(--accent); margin-right: 8px; }
+section.pp .cands { position: absolute; left: 712px; top: 170px; width: 480px; }
+section.pp .cands .row { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 21px; }
+section.pp .cands .row.hdr { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--second); }
+section.pp .cands .nm { width: 250px; }
+section.pp .cands .born { width: 56px; color: var(--second); }
+section.pp .cands .why { font-size: 16px; color: var(--second); }
+section.pp .cands .why.good { color: var(--fixed); font-weight: 700; }
+section.pp .cands .why.bad { color: var(--error); }
+section.pp .score { position: absolute; left: 96px; top: 600px; display: flex; gap: 48px; font-size: 20px; color: var(--body); }
+section.pp .score b { color: var(--accent); font-size: 26px; margin-right: 6px; }
+section.pp .pp-land-dark { display: none; }
+html.dark section.pp .pp-land-light { display: none; }
+html.dark section.pp .pp-land-dark { display: inline; }
+section.pp .vmap text { font-size: 15px; fill: var(--body); paint-order: stroke; stroke: var(--ground); stroke-width: 4px; stroke-linejoin: round; }
+section.pp .vmap .pt { fill: var(--neutral); stroke: var(--ground); stroke-width: 1.5; }
+section.pp .vmap .pt.bad { fill: none; stroke: var(--error); stroke-width: 3; }
+section.pp .vmap .pt.good { fill: none; stroke: var(--fixed); stroke-width: 3; }
+section.pp .vmap .lbl-bad { fill: var(--error); font-weight: 700; }
+section.pp .vmap .lbl-good { fill: var(--fixed); font-weight: 700; }
+section.pp .vmap .lbl-ctx { fill: var(--accent); font-weight: 700; }
+section.pp .addr { position: absolute; left: 96px; top: 176px; margin: 0; font-size: 30px; font-weight: 700; color: var(--accent); }
+section.pp .addr a { color: var(--accent); }
+section.pp .rec { position: absolute; margin: 0; padding: 6px 0 6px 18px; border-left: 3px solid var(--blue-line); font-family: "Atkinson Mono", ui-monospace, monospace; font-size: 18px; line-height: 1.6; color: var(--body); white-space: pre; }
+section.pp .rec b { color: var(--title); }
+section.pp .rec .k { color: var(--second); }
+section.pp .page-svg text { font-size: 14px; fill: var(--second); }
+</style>
+  <p class="label">People and places</p>
+  <h2>Forty editions, one person</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="A line of five stations: 199,099 printed entries in the Colonial Office List; strong rules, same name and birth year or a shared dated event; clusters, where OCR variants of a name meet; dossiers, where a model argues each hard case and the rest go to a review queue; 27,526 person records, each with a ledger of reasons.">
+    <path class="line" stroke="var(--career)" d="M110 320 H1170"/>
+    <circle class="st" cx="150" cy="320" r="8"/><text class="big" x="150" y="284" text-anchor="middle">199,099</text>
+    <text class="stn" x="150" y="364" text-anchor="middle">printed entries</text><text class="yr" x="150" y="388" text-anchor="middle">Colonial Office List</text>
+    <circle class="st" cx="390" cy="320" r="8"/><text class="stn" x="390" y="288" text-anchor="middle">Strong rules</text>
+    <text class="yr" x="390" y="360" text-anchor="middle">same name and birth year,</text><text class="yr" x="390" y="382" text-anchor="middle">or a shared dated event</text>
+    <circle class="st" cx="640" cy="320" r="8"/><text class="stn" x="640" y="288" text-anchor="middle">Clusters</text>
+    <text class="yr" x="640" y="360" text-anchor="middle">OCR variants of a name</text><text class="yr" x="640" y="382" text-anchor="middle">meet in one cluster</text>
+    <circle class="st" cx="890" cy="320" r="8"/><text class="stn" x="890" y="288" text-anchor="middle">Dossiers</text>
+    <text class="yr" x="890" y="360" text-anchor="middle">a model argues each hard case;</text><text class="yr" x="890" y="382" text-anchor="middle">the rest go to a review queue</text>
+    <circle class="st" cx="1130" cy="320" r="15" stroke-width="4"/><text class="big" x="1130" y="284" text-anchor="middle">27,526</text>
+    <text class="stn" x="1130" y="364" text-anchor="middle">person records</text><text class="yr" x="1130" y="388" text-anchor="middle">with a ledger of reasons</text>
+  </svg>
+  <div class="note" style="top:458px">
+    <p>A missed link breaks a career in two. A false merge quietly corrupts every later count. <b style="color:var(--accent)">A tie means no merge.</b></p>
+    <p class="small"><b>Dossier:</b> every version of every biography in a cluster, laid out for one decision. <b>Ledger:</b> an append-only file of merge decisions, each with its reason, so any one can be revisited.</p>
+  </div>
+  <aside class="notes">
+    <p>28–29. The same official is printed in edition after edition, up to forty times, and the OCR garbles names differently each time. 199,099 printed Colonial Office entries resolved into 27,526 person records (Hopkins workshop, from the col_matching dedup; 27,526 is persons in data/kg/graph_stage3/kg_stats.json).</p>
+    <p>For this room: this is authority control done after the fact, from the printed text. The ledger is what makes it reviewable. Decisions can be revisited and reversed; don't call a false merge irreversible.</p>
+  </aside>
+</section>
+
+<!-- 21a. Abery or Carbery: the question -->
+<section class="slide pp" id="pp-abery">
+  <p class="label">People and places</p>
+  <h2>Abery or Carbery: one person or two?</h2>
+  <p class="tag" style="left:96px;top:176px">One edition: 1897</p>
+  <p class="ppq mono" style="left:96px;top:208px;width:540px;font-size:19px">ABERY, Joseph
+M.B.C.M.
+1867 · Ceylon · assistant colonial surgeon</p>
+  <p class="tag" style="left:680px;top:176px">Six editions: 1886 to 1897</p>
+  <p class="ppq mono" style="left:680px;top:208px;width:520px;font-size:19px">CARBERY, Joseph
+M.B.C.M.
+1867 · Ceylon · assistant colonial surgeon</p>
+  <p style="position:absolute;left:96px;top:340px;width:1088px;margin:0;font-size:16px;line-height:1.4;color:var(--second)">A cluster from the Record of Services, as the dedup step saw it. CARBERY appears in the 1886, 1889, 1890, 1894, 1896 and 1897 editions; ABERY only in 1897.</p>
+  <p class="ask" style="top:430px">Merge, keep apart, or send to review?</p>
+  <p class="asksub" style="top:494px">Type one word in the Zoom chat, and the evidence that decides it.</p>
+  <aside class="notes">
+    <p>29–30. Give the chat thirty seconds. Ask for the evidence, not just the word. Don't reveal yet.</p>
+    <p>Source: Hopkins review case R3 (review/cases.json), from the dedup cluster; method in col_matching docs/DEDUP_LLM_METHOD.md. M.B.C.M. is a qualification, not an honour.</p>
+  </aside>
+</section>
+
+<!-- 21b. Abery or Carbery: the decision -->
+<section class="slide pp" id="pp-abery-answer">
+  <p class="label">People and places</p>
+  <h2>The ledger merged them, and kept the reason</h2>
+  <div class="cols" style="top:186px">
+    <div class="col">
+      <h3>For the merge</h3>
+      <ul>
+        <li>Same forename and same qualification, M.B.C.M.</li>
+        <li>One identical dated appointment: 1867, Ceylon, assistant colonial surgeon</li>
+        <li>ABERY is a plausible OCR loss of two letters at a line start</li>
+        <li>ABERY appears in one edition; CARBERY in six, including that one</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Against it</h3>
+      <ul>
+        <li>The surnames differ</li>
+        <li>One shared event is thin evidence for two men with a common forename</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="top:520px">
+    <p><b style="color:var(--accent)">Decision: merge.</b> Both printed entries are kept, with the reason in the ledger. Looking at the scan for the lost letters would make the decision stronger.</p>
+  </div>
+  <aside class="notes">
+    <p>30–31. The model's job was to assemble the dossier and make the argument; the ledger keeps the reason so the next person can disagree with it (Hopkins steps/04-identity.qmd).</p>
+    <p>The contrast case, if there's a question: A'BECKETT, Thomas (born 1836, Lincoln's Inn, a Victorian judge, knighted 1909) and BECKETT, Thomas Rumbold (born 1898, Judd School, a Nigerian telegraph engineer) are kept apart: different schools and careers, not only different birth years. Birth year alone never splits two records, because it is often misread.</p>
+  </aside>
+</section>
+
+<!-- 22. One entry, three kinds of link -->
+<section class="slide pp motion" id="pp-three">
+  <p class="label">People and places</p>
+  <h2>One entry, three kinds of link</h2>
+  <p class="entry" style="top:150px">LOGAN, Sir William Marston, K.B.E. (1944) … —<span class="mk" data-at="3300">b. 1889</span>; ed. <span class="mk co" data-at="5900">Bristol</span> and <span class="mk" data-at="5600">Brasenose Coll., Oxford</span> …; ch. sec., <span class="mk" data-at="700">N. Rhod.</span>, 1937; ag. gov., Dec., 1937 …; gov. and c.-in-c., <span class="mk" data-at="1000">Seychelles</span>, 1942; retd., 1947 …<cite>Colonial Office List 1948, entry col1948-p493b6</cite></p>
+  <div class="lanes">
+    <div class="lane rise" data-at="1500">
+      <span class="lt" style="color:var(--iol)">Places · Wikidata search</span>
+      <p>“N. Rhod.” → <b>Northern Rhodesia Colony</b> <span class="qid">Q953903</span></p>
+      <p>“Seychelles” → <b>Seychelles</b> <span class="qid">Q21821453</span></p>
+      <span class="tot rise" data-at="2400">131,343 of 152,132 placed events (86%)</span>
+    </div>
+    <div class="lane rise" data-at="3900">
+      <span class="lt" style="color:var(--career)">Person · exact query</span>
+      <p>name · b. 1889 · Northern Rhodesia → <b>William Marston Logan</b> <span class="qid">Q108649219</span></p>
+      <span class="tot rise" data-at="4800">1,066 of 27,526 people (3.9%)</span>
+    </div>
+    <div class="lane rise" data-at="6200">
+      <span class="lt" style="color:var(--rubber)">School · Wikidata search</span>
+      <p>“Brasenose Coll., Oxford” → <b>Brasenose College</b> <span class="qid">Q899030</span></p>
+      <p class="miss">“Bristol” stays unlinked: a city, not a named school</p>
+      <span class="tot rise" data-at="7100">11,056 of 15,775 education links (70%)</span>
+    </div>
+  </div>
+  <p class="cap rise" data-at="8200" style="position:absolute;left:96px;top:610px;margin:0;font-size:20px;color:var(--body)">Places are many and easy to check. People need more evidence, so most keep a local identifier.</p>
+  <aside class="notes">
+    <p>31–33. One printed entry, three kinds of link, each with its own method and its own bar of evidence. Logan's entry is from the 1948 Colonial Office List (ColonialOfficeList1948.pdf, PDF page 493, block 6).</p>
+    <p>Places: the agent searched Wikidata by meaning and read each candidate's statements; colonies came from a curated list. People: 1,066 of 27,526 Colonial Office person records are linked, about 3.9 per cent; the rest keep local identifiers. That's the point, not a failure: Wikidata knows governors and judges, not most clerks and surveyors, so the linked people are not a representative sample. Schools: bare multi-referent names such as "St. John's College" were held back.</p>
+    <p>QIDs as in the published graph: career_events.jsonl and education_edges.jsonl for kgp_col1948-p493b6; persons.jsonl for Logan (tier L2). Counts: 131,343 and 152,132 from kg_stats.json; 1,066 from the col_matching README; 11,056 of 15,775 from the Hopkins notes.</p>
+  </aside>
+</section>
+
+<!-- 23a. Wikidata search: by meaning, then read -->
+<section class="slide pp" id="pp-mcp">
+  <p class="label">People and places</p>
+  <h2>Wikidata search: by meaning, then read</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Five stations: the printed string, Penang, S. Sttlnts.; a normalised query, Penang Straits Settlements; search items, candidates ranked by meaning; get statements, instance of, country, dates; cache the decision with its evidence.">
+    <path class="line" stroke="var(--iol)" d="M110 250 H1170"/>
+    <circle class="st" cx="150" cy="250" r="8"/><text class="stn" x="150" y="218" text-anchor="middle">Printed string</text><text class="yr" x="150" y="290" text-anchor="middle">“Penang, S. Sttlnts.”</text>
+    <circle class="st" cx="390" cy="250" r="8"/><text class="stn" x="390" y="218" text-anchor="middle">Normalised query</text><text class="yr" x="390" y="290" text-anchor="middle">“Penang Straits</text><text class="yr" x="390" y="312" text-anchor="middle">Settlements”</text>
+    <circle class="st" cx="640" cy="250" r="8"/><text class="stn" x="640" y="218" text-anchor="middle">Search</text><text class="yr" x="640" y="290" text-anchor="middle">candidates ranked by meaning,</text><text class="yr" x="640" y="312" text-anchor="middle">not spelling</text>
+    <circle class="st" cx="890" cy="250" r="8"/><text class="stn" x="890" y="218" text-anchor="middle">Read statements</text><text class="yr" x="890" y="290" text-anchor="middle">instance of, country,</text><text class="yr" x="890" y="312" text-anchor="middle">located in, dates</text>
+    <circle class="st" cx="1130" cy="250" r="15" stroke-width="4"/><text class="stn" x="1130" y="218" text-anchor="middle">Cache the decision</text><text class="yr" x="1130" y="290" text-anchor="middle">with its evidence, so the</text><text class="yr" x="1130" y="312" text-anchor="middle">graph rebuilds without lookups</text>
+  </svg>
+  <div class="cols" style="top:372px">
+    <div class="col">
+      <h3>Rules the agent followed</h3>
+      <ul>
+        <li>Prefer the place of the period: British Ceylon, not Sri Lanka</li>
+        <li>Leave compounds and ambiguous initials unlinked (“Ken. and Uga.”, “N.S.”)</li>
+        <li>Never write an identifier from memory</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>What re-checking every identifier caught</h3>
+      <ul>
+        <li class="x"><b>5 identifiers invented</b> by parallel agents: Dehra, Ayrshire, Rohilkund, Neemuch, Narsinghpur</li>
+        <li class="x"><b>Fuzzy reuse flipped</b> N./S. and E./W.; now only exact spelling variants are folded</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>33–34. The search is WikidataMCP (wd-mcp.wmcloud.org, on Wikimedia Cloud): a search service an AI agent can call. MCP, the Model Context Protocol, is just a standard way to hand a model a tool. Each Wikidata item is stored as a list of numbers that captures what its description means, so a query finds items close in meaning, not only in spelling. It returns candidates, not answers: on 11 October, "Penang Straits Settlements" put the whole colony first, the modern Malaysian state eighth and Penang Island 24th. Reading the statements decides.</p>
+    <p>The agent (Claude Code, with a place-disambiguation skill) made the calls; Python prepared work lists and recorded the answers. Every QID was later re-checked with batched SPARQL; the five invented identifiers came from parallel sub-agents in the India Office tail batches (col_matching commit 2d457a5). The N./S. flips came from fuzzy matching, which is why only exact variants (166) were accepted. Sources: col_matching docs/GROUNDING_NEXT_100.md; the Hopkins slide "WikidataMCP: search by meaning, then read".</p>
+  </aside>
+</section>
+
+<!-- 23b. QLever: an exact question -->
+<section class="slide pp motion" id="pp-qlever">
+  <p class="label">People and places</p>
+  <h2>For people, ask an exact question</h2>
+  <p style="position:absolute;left:96px;top:162px;width:560px;margin:0;font-size:21px;line-height:1.4">Who held a position named <b>“Governor … Northern Rhodesia”</b>? Give their birth dates.</p>
+  <p class="sparql rise" data-at="500">SELECT ?person ?personLabel ?dob WHERE {
+  ?pos rdfs:label ?posLabel .
+  FILTER(CONTAINS(?posLabel, <b>"Northern Rhodesia"</b>))
+  FILTER(CONTAINS(?posLabel, <b>"Governor"</b>))
+  ?person <b>wdt:P39</b> ?pos ; <b>wdt:P31 wd:Q5</b> .
+  OPTIONAL { ?person <b>wdt:P569</b> ?dob }
+}</p>
+  <ol class="steps">
+    <li class="rise" data-at="3600"><b>1</b>Born within two years of the List’s 1889</li>
+    <li class="rise" data-at="5000"><b>2</b>Same surname and given names: LOGAN, William Marston</li>
+    <li class="rise" data-at="6400"><b>3</b>Died 1968, after his last listing</li>
+  </ol>
+  <div class="cands">
+    <div class="row hdr rise" data-at="1300"><span class="nm">Wikidata holders returned</span><span class="born">born</span></div>
+    <div class="row rise" data-at="1600"><span class="nm win" data-at="6400">William Marston Logan</span><span class="born">1889</span><span class="why good" data-at="6400">✓ all three agree</span></div>
+    <div class="row rise" data-at="1850"><span class="nm strike" data-at="5200">Sir John Maybin</span><span class="born">1889</span><span class="why bad" data-at="5200">✗ other name</span></div>
+    <div class="row rise" data-at="2100"><span class="nm strike" data-at="5200">John Waddington</span><span class="born">1890</span><span class="why bad" data-at="5200">✗ other name</span></div>
+    <div class="row rise" data-at="2350"><span class="nm strike" data-at="3800">Hubert Winthrop Young</span><span class="born">1885</span><span class="why bad" data-at="3800">✗ birth year</span></div>
+    <div class="row rise" data-at="2600"><span class="nm strike" data-at="3800">Ronald Storrs</span><span class="born">1881</span><span class="why bad" data-at="3800">✗ birth year</span></div>
+    <div class="row rise" data-at="2850"><span class="nm strike" data-at="3800">Herbert Stanley</span><span class="born">1872</span><span class="why bad" data-at="3800">✗ birth year</span></div>
+    <div class="row rise" data-at="3100"><span class="nm strike" data-at="3800">James Crawford Maxwell</span><span class="born">1869</span><span class="why bad" data-at="3800">✗ birth year</span></div>
+  </div>
+  <div class="score rise" data-at="7400">
+    <div><b>1,095</b>senior officials without a link</div>
+    <div><b>198</b>colony names queried</div>
+    <div><b>124</b>people linked this way</div>
+  </div>
+  <aside class="notes">
+    <p>34–35. SPARQL is the query language for Wikidata; QLever, from the University of Freiburg, is a fast public engine that runs such queries over all of Wikidata. Use it when the entry gives enough structured evidence to ask an exact question: an office, a jurisdiction and a birth year.</p>
+    <p>A real result: the project's query for Northern Rhodesia governorships returned these seven people. Two were born in 1889, so birth year alone cannot decide; name, birth year and office together do. The rule (col_matching kg_ground_persons_l2_match.py): equal surname, compatible given names, birth years no more than two apart, exactly one surviving holder, and a guard against two people claiming one QID. Then verify_person_deaths.py drops any match where the List shows the person more than a year after Wikidata's death date (21 dropped). The query on the slide is simplified from kg_ground_persons_l2.py. Figures from the Hopkins slide "QLever: ask exactly when you can".</p>
+  </aside>
+</section>
+
+<!-- 24. Which Victoria? -->
+<section class="slide pp motion" id="pp-victoria">
+  <p class="label">People and places</p>
+  <h2>Which Victoria? A completed repair</h2>
+  <p style="position:absolute;left:96px;top:150px;margin:0;font-size:22px">Brewster: “defeated by Sir Richard McBride, in <span class="mk" data-at="600">Victoria</span>, 1912.”</p>
+  <svg class="vmap" style="position:absolute;left:140px;top:196px" width="1000" height="399" viewBox="120 330 840 335" role="img"
+       aria-label="Map of five imperial places named Victoria: British Columbia, the Australian colony, Hong Kong, Labuan and the Seychelles. Before the repair the atlas used the Australian colony for every entry; after it, Brewster is placed in Victoria, British Columbia, from the context of his career.">
+    <image class="pp-land-light" href="images/pp-world-land-light.svg" x="0" y="0" width="1024" height="1024"/>
+    <image class="pp-land-dark" href="images/pp-world-land-dark.svg" x="0" y="0" width="1024" height="1024"/>
+    <g data-at="1200"><circle class="pt" cx="161.1" cy="354.1" r="5"/><text x="178" y="358">Victoria, British Columbia</text></g>
+    <g data-at="1500"><circle class="pt" cx="924.3" cy="628.3" r="5"/><text x="912" y="632" text-anchor="end">Colony of Victoria</text></g>
+    <g data-at="1800"><circle class="pt" cx="836.7" cy="447.0" r="5"/><text x="826" y="441" text-anchor="end">Victoria, Hong Kong</text></g>
+    <g data-at="2100"><circle class="pt" cx="839.8" cy="497.0" r="5"/><text x="829" y="510" text-anchor="end">Victoria, Labuan</text></g>
+    <g data-at="2400"><circle class="pt" cx="669.7" cy="525.2" r="5"/><text x="680" y="530">Victoria, Seychelles</text></g>
+    <g data-at="3500"><circle class="pt bad" cx="924.3" cy="628.3" r="10"/><text class="lbl-bad" x="912" y="608" text-anchor="end">✗ Before: one match, reused for everyone</text></g>
+    <text class="lbl-ctx" x="178" y="380" data-at="5000">Career context: McBride · legislative assembly</text>
+    <g data-at="6600"><circle class="pt good" cx="161.1" cy="354.1" r="10"/><text class="lbl-good" x="178" y="402">✓ After: Brewster placed in British Columbia</text></g>
+  </svg>
+  <p class="rise" data-at="7800" style="position:absolute;left:96px;top:606px;margin:0;font-size:20px;color:var(--body)">The place is now resolved per person, from the surrounding career, and every affected entry was re-emitted.</p>
+  <aside class="notes">
+    <p>35–36. A completed repair, shown as one. An earlier atlas placed a British Columbia politician in Australia: one lookup for the printed word "Victoria" was reused for every entry that printed it. The fix resolves the place per person, from the career around it (McBride, the legislative assembly, British Columbia), and re-emits every affected entry; both Lists were rebuilt.</p>
+    <p>Question for the chat: what evidence picks British Columbia? The surrounding career clauses. Points are approximate seats on Natural Earth outlines. Source: Hopkins slides "A past repair: which Victoria?" and "Which Victoria?".</p>
+  </aside>
+</section>
+
+<!-- 25. Use the place as it was (SSHA t3) -->
+<section class="slide pp" id="pp-asitwas">
+  <p class="label">People and places</p>
+  <h2>Use the place as it was, and mint it if it is missing</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Two parallel lines that do not share a station. The Lists and Blue Books stop at British Ceylon, 1795 to 1948. Britannica stops at Sri Lanka, the modern state. A dotted link joins the two stations: a bridge had to be added.">
+    <path class="line" stroke="var(--career)" d="M110 300 H1170"/>
+    <path class="line" stroke="var(--rubber)" d="M110 450 H1170"/>
+    <text class="ln" x="110" y="262" fill="var(--career)">The Lists and the Blue Books</text>
+    <text class="ln" x="110" y="496" fill="var(--rubber)">Encyclopaedia Britannica, 1771–1860</text>
+    <path class="line" stroke="var(--ring)" stroke-width="4" stroke-dasharray="2 10" d="M640 300 V450"/>
+    <circle class="st" cx="640" cy="300" r="13" stroke-width="4"/>
+    <text class="stn" x="640" y="262" text-anchor="middle" style="font-size:24px">British Ceylon, 1795–1948</text>
+    <circle class="st" cx="640" cy="450" r="13" stroke-width="4"/>
+    <text class="stn" x="640" y="496" text-anchor="middle" style="font-size:24px">Sri Lanka, the modern state</text>
+    <text class="yr" x="662" y="381">a bridge had to be added</text>
+  </svg>
+  <div class="note" style="top:560px"><p>Britannica’s Ceylon was linked to the modern state, so it never met the Lists. The rule: the place of the period, and a new Wikidata entry where none exists.</p></div>
+  <aside class="notes">
+    <p>36–37. From the SSHA deck (slide t3). For a librarian this is a familiar authority-control question: a heading for the colony, not the modern state. When separate projects link the same colony to different entities, their data never meets. Where the period entity is missing from Wikidata, mint it rather than fall back on a modern one. The Linked open data section picks this up.</p>
+  </aside>
+</section>
+
+<!-- 26. Exercise 2 -->
+<section class="slide pp" id="pp-exercise">
+  <p class="label">People and places · Exercise 2</p>
+  <h2>Exercise 2: decide three saved records</h2>
+  <p class="addr" style="font-size:26px"><a href="exercises/review/" target="_blank" rel="noopener">jimclifford.ca/government_information_days_2026/exercises/review/</a></p>
+  <p style="position:absolute;left:96px;top:222px;margin:0;font-size:18px;color:var(--second)">The link is in the chat. It runs in your browser; nothing to install.</p>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Four stations: R1, Blakely, does the structured record stand, a recap; R3, Abery and Carbery, one person, a recap; R8, Harris, link him with the birth year disputed, the decision; then the chat, where you paste your decision and reason.">
+    <path class="line" stroke="var(--career)" d="M110 380 H880"/>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M880 380 H1170"/>
+    <circle class="st" cx="170" cy="380" r="8"/><text class="stn" x="170" y="346" text-anchor="middle">R1 · Blakely</text><text class="yr" x="170" y="420" text-anchor="middle">does the structured</text><text class="yr" x="170" y="442" text-anchor="middle">record stand?</text><text class="ln" x="170" y="476" text-anchor="middle" fill="var(--second)">recap</text>
+    <circle class="st" cx="440" cy="380" r="8"/><text class="stn" x="440" y="346" text-anchor="middle">R3 · Abery and Carbery</text><text class="yr" x="440" y="420" text-anchor="middle">one person?</text><text class="ln" x="440" y="476" text-anchor="middle" fill="var(--second)">recap</text>
+    <circle class="st" cx="740" cy="380" r="15" stroke-width="4"/><text class="stn" x="740" y="346" text-anchor="middle">R8 · Harris</text><text class="yr" x="740" y="420" text-anchor="middle">link him, with the</text><text class="yr" x="740" y="442" text-anchor="middle">birth year disputed?</text><text class="ln" x="740" y="476" text-anchor="middle" fill="var(--accent)">the decision</text>
+    <circle class="st" cx="1060" cy="380" r="8"/><text class="stn" x="1060" y="346" text-anchor="middle">The chat</text><text class="yr" x="1060" y="420" text-anchor="middle">press “Copy decision and</text><text class="yr" x="1060" y="442" text-anchor="middle">reason”, then paste</text>
+  </svg>
+  <div class="note" style="top:540px"><p>Seven minutes. Judge each proposal against its evidence, not against your confidence. The other five cases are there for later practice.</p></div>
+  <aside class="notes">
+    <p>37–43. Ask the host to post the review link in the chat now. These are saved teaching cases, not live output. R1 and R3 recap the two sections so far (a record that put the appointment year into birth_year; the Abery merge). Spend most of the time on R8, Harris.</p>
+    <p>Say "seven minutes, starting now" and stop talking. At Hopkins only R8 was reached, and as a demonstration; here, let people work. At about five minutes, ask for decisions on R8 in the chat. Don't advance until at least three are in. If most people are stuck, open R8 on your own screen and decide it together.</p>
+    <p>"Copy decision and reason" copies one line for the chat. The tool can also download a TSV with every reason and the case-set fingerprint; don't promise that anyone collects it. Debrief on the next slide.</p>
+  </aside>
+</section>
+
+<!-- 26b. Harris debrief -->
+<section class="slide pp" id="pp-harris">
+  <p class="label">People and places · Exercise 2</p>
+  <h2>Harris: link the person, keep the disagreement</h2>
+  <p class="ppq" style="left:96px;top:166px;width:520px;font-size:20px">HARRIS, SIR CHARLES ALEXANDER … <b>B. 1858</b>; scholar, prizeman, and Porteus medallist of Christ’s Coll., Camb.; … gov. and c. in c., Newfoundland, 1st Nov., 1917; assumed govt., 17th Dec., 1917; ret., 1922.<span class="cite">Colonial Office List 1927, entry col1927-p935b5 (OCR excerpt; omissions marked)</span></p>
+  <p class="rec" style="left:690px;top:166px"><span class="k">entry       </span><b>col1927-p935b5</b>
+<span class="k">link to     </span><b>Q5075044</b>
+<span class="k">            </span>Charles Alexander Harris
+<span class="k">birth year  </span><b>1858</b>  as printed, 1927
+<span class="k">            </span><b>1855</b>  as printed, 1913
+<span class="k">            </span><b>1855</b>  in the Wikidata item
+<span class="k">flag        </span>birth year disputed</p>
+  <div class="note" style="top:478px">
+    <p>Name, college and the Newfoundland governorship support the link. The conflicting year stays on record beside the source reading, not silently replaced.</p>
+    <p class="small">Another edition agrees with Wikidata. The 1927 scan decides whether 1858 is a printing or an OCR error.</p>
+  </div>
+  <aside class="notes">
+    <p>43–44. Debrief R8. Ask what supports the identity and what stays uncertain. Full name, Christ's College and the governorship support joining them despite the birth year. Keep the conflict recorded: accepting the identity doesn't replace the source reading. Repeated copies of one account aren't independent corroboration: Wikidata and the List may share a source.</p>
+    <p>New since Hopkins: the 1913 edition's OCR reads "B. 1855" (ColonialOfficeList1913.pdf, page index 703, block 8), which agrees with the Wikidata item; the 1927 OCR reads "B. 1858" (page index 935, block 5). The merged person record in the published graph (kgp_col1927-p935b5, 45 entries from 1880 to 1940) carries 1855. [TBD: check the 1927 page image before calling 1858 a misprint or an OCR error.] Q5075044 from Hopkins review/cases.json and outputs/ground-test/harris-evidence.json.</p>
+  </aside>
+</section>
+
+<!-- 27. Every record points back to its page -->
+<section class="slide pp" id="pp-provenance">
+  <p class="label">People and places</p>
+  <h2>Every record points back to its page</h2>
+  <svg class="page-svg" style="position:absolute;left:96px;top:160px" width="276" height="446" viewBox="0 0 1530 2470" role="img"
+       aria-label="Outline of page 481 of the 1948 Colonial Office List, two columns of entries drawn as boxes from the OCR's bounding boxes. The sixth block in the left column, Logan's entry, is filled in.">
+    <rect x="1" y="1" width="1528" height="2468" fill="var(--ground)" stroke="var(--neutral)" stroke-width="6"/>
+    <g fill="none" stroke="var(--neutral)" stroke-width="5">
+      <rect x="601" y="91" width="424" height="42"/><rect x="1414" y="108" width="62" height="37"/>
+      <rect x="133" y="143" width="644" height="135"/><rect x="123" y="276" width="649" height="365"/><rect x="117" y="641" width="644" height="223"/>
+      <rect x="114" y="866" width="642" height="156"/><rect x="89" y="1572" width="648" height="185"/><rect x="85" y="1767" width="668" height="195"/>
+      <rect x="80" y="1967" width="643" height="136"/><rect x="73" y="2103" width="645" height="277"/>
+      <rect x="837" y="158" width="641" height="158"/><rect x="834" y="313" width="639" height="180"/><rect x="824" y="496" width="643" height="326"/>
+      <rect x="817" y="819" width="642" height="190"/><rect x="806" y="1004" width="646" height="450"/><rect x="800" y="1446" width="643" height="188"/>
+      <rect x="797" y="1629" width="641" height="163"/><rect x="792" y="1785" width="643" height="123"/><rect x="785" y="1908" width="643" height="193"/>
+      <rect x="779" y="2091" width="643" height="158"/><rect x="774" y="2241" width="641" height="173"/>
+    </g>
+    <rect x="96" y="1032" width="654" height="540" fill="var(--hl-second)" stroke="var(--accent)" stroke-width="12"/>
+    <text x="423" y="1330" text-anchor="middle" style="font-size:110px;font-weight:700;fill:var(--accent)">block 6</text>
+  </svg>
+  <p style="position:absolute;left:96px;top:618px;width:380px;margin:0;font-size:16px;color:var(--second)">Page 481 as the OCR saw it: one box per block</p>
+  <svg style="position:absolute;left:400px;top:330px" width="80" height="40" aria-hidden="true"><path d="M6 20 H66" stroke="var(--blue-line)" stroke-width="3"/><path d="M54 11 L68 20 L54 29" fill="none" stroke="var(--blue-line)" stroke-width="3"/></svg>
+  <p class="rec" style="left:500px;top:176px"><b>kgp_col1948-p493b6</b>  <span class="k">Logan, William Marston</span>
+<span class="k">edition      </span>Colonial Office List 1948
+<span class="k">page         </span>PDF page index 493 (printed page 481)
+<span class="k">block        </span>6
+<span class="k">box          </span>96,1032 to 750,1572 (pixels)
+<span class="k">attested     </span>19 entries, 1922 to 1951
+<span class="k">Wikidata     </span>Q108649219
+<span class="k">scan         </span>Internet Archive copy of a Google scan
+<span class="k">OCR          </span>Infinity-Parser2-Pro (FP8, vLLM, H100)</p>
+  <div class="note" style="top:500px;left:500px;width:680px">
+    <p><b style="color:var(--accent)">Not recorded for these runs:</b> the model’s checkpoint revision, decoding settings and batch job IDs. They go in a run manifest next time.</p>
+  </div>
+  <aside class="notes">
+    <p>44–46. For this room, provenance is the point. Every record in the published graph carries an identifier built from where it was printed: col1948-p493b6 is the 1948 edition, PDF page index 493 (zero-based; printed page 481), block 6. The OCR keeps a bounding box for every block, so a record can be traced to a rectangle on a page image. The page outline is drawn from those boxes (raw_ocr/json/ColonialOfficeList1948.pdf/result.json, page index 493). Logan's merged record lists 19 entries from 1922 to 1951, one of them from the 1935 Dominions Office List.</p>
+    <p>Source scans: Internet Archive copies of Google-digitised volumes; the first page of each carries the Google Books notice. OCR: Infinity-Parser2-Pro, run on the Alliance's Nibi cluster (col_matching docs/OCR_AND_PARSING.md). That document is candid about what is not recoverable from the artifacts: checkpoint revisions, decoding settings and per-batch job IDs. Its template, config/ocr_run_manifest.example.json, lists what to capture: scan identity and source URI, file hash, model revision, prompt hash, input and output hashes. Keep transcription, parsing and place-matching accuracy as separate measurements.</p>
+    <p>End of section, ask the chat: when two records turn out to be one person, as Abery and Carbery did, who in your institution makes that call, and where is the decision recorded?</p>
+  </aside>
+</section>
+
+<script>
+if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+document.querySelectorAll('[data-at]').forEach(e => e.classList.add('on'));
+</script>
+</body>
+</html>

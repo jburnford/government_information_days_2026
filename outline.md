@@ -1,102 +1,86 @@
-# GID 2026 workshop: slide outline, first draft (16 December 2026)
+# GID 2026 workshop: the deck as built (16 December 2026)
 
-**Not yet approved by Jim.** Built from the Hopkins workshop (running order, exercises, notes), the SSHA and CLS decks (the snowball), and the 2016 *Historical Methods* paper. Every figure below is traced to a file; the source is in brackets and goes in the speaker notes.
+**Title:** *Colonial Office Lists, British Empire Documents and Linked Open Data* (the title in the GID schedule). Subtitle: *Text mining government publications at a new scale, 2016–2026.*
 
-**Working title:** *From Page Image to Open Data: Government publications, AI and one historian's snowball, 2016–2026.* (Jim to confirm.)
+**Session:** Government Information Day 2026, Zoom, 16 December 2026, 1:50–3:20 p.m. Eastern (12:50 Saskatchewan). About 78 minutes of workshop, then questions to 90.
 
 **Thread:** in 2016 a team of five mined ten million pages of government publications and was defeated by the tables and the handwriting. In 2026 one historian with a coding agent turns a government serial into open, checkable data, snowballs out to a colony's whole printed record, and reads handwritten customs ledgers about as accurately as a person. What makes it possible is the work in this room: digitisation, metadata, persistent access.
 
-**Sections:** Ten years ago · Page to record · People and places · Linked open data · Snowballing · Handwriting · Canada78.
+**Source files:** each section is one file in `src/`; `src/build_deck.py` lists the order. Minutes are from the speaker notes. ★ animated, 🎬 video, ✂ cut if short of time. Every section's last slide has a specific question for the chat in its notes.
 
-**Timing:** about 78 minutes of workshop and 12 of questions. ✂ marks cut candidates. 🎬 a video. ★ an animated slide. Sections are the route at the bottom of each slide.
+| # | Minutes | Slide ID | Title |
+|---|---|---|---|
+| | | **Opening** (`slides_open.html`) | |
+| 1 | 0 | `title` | Colonial Office Lists, British Empire Documents and Linked Open Data |
+| 2 | 1–2 | `overview` | Ninety minutes in seven sections |
+| | | **1. Ten years ago** (`slides_2016.html`) | |
+| 3 | 2–3 | `tc-corpus` | Ten million pages of government publications, 2016 |
+| 4 | 3–5 | `tc-tables` | The trade tables became one long sentence |
+| 5 | 5–6 | `tc-kew` | Handwritten letters could not be read |
+| 6 | 6–8 | `tc-scores` | How well the 2016 system worked |
+| 7 | 8–9 | `tc-turn` | Statement: in 2016 the tables and the handwriting were out of reach; now they are the data |
+| | | **2. Page to record** (`slides_page.html`) | |
+| 8 | 9–10 | `pr-page` | Thousands of pages like this |
+| 9 | 10–11 | `pr-atlas` 🎬 | The Imperial Careers atlas |
+| 10 | 11–12 | `pr-base` | From pages to ground others can build on |
+| 11 | 12–13 | `pr-questions` | Three questions a historian owns |
+| 12 | 13–14 | `pr-terms` | Three kinds of AI in this workshop |
+| 13 | 14–15 | `pr-ocr` | Every block of OCR keeps its place on the page |
+| 14 | 15–20 | `pr-ex` | Exercise 1: mark up Balmer (three minutes, answers in the chat) |
+| 15 | 20–21 | `pr-ex-answer` | Balmer: the last two positions (debrief) |
+| 16 | 21–22 | `pr-rules` ★ | Rules: mostly right, quietly wrong |
+| 17 | 22–23 | `pr-hybrid` | Python, then the model, then Python |
+| 18 | 23–24 | `pr-prompt` | The prompt is the decisions |
+| 19 | 24–26 | `pr-ditto` ★ | Balmer's ditto, resolved |
+| 20 | 26–28 | `pr-cost` ✂ | What reading the corpus cost |
+| | | **3. People and places** (`slides_people.html`) | |
+| 21 | 28–29 | `pp-forty` | Forty editions, one person |
+| 22 | 29–30 | `pp-abery` | Abery or Carbery: one person or two? (chat vote) |
+| 23 | 30–31 | `pp-abery-answer` | The ledger merged them, and kept the reason |
+| 24 | 31–33 | `pp-three` | One entry, three kinds of link |
+| 25 | 33–34 | `pp-mcp` | Wikidata search: by meaning, then read |
+| 26 | 34–35 | `pp-qlever` | For people, ask an exact question |
+| 27 | 35–36 | `pp-victoria` | Which Victoria? A completed repair |
+| 28 | 36–37 | `pp-asitwas` | Use the place as it was, and mint it if it is missing |
+| 29 | 37–43 | `pp-exercise` | Exercise 2: decide three saved records (seven minutes, decisions in the chat) |
+| 30 | 43–44 | `pp-harris` | Harris: link the person, keep the disagreement (debrief) |
+| 31 | 44–46 | `pp-provenance` | Every record points back to its page |
+| | | **4. Linked open data** (`slides_lod.html`) | |
+| 32 | 46–48 | `lod-coordinates` | Wikidata gives every project the same coordinates |
+| 33 | 48–50 | `lod-territories` | A graph of how British territories changed (Working Paper 002) |
+| 34 | 50–53 | `lod-lincs` | An Indian Affairs officer as linked data (LINCS, already public) |
+| 35 | 53–54 | `lod-open` | Three open datasets, each with a DOI |
+| | | **5. Snowballing** (`slides_ceylon.html`) | |
+| 36 | 54–55 | `sb-base` | A base world for others to build on |
+| 37 | 55–56 | `sb-scale` | One colony's printed record is twenty times the Lists |
+| 38 | 56–57 | `sb-trade` 🎬 | Ceylon's trade, 1913–1928 |
+| 39 | 57–58 | `sb-inwood` | Eight minutes from question to source |
+| 40 | 58.5–60 | `sb-wlo` ★ | Crown claims moved north after 1910 |
+| 41 | 60–62 | `sb-growth` ★ | Each source adds people and institutions to the base |
+| | | **6. Handwriting** (`slides_ledgers.html`) | |
+| 42 | 62–63 | `cu-ledgers` | The handwritten ledgers behind the printed trade tables |
+| 43 | 63–66 | `cu-parity` | Gemini Neon and a person read the same 4,042 figures |
+| 44 | 66–67 | `cu-decide` | Neither reading is taken as the truth |
+| 45 | 67–69 | `cu-cocoa` ★ | The printed total catches a misread digit |
+| 46 | 69–70 | `cu-century` | A century of customs ledgers |
+| | | **7. Canada78** (`slides_canada78.html`) | |
+| 47 | 70–72 | `c78-build` | Canada's government record, built the same way |
+| 48 | 72–74 | `c78-iiif` | Canadiana's page labels found papers our OCR missed |
+| 49 | 74–75 | `c78-methods` | Two methods from Ceylon and the customs ledgers |
+| 50 | 75–76 | `c78-gate` | Statement: the Indian Affairs reports stay off the public web until consultation |
+| 51 | 76–78 | `c78-lists` | What this work is built on |
+| 52 | 78–90 | `closing` | Questions |
 
----
+## Lessons from the Hopkins session (15 October 2026), now in the deck
 
-## Opening (0–2)
-
-1. **Title.** Government Information Days 2026; title, subtitle; Jim Clifford; QR code and address (also posted in the chat). Route map: 2016 → Colonial Office List → Ceylon (print) / customs ledgers (handwriting) / your collections (dotted). *Built.*
-2. **Ninety minutes in six sections** (overview). *Built.*
-
-## 1. Ten years ago (2–9)
-
-Source: Clifford, Alex, Coates, Klein and Watson, "Geoparsing history: Locating commodities in ten million pages of nineteenth-century sources", *Historical Methods* 49.3 (2016), 115–131, doi:10.1080/01615440.2015.1116419.
-
-3. **Ten million pages in 2016** (big numbers on a line). House of Commons Parliamentary Papers (ProQuest): 118,526 documents, 6,448,739 page images. Early Canadiana Online (Canadiana.org): 83,016 documents, 3,938,758 images. Confidential Prints (Adam Matthew): 140,010 images. Kew Directors' Correspondence: 24,765 letters. Total 10,527,507 images, 6.96 billion words (Table 1). Notes: a team of five in two countries, Digging into Data funding.
-4. **The trade tables became one long sentence** (source beside its record). The *Annual Statement of the Trade and Navigation of the United Kingdom*: the OCR of one table read as a 210-word "sentence" ("GLASS— continued … D«nm&amp;rlc … Forolgn Countries … GLUE, SIZE, and GELATINE") beside what the page shows, a table. The pipeline related glass and glue to every country in it (p. 118).
-5. **Handwritten letters could not be read** (text). The Kew letters were mined from short descriptions written by Kew's project team, not the letters (p. 116). Credit that cataloguing work.
-6. **How well it worked** (bars). System F-score 0.62 for commodities and 0.61 for places; two trained historians agreed with each other at 0.72 and 0.82; 14.9% of the places in the test set contained OCR errors (pp. 122–123).
-7. **Statement:** "In 2016 the tables and the handwriting were out of reach. Now they are the data." Hands to section 2; the customs ledgers in section 5 are the handwritten originals of the tables on slide 4.
-
-## 2. Page to record (9–28)
-
-8. **Thousands of pages like this** (SSHA s02). The 1913 Colonial Office List, pp. 561–562. *Credit:* scans digitised by Google, from the Internet Archive (the first page of each volume carries the Google Books notice); India Office Lists from the British Library (`col_matching/docs/OCR_AND_PARSING.md`).
-9. **The atlas** 🎬 (SSHA s03, full screen). combined-mobility video.
-10. **From pages to ground others can build on** (SSHA s04). 85 volumes · 196,000 printed entries · 47,000 people · 305,000 career events.
-11. **Three questions a historian owns** (Hopkins). What counts as an event? Which entries are one person? What does an identifier assert?
-12. **Definitions** (Hopkins). OCR model; coding agent (Claude Code); open-weight model (Qwen). One line each, in plain words.
-13. **The raw OCR** (source beside its record, Hopkins "Start with the raw OCR"). Balmer's entry as Infinity-Parser2-Pro returned it, with its locator: edition, page, block, bounding box.
-14. **Exercise 1: mark up Balmer** (5 min). The Hopkins annotate tool (link in chat). Three minutes tagging the last two postings, two comparing in chat.
-15. **Rules: mostly right, quietly wrong** ★ (Hopkins regex demo).
-16. **Python, then the model, then Python** (process; Hopkins "Develop the hybrid"). Python drops any place or year the source does not contain.
-17. **The prompt is the decisions** (Hopkins).
-18. **Balmer's ditto, resolved** ★ (error and fix; Hopkins). "do." → inherited place, flagged `place_inherited`; checked across affected records.
-19. **What reading the corpus cost** (Hopkins). Where Qwen ran (OpenRouter, DGX Spark, Alliance cluster); measured tokens; hosted cost. ✂
-
-## 3. People and places (28–46)
-
-20. **Forty editions, one person** (Hopkins "Clean").
-21. **Abery or Carbery?** (Hopkins). Decide in the chat before the reveal.
-22. **One entry, three kinds of link** ★ (Hopkins ground-three).
-23. **Search by meaning, then read; ask exactly when you can** ★ (Hopkins WikidataMCP + QLever, merged). ✂ to one slide.
-24. **Which Victoria?** ★ (error and fix; Hopkins).
-25. **Use the place as it was, and mint it if missing** (SSHA s14, British Ceylon vs Sri Lanka).
-26. **Exercise 2: three saved records** (10 min). Hopkins review tool, R1 and R3 as recap, R8 (Harris) as the decision; answers by chat ("Copy decision and reason").
-27. **Every record points back to its page** (provenance). Edition, page index, block index, bounding box. What was *not* recorded: checkpoint revisions, decoding settings, batch job IDs (`OCR_AND_PARSING.md`). Record those next time.
-28. **The atlas, from the data** ✂ (link to jimclifford.ca/col_matching; Wodehouse across both Lists).
-
-## 4. Linked open data (46–54)
-
-LOD is what this room cares about most: the identifiers are what let other projects build on the data.
-
-29. **Wikidata gives every project the same coordinates** (SSHA s13). Five sources name British Ceylon; one QID lets them meet.
-30. **Territories change, so the identifiers must too** (visual). *A Cypher Knowledge Graph of British Imperial Territorial Evolution*, Working Papers in Critical Search 002 (14 May 2026, doi:10.5281/zenodo.20189978): 747 territories (314 colonial polities, 433 princely states), 1,203 typed relationships (EVOLVED_INTO 508, ADMINISTERED_UNDER 436). The Sankey of the Canadian lineage (`images/paste-2.png` in that paper). Notes: coding agents "regularly hallucinated Wikidata QIDs"; every QID was checked on a review page. The graph records British claims, not control on the ground.
-31. **A government serial as Linked Open Data: LINCS** (source beside its record). *Historical Indian Affairs Agents*: 2,470 officers and employees, 1875–1916, from Library and Archives Canada's Indian Affairs Annual Reports. Data gathered by Benjamin Hoy; linked, matched and geolocated by the LINCS team under Jim's leadership. CIDOC-CRM, CC BY 4.0, doi:10.5683/SP3/C0O4TS; graph `http://graph.lincsproject.ca/hist-canada/ind-affairs`, SPARQL at fuseki.lincsproject.ca. One agent's record beside the annual-report line it came from. *Needs:* pick the record (a saved SPARQL result as fallback; at most one live demo). Use the LINCS naming note on the slide or in the notes.
-32. **Open, citable, reusable** (route of DOIs). Imperial Careers (CC0, doi:10.5281/zenodo.21079938, JSONL, World Historical Gazetteer contribution); the territories graph (CC0, doi:10.5281/zenodo.20189978); LINCS Indian Affairs Agents (CC BY 4.0, doi:10.5683/SP3/C0O4TS).
-
-## 5. Snowballing (54–62)
-
-33. **A base world for others to build on** (SSHA s12).
-34. **One colony's printed record is twenty times the Lists** (SSHA s05). Blue Books 41,000 pages; Gazettes 207,000; books, reports and planters' records 730,000. *Needs:* who digitised the Ceylon material, for the credit.
-35. **Ceylon's trade, 1913–1928** 🎬 (SSHA r1; from the Blue Book trade ledgers).
-36. **Crown claims moved north after 1910** ★ (CLS; Government Gazette Waste Lands notices by district; OCR pattern matches, trends not totals).
-37. **Eight minutes from question to source** ★ (CLS, 30 November 2026 session log). ✂
-38. **Each source adds people and institutions** (SSHA s26). ✂
-
-## 6. Handwriting (62–70)
-
-Source: `spark-drive-archive/layer2_llm/cust4/CUST4_TWO_READINGS_REPORT.md` (9 December 2026 run, 161 page-image answers).
-
-39. **The ledgers behind the Annual Statement** (visual). A CUST 4 ledger page (The National Archives, UK) beside the printed table from slide 4. *Needs:* a page image Jim can show (TNA image terms).
-40. **Two readings of the same 4,042 figures** (bars). British North America, 1809–1852; 1,571 lines matched by year, place and commodity, never by their figures. Misread: Gemini 1.98%, hand transcription 1.58% (95% intervals 1.59–2.46% and 1.24–2.02%). Material misreadings (≥1% of the figure and ≥£10): Gemini 15, hand 21 (0.37% and 0.52% of figures). Pounds misstated: 0.20% and 0.28% of £15.2 million compared. **Claim: about the same as a person, under 1% where it matters; not better** (p = 0.2 on material errors).
-41. **Neither reading is the truth** (process). Disagreements decided by evidence neither reader produced: the line's own sums, the official rate per unit, the page image (115 of 122 decided by the page).
-42. **The ledger corrects the print** (error and fix). 1899 Belgian raw cocoa read 10,432 in print; the ledger image and uk-trade-db show 13,432, which closes the cocoa lines to the abstract (`curated_cust4_hand_checked_figures.tsv`).
-43. **A century of customs ledgers** ★ (CLS). ✂
-
-## 7. Canada78 (70–78)
-
-Work in progress, ending the workshop: the Canadian build, which will change as the Ceylon and Global Ghost Acres methods come home. Source: `~/Canada50` (`DESIGN.md`, `docs/SESSIONAL_PARSING.md`).
-
-44. **Canada's government record, as one build** (route map, like the title slide). Dominion Sessional Papers, Canadiana series oocihm.9_08052: 372 volumes, about 298,000 pages, with Canadiana's IIIF page manifests as the page spine; the census LOD of HGIS Canada (about 13,000 persistent census subdivisions, 1.4 million census measurements); 51 volumes of Indian Affairs annual reports, 1880–1930; Imperial Careers; the UK trade tables.
-45. **What comes from Ceylon and Ghost Acres** (comparison). From Ceylon: the base graph seeds the reading of the next source (snowball). From Ghost Acres: two independent readings ground each other (ledger and print). Applied to the Sessional Papers' annual reports and tables.
-46. **Some of this is not published yet** (statement). The Indian Affairs reports and everything derived from them stay as data for researchers, with no public website, until consultation with Indigenous colleagues (`DESIGN.md`, 24 August 2026). Notes: OCAP; the LINCS dataset is already public and carries its own naming note.
-47. **What made this possible, and what helps most** (two lists). Built on: Google Books and the Internet Archive; the British Library; ProQuest's Parliamentary Papers; Canadiana (CRKN) and its IIIF; Library and Archives Canada; Kew; The National Archives; the Ceylon digitisers; the hand transcribers. Helps most: stable page-level identifiers (IIIF), bulk download of images and text, clear rights statements, edition metadata.
-48. **Questions** (closing). Links: the deck, the atlas, the three DOIs, the Hopkins exercises.
+- Exercises state their minutes on the slide and in the notes; don't advance until answers are in the chat.
+- Each exercise is followed by a debrief slide (`pr-ex-answer`, `pp-harris`).
+- No live demos: every result shown is saved output.
+- Each section ends with a specific question for the chat, written into the notes, instead of "any questions?".
 
 ## Open questions for Jim
 
-- Day and time of the session (GID runs 14–17 December).
-- Title.
-- The Gemini model name and version for the ledger reading ("Gemini Neon"?), and whether to name the student who made the hand transcription.
-- A CUST 4 page image you can show, and who digitised the Ceylon material.
-- Is "Canada78" the name to use on the slides (the repo is `Canada50`)?
-- Reuse the Hopkins exercises where they are published (jimclifford.ca/imperial-careers-workshop/annotate/ and /review/), or copy them into this site?
+- Push to GitHub and turn on Pages, so the QR code and exercise links work before 12:50.
+- The CUST 4 ledger images (`cu-ledgers`, `cu-cocoa`) are tagged Crown copyright, private, in the spark manifest. Clear their terms before the deck is public.
+- Printed entries: slides 10 and 21 use 199,000 / 199,099 (the September build, as in the Hopkins workshop); the SSHA deck rounded an October recount to 196,000. Which build to cite?
+- Delete the leftover CLS files at the repo root (listed in CLAUDE.md).

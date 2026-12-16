@@ -21,7 +21,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs"
-TITLE = "From Page Image to Open Data"   # working title; see outline.md
+TITLE = "Colonial Office Lists, British Empire Documents and Linked Open Data"
 
 # The workshop's sections, in order: the route at the bottom of each slide.
 SECTIONS = ["Ten years ago", "Page to record", "People and places", "Linked open data", "Snowballing", "Handwriting", "Canada78"]
@@ -29,6 +29,15 @@ SECTIONS = ["Ten years ago", "Page to record", "People and places", "Linked open
 # (slide file, [slide ids], section index or None for no route)
 ORDER = [
     ("slides_open.html", ["title", "overview"], None),
+    ("slides_2016.html", ["tc-corpus", "tc-tables", "tc-kew", "tc-scores", "tc-turn"], 0),
+    ("slides_page.html", ["pr-page", "pr-atlas", "pr-base", "pr-questions", "pr-terms", "pr-ocr", "pr-ex", "pr-ex-answer",
+                          "pr-rules", "pr-hybrid", "pr-prompt", "pr-ditto", "pr-cost"], 1),
+    ("slides_people.html", ["pp-forty", "pp-abery", "pp-abery-answer", "pp-three", "pp-mcp", "pp-qlever", "pp-victoria",
+                            "pp-asitwas", "pp-exercise", "pp-harris", "pp-provenance"], 2),
+    ("slides_lod.html", ["lod-coordinates", "lod-territories", "lod-lincs", "lod-open"], 3),
+    ("slides_ceylon.html", ["sb-base", "sb-scale", "sb-trade", "sb-inwood", "sb-wlo", "sb-growth"], 4),
+    ("slides_ledgers.html", ["cu-ledgers", "cu-parity", "cu-decide", "cu-cocoa", "cu-century"], 5),
+    ("slides_canada78.html", ["c78-build", "c78-iiif", "c78-methods", "c78-gate", "c78-lists", "closing"], 6),
 ]
 
 NO_ROUTE = ("video", "full", "title-slide", "closing")
@@ -87,6 +96,8 @@ def main():
             missing.append(ref); continue
         (DOCS / ref).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, DOCS / ref)
+    if (HERE / "exercises").is_dir():                       # the two exercises, copied whole
+        shutil.copytree(HERE / "exercises", DOCS / "exercises", dirs_exist_ok=True)
     print("wrote", DOCS / "index.html", "|", len(slides), "slides |", len(refs) - len(missing), "files copied")
     if missing:
         print("MISSING:", *missing, sep="\n  ")
@@ -143,8 +154,8 @@ function show(n) {
   S.forEach((s, j) => {
     const here = j === i; s.classList.toggle('on', here);
     const v = s.querySelector('video'); if (v) { if (here) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
-    if (s.querySelector('.clock')) { if (here) playYears(s); else stopYears(s); }
-    if (s.classList.contains('stages')) { if (here) playStages(s); else stopStages(s); }
+    if (s.querySelector('.clock')) { if (here && !REDUCED) playYears(s); else stopYears(s); }
+    if (s.classList.contains('stages')) { if (here && !REDUCED) playStages(s); else stopStages(s); }
     if (s.classList.contains('motion')) { if (here) playMotion(s); else finalMotion(s); }
   });
   history.replaceState(null, '', location.search + '#' + (i + 1)); count.textContent = (i + 1) + ' / ' + S.length;

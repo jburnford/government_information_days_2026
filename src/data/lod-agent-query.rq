@@ -1,0 +1,20 @@
+# One appointment in the LINCS "Historical Indian Affairs Agents" graph, with what it links to.
+# Endpoint: https://fuseki.lincsproject.ca/lincs/sparql   Run 16 December 2026 for the GID 2026 workshop.
+PREFIX crm:  <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?activity ?activityLabel ?date ?person ?personName ?group ?groupLabel ?place ?placeLabel ?source ?sourceLabel
+WHERE {
+  VALUES ?person { <http://id.lincsproject.ca/Q7nS3KEWIHX> }
+  GRAPH <http://graph.lincsproject.ca/hist-canada/ind-affairs> {
+    ?activity crm:P14_carried_out_by ?person ;
+              rdfs:label ?activityLabel ;
+              crm:P4_has_time-span/crm:P82_at_some_time_within ?date ;
+              crm:P7_took_place_at ?place ;
+              crm:P11_had_participant ?group .
+    ?person rdfs:label ?personName .
+    ?group rdfs:label ?groupLabel .
+    ?place rdfs:label ?placeLabel .
+    OPTIONAL { ?source crm:P67_refers_to ?person . OPTIONAL { ?source rdfs:label ?sourceLabel } }   # the LAC page images that name this person
+  }
+}
+ORDER BY ?date

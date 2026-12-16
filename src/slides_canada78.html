@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Section 7: Canada78, work in progress; closing</title>
+<!-- Slides stacked down the page, each 1280 x 720; add ?dark for the dark version. build_deck.py keeps only the
+     <section class="slide"> elements. Facts: ~/Canada50/DESIGN.md (corpus inventory, publication constraint) and
+     ~/Canada50/docs/SESSIONAL_PARSING.md (addendum of 2026-10-04: the Canadiana page spine). -->
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 44. Canada's government record as one build -->
+<section class="slide" id="c78-build">
+  <style>
+    #c78-build .stat { font-size: 16px; fill: var(--second); }
+    #c78-iiif .labels { position: absolute; left: 96px; top: 170px; width: 430px; margin: 0; padding: 6px 0 6px 24px; border-left: 4px solid var(--blue-line); font: 23px/1.75 "Atkinson Mono", ui-monospace, monospace; color: var(--body); }
+    #c78-iiif .labels cite { display: block; margin-top: 10px; font: 16px/1.35 "Atkinson Next", Arial, sans-serif; color: var(--second); font-style: normal; }
+    #c78-iiif .reads { position: absolute; left: 640px; top: 170px; width: 540px; margin: 0; padding: 6px 0; font-size: 23px; line-height: 1.75; color: var(--body); }
+    #c78-iiif .reads b { color: var(--title); }
+    #c78-iiif .nums { position: absolute; left: 96px; top: 470px; width: 1090px; display: flex; gap: 56px; }
+    #c78-iiif .nums div { flex: 1; }
+    #c78-iiif .nums strong { display: block; font-size: 40px; color: var(--accent); line-height: 1.1; }
+    #c78-iiif .nums span { display: block; margin-top: 8px; font-size: 19px; line-height: 1.35; color: var(--body); }
+    #c78-lists { }
+    #c78-lists .col { position: absolute; top: 176px; width: 500px; }
+    #c78-lists .col h3 { margin: 0 0 18px; font-size: 24px; color: var(--accent); }
+    #c78-lists .col ul { margin: 0; padding-left: 24px; font-size: 21px; line-height: 1.45; color: var(--body); }
+    #c78-lists .col li + li { margin-top: 8px; }
+    #c78-lists .col li::marker { color: var(--second); }
+    .closing h1 { position: absolute; left: 96px; top: 70px; margin: 0; font-size: 56px; line-height: 1.1; color: var(--title); }
+    .closing .links { position: absolute; left: 96px; top: 176px; width: 760px; }
+    .closing .links p { margin: 0 0 14px; font-size: 20px; line-height: 1.35; color: var(--body); }
+    .closing .links b { display: inline-block; width: 210px; color: var(--accent); vertical-align: top; }
+    .closing .links a { color: var(--body); }
+    .closing .links span { display: inline-block; width: 540px; vertical-align: top; }
+    .closing .who { position: absolute; left: 96px; top: 640px; margin: 0; font-size: 20px; color: var(--second); }
+  </style>
+  <p class="label">Canada78, work in progress</p>
+  <h2>Canada’s government record, built the same way</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="A route map, not a map. Two lines from the base, Imperial Careers and the HGIS Canada census graph, meet at Canada78. From there three lines leave: the Sessional Papers, 372 volumes and about 298,000 pages, catalogued; the Canadian Trade and Navigation tables, 17 volumes staged, to be read against the UK trade tables; and, dotted, the Indian Affairs annual reports, 51 volumes, data only.">
+    <path class="line" stroke="var(--career)" d="M130 300 H360 L420 360 H560"/>
+    <path class="line" stroke="var(--career)" d="M130 420 H360 L420 360"/>
+    <path class="line" stroke="var(--rice)" d="M560 360 H1150"/>
+    <path class="line" stroke="var(--rubber)" d="M560 360 L640 280 H1150"/>
+    <path class="line" stroke="var(--neutral)" stroke-width="5" stroke-dasharray="2 11" d="M560 360 L640 440 H1150"/>
+    <circle class="st" cx="130" cy="300" r="8"/><text class="stn" x="130" y="272">Imperial Careers</text><text class="stat" x="130" y="330">officials, posts, places</text>
+    <circle class="st" cx="130" cy="420" r="8"/><text class="stn" x="130" y="392">HGIS Canada</text><text class="stat" x="130" y="450">census places and counts, 1851–1921</text>
+    <circle class="st" cx="560" cy="360" r="15" stroke-width="4"/><text class="hub" x="544" y="330" text-anchor="end">Canada78</text>
+    <circle class="st" cx="1150" cy="280" r="8"/><text class="stn" x="1130" y="256" text-anchor="end">Canadian Trade and Navigation tables</text><text class="stat" x="1130" y="310" text-anchor="end">17 volumes staged; to be read against the UK tables</text>
+    <circle class="st" cx="1150" cy="360" r="8"/><text class="stn" x="1130" y="344" text-anchor="end">Sessional Papers</text><text class="stat" x="1130" y="390" text-anchor="end">372 volumes, about 298,000 pages; catalogued</text>
+    <circle class="st" cx="1150" cy="440" r="8" style="stroke:var(--neutral)"/><text class="stn" x="1130" y="474" text-anchor="end">Indian Affairs annual reports</text><text class="stat" x="1130" y="496" text-anchor="end">51 volumes, 1880–1930; data only, no public site</text>
+  </svg>
+  <div class="note" style="top:560px">
+    <p>The same base, read into Canada’s own government publications. Most of it is still being built.</p>
+  </div>
+  <aside class="notes">
+    <p>70–72. Canada78 is where all of this comes home: a build on the same base for Canada's government record. It is work in progress, and it will change as the Ceylon and Global Ghost Acres methods are applied to it.</p>
+    <p>The base: Imperial Careers, and HGIS Canada, the census knowledge graph (jimclifford.ca/hgiscanada): about 13,000 persistent census subdivisions, 1.4 million census measurements, 1851–1921, with Wikidata QIDs and minted URIs.</p>
+    <p>On it: the Dominion Sessional Papers, Canadiana series oocihm.9_08052, 372 bound volumes, sessions 1 to 34, about 298,000 pages. OCR is done and catalogued into volumes, sessions, papers and segments, with 22 series followed across sessions; the linking passes (names, then grounding, then CIDOC-CRM) are designed, not built. The Canadian Trade and Navigation tables: 17 volumes staged, table reading not started; the UK side, 1866–1900, is done. The Indian Affairs annual reports: 51 volumes, 1880–1930, OCR'd; their officers are linked to LINCS person URIs. That material stays as data only (next slides but one).</p>
+    <p>Sources: ~/Canada50/DESIGN.md, corpus inventory.</p>
+  </aside>
+</section>
+
+<!-- 45. Canadiana's page labels -->
+<section class="slide" id="c78-iiif">
+  <p class="label">Canada78, work in progress</p>
+  <h2>Canadiana’s page labels found papers our OCR missed</h2>
+  <p class="labels">p. 9-78<br>p. 1-R-167<br>p. 11-iv<br>table of contents (p. 7)<cite>Canvas labels in Canadiana’s IIIF manifests, series oocihm.9_08052</cite></p>
+  <p class="reads"><b>Paper 9,</b> printed page 78<br><b>Paper 1, Part R,</b> page 167 (Auditor General, 1900)<br><b>Paper 11,</b> front matter, page iv<br><b>The volume’s</b> table of contents</p>
+  <div class="nums">
+    <div><strong>84%</strong><span>of page images carry a paper number (median per volume)</span></div>
+    <div><strong>412</strong><span>paper ranges Canadiana labels that our OCR-based cut never extracted</span></div>
+    <div><strong>21 pages</strong><span>median error of our cuts made by matching titles</span></div>
+  </div>
+  <aside class="notes">
+    <p>72–74. The best example I have of why your work matters to a project like this. Our first cut of the Sessional Papers into individual papers worked from the OCR text, and the OCR had no page breaks, so page numbers were interpolated.</p>
+    <p>Canadiana's IIIF manifests already label every page image with its paper: "p. 9-78" is sessional paper 9, printed page 78. That is a page-exact backbone from the library's own cataloguing, independent of anyone's OCR. Measured against it: papers we cut by printed number agree within about 3 pages; cuts made by matching titles are off by a median of 21 pages; and 412 paper ranges that Canadiana labels were never extracted at all (1,723 labelled ranges against our 2,157 papers).</p>
+    <p>Measured on the 235-volume ingest and all 372 cached manifests, 4 October 2026. Some volumes, mostly the 1888–1890 returns, carry few or no labels. Source: ~/Canada50/docs/SESSIONAL_PARSING.md, addendum of 4 October 2026. Thank Canadiana and CRKN for this cataloguing.</p>
+  </aside>
+</section>
+
+<!-- 46. What comes home from Ceylon and Ghost Acres -->
+<section class="slide" id="c78-methods">
+  <p class="label">Canada78, work in progress</p>
+  <h2>Two methods from Ceylon and the customs ledgers</h2>
+  <svg class="map" width="1280" height="720" viewBox="0 0 1280 720" role="img"
+       aria-label="Two lines. The green line, from Ceylon: what the graph already knows seeds the reading of the next source; in Canada, the people and places in the base seed the Sessional Papers' annual reports. The purple line, from the customs ledgers: two independent readings check each other; in Canada, the Canadian Trade and Navigation tables against the UK trade tables.">
+    <path class="line" stroke="var(--tea)" d="M130 270 H1150"/>
+    <path class="line" stroke="var(--rubber)" d="M130 450 H1150"/>
+    <text class="ln" x="130" y="222" fill="var(--tea)">From Ceylon</text>
+    <text class="ln" x="130" y="402" fill="var(--rubber)">From the customs ledgers</text>
+    <circle class="st" cx="130" cy="270" r="8"/><text class="stn" x="150" y="248">The graph seeds the next reading</text><text class="yr" x="150" y="304">people and places already known make the next source easier to read</text>
+    <circle class="st" cx="1150" cy="270" r="8"/><text class="stn" x="1130" y="248" text-anchor="end">Sessional Papers’ annual reports</text><text class="yr" x="1130" y="304" text-anchor="end">22 series, read with the base</text>
+    <circle class="st" cx="130" cy="450" r="8"/><text class="stn" x="150" y="428">Two readings check each other</text><text class="yr" x="150" y="484">neither is the truth; the page decides</text>
+    <circle class="st" cx="1150" cy="450" r="8"/><text class="stn" x="1130" y="428" text-anchor="end">Canadian against UK trade tables</text><text class="yr" x="1130" y="484" text-anchor="end">the same trade, recorded at both ends</text>
+  </svg>
+  <aside class="notes">
+    <p>74–75. Two lessons come home. From Ceylon: every source read adds to the graph, and the graph then helps read the next source; the officials and places from the Lists seeded the reading of the Gazettes. In Canada the base seeds the Sessional Papers' 22 series of annual reports (Marine and Fisheries, Agriculture, Post Office, Public Works, Interior, Indian Affairs and the rest).</p>
+    <p>From the customs ledgers: two independent readings of two documents check each other, and the page image settles disagreements. In Canada, the Trade and Navigation tables recorded at Canadian ports against the UK's own trade tables for the same years. That part is planned, not built: the Canadian tables are staged but not yet read.</p>
+  </aside>
+</section>
+
+<!-- 47. The publication rule -->
+<section class="slide" id="c78-gate">
+  <p class="label">Canada78, work in progress</p>
+  <p class="statement">The Indian Affairs reports stay off the public web until I have consulted Indigenous colleagues.</p>
+  <div class="note" style="top:470px">
+    <p>The data and code are open to researchers on GitHub. A public website that anyone could stumble on waits.</p>
+  </div>
+  <aside class="notes">
+    <p>75–76. A decision this room will recognise. The Department of Indian Affairs annual reports, the reserve and band registers and everything derived from them are not published as a public website at this stage: no wiki pages, no full-text edition. The data and code are in the repository for researchers. A site that the general public could stumble on waits on consultation with Indigenous colleagues (DESIGN.md, 24 August 2026). OCAP principles: ownership, control, access and possession.</p>
+    <p>The LINCS dataset from section 4 is different: it covers the department's officers and employees, it is already public, and it carries LINCS's note that the collection's name reflects a former official name and does not condone the terminology.</p>
+  </aside>
+</section>
+
+<!-- 48. Built on your work -->
+<section class="slide" id="c78-lists">
+  <p class="label">Your collections</p>
+  <h2>What this work is built on</h2>
+  <div class="col" style="left:96px">
+    <h3>Digitised and catalogued by</h3>
+    <ul>
+      <li>Google Books and the Internet Archive</li>
+      <li>The British Library</li>
+      <li>ProQuest’s Parliamentary Papers</li>
+      <li>Canadiana and CRKN, with IIIF</li>
+      <li>Library and Archives Canada</li>
+      <li>Kew, and The National Archives (UK)</li>
+      <li>Sri Lanka’s National Digital Library (the Ceylon Gazettes)</li>
+      <li>Many other digitisers of Ceylon material; hand transcribers</li>
+    </ul>
+  </div>
+  <div class="col" style="left:660px">
+    <h3>What helps a project like this most</h3>
+    <ul>
+      <li>Stable identifiers for every page (IIIF)</li>
+      <li>Bulk download of page images and text</li>
+      <li>Clear rights statements</li>
+      <li>Edition, volume and paper metadata</li>
+    </ul>
+  </div>
+  <aside class="notes">
+    <p>76–78. None of this starts with me. The Colonial Office Lists I read are Internet Archive copies of volumes Google digitised; the India Office Lists came from the British Library; the 2016 project used ProQuest's Parliamentary Papers and Canadiana; the Sessional Papers are Canadiana's, with its IIIF page labels; the census and the Indian Affairs reports come through Library and Archives Canada; the Kew letters were described by Kew's own project team; the Ceylon Government Gazettes were digitised by the National Digital Library and Repository of Sri Lanka (diglib.natlib.lk), and the rest of the Ceylon material comes from many digitisers across the internet; the customs ledgers are at The National Archives; and the hand transcriptions that let me measure Gemini Neon were made by a research assistant.</p>
+    <p>What helps most, in order: a stable identifier for every page image (IIIF manifests did more for the Sessional Papers than any model); bulk download of images and text; clear rights statements; and good edition, volume and paper metadata. Question for the chat: which collections of yours would you like to see read this way?</p>
+    <p>To open the questions if the chat is quiet: which item in "what helps most" is already true at your institution, and which is hardest to get funded?</p>
+  </aside>
+</section>
+
+<!-- 49. Questions -->
+<section class="slide closing" id="closing">
+  <h1>Questions</h1>
+  <div class="links">
+    <p><b>These slides</b><span><a href="https://jimclifford.ca/government_information_days_2026/">jimclifford.ca/government_information_days_2026</a></span></p>
+    <p><b>Imperial Careers</b><span><a href="https://jimclifford.ca/col_matching/">Atlas</a> · data <a href="https://doi.org/10.5281/zenodo.21079938">doi:10.5281/zenodo.21079938</a> (CC0)</span></p>
+    <p><b>Territories graph</b><span><a href="https://doi.org/10.5281/zenodo.20189978">doi:10.5281/zenodo.20189978</a> (CC0)</span></p>
+    <p><b>Indian Affairs Agents</b><span>LINCS, <a href="https://doi.org/10.5683/SP3/C0O4TS">doi:10.5683/SP3/C0O4TS</a> (CC BY 4.0)</span></p>
+    <p><b>HGIS Canada</b><span><a href="https://jimclifford.ca/hgiscanada/">jimclifford.ca/hgiscanada</a></span></p>
+    <p><b>The exercises</b><span><a href="exercises/annotate/">Mark up an entry</a> · <a href="exercises/review/">Review records</a></span></p>
+  </div>
+  <div class="qr" style="position:absolute; right:72px; top:176px; width:240px; font-size:16px; color:var(--second)">
+    Follow along:
+    <a href="https://jimclifford.ca/government_information_days_2026/?motion"><img src="images/deck-qr.svg" alt="QR code linking to these slides" style="display:block;width:200px;height:200px;margin:10px 0;padding:10px;background:#FDFCF9;border-radius:4px"></a>
+  </div>
+  <p class="who"><b style="color:var(--accent)">Jim Clifford</b> · Professor of History, University of Saskatchewan</p>
+  <aside class="notes">
+    <p>78–90. Questions. Likely ones, with answers in the notes of the slides named: OCR accuracy on dense tables (the 2016 table slide; the two readings of the ledgers); how errors and uncertainty are recorded (Balmer's ditto, Which Victoria?, every record points back to its page); licensing and Crown copyright (CC0 for our data; the scans' own terms stay with the digitisers; [TBD: Jim's answer on Crown copyright for the Lists and TNA ledger images]); long-term preservation (Zenodo DOIs, GitHub, the World Historical Gazetteer); whether students can reuse the workflow (the two exercises; the code is MIT licensed; a coding agent and an open-weight model).</p>
+    <p>Paste the links into the chat.</p>
+  </aside>
+</section>
+
+<script>
+if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+document.querySelectorAll('[data-at]').forEach(e => e.classList.add('on'));
+</script>
+</body>
+</html>
