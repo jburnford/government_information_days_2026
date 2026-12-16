@@ -1,0 +1,121 @@
+{
+ "col1889-p554b20": {
+  "edition": 1889,
+  "page_index": 554,
+  "block": 20,
+  "printed_page": "478",
+  "image": "images/col1889-p554b20.webp",
+  "ia_id": "colonial-office-list-1889",
+  "ia_page": "https://archive.org/details/colonial-office-list-1889/page/n554/mode/1up",
+  "size": [
+   872,
+   263
+  ],
+  "page_px": [
+   3060,
+   5021
+  ]
+ },
+ "col1936-p832b11": {
+  "edition": 1936,
+  "page_index": 832,
+  "block": 11,
+  "printed_page": "614",
+  "image": "images/col1936-p832b11.webp",
+  "ia_id": "colonial-office-list-1936",
+  "ia_page": "https://archive.org/details/colonial-office-list-1936/page/n832/mode/1up",
+  "size": [
+   900,
+   195
+  ],
+  "page_px": [
+   3246,
+   4999
+  ]
+ },
+ "col1940-p905b22": {
+  "edition": 1940,
+  "page_index": 905,
+  "block": 22,
+  "printed_page": "681",
+  "image": "images/col1940-p905b22.webp",
+  "ia_id": "colonial-office-list-1940",
+  "ia_page": "https://archive.org/details/colonial-office-list-1940/page/n905/mode/1up",
+  "size": [
+   473,
+   157
+  ],
+  "page_px": [
+   1081,
+   1688
+  ]
+ },
+ "col1918-p696b8": {
+  "edition": 1918,
+  "page_index": 696,
+  "block": 8,
+  "printed_page": "535",
+  "image": "images/col1918-p696b8.webp",
+  "ia_id": "colonial-office-list-1918",
+  "ia_page": "https://archive.org/details/colonial-office-list-1918/page/n696/mode/1up",
+  "size": [
+   900,
+   306
+  ],
+  "page_px": [
+   3311,
+   4949
+  ]
+ },
+ "col1905-p614b11": {
+  "edition": 1905,
+  "page_index": 614,
+  "block": 11,
+  "printed_page": "478",
+  "image": "images/col1905-p614b11.webp",
+  "ia_id": "colonial-office-list-1905",
+  "ia_page": "https://archive.org/details/colonial-office-list-1905/page/n614/mode/1up",
+  "size": [
+   900,
+   75
+  ],
+  "page_px": [
+   3285,
+   5110
+  ]
+ },
+ "col1905-p697b20": {
+  "edition": 1905,
+  "page_index": 697,
+  "block": 20,
+  "printed_page": "561",
+  "image": "images/col1905-p697b20.webp",
+  "ia_id": "colonial-office-list-1905",
+  "ia_page": "https://archive.org/details/colonial-office-list-1905/page/n697/mode/1up",
+  "size": [
+   900,
+   804
+  ],
+  "page_px": [
+   3285,
+   5110
+  ]
+ },
+ "col1927-p935b5": {
+  "edition": 1927,
+  "page_index": 935,
+  "block": 5,
+  "printed_page": "675",
+  "image": "images/col1927-p935b5.webp",
+  "ia_id": "colonial-office-list-1927",
+  "ia_page": "https://archive.org/details/colonial-office-list-1927/page/n935/mode/1up",
+  "size": [
+   900,
+   962
+  ],
+  "page_px": [
+   3199,
+   4997
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 2: worked answers</title>
+<script>if (/[?&]dark\b/.test(location.search)) document.documentElement.classList.add('dark'); else if (/[?&]light\b/.test(location.search)) document.documentElement.classList.add('light');</script>
+<link rel="stylesheet" href="exercise.css">
+<style>
+  main { max-width: 48rem; }
+  .back { margin: 0 0 1.5rem; }
+  dl.terms { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: .6rem 1.5rem; margin: 1rem 0 2rem;
+             padding: 1rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  dl.terms dt { font-weight: 700; color: var(--accent); }
+  dl.terms dd { margin: 0; }
+  @media (max-width: 560px) { dl.terms { grid-template-columns: 1fr; gap: .2rem; } dl.terms dd { margin-bottom: .6rem; } }
+  h2 { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+<p class="event">Exercise 2 · Government Information Days · 16 December 2026</p>
+<p class="back"><a href="review/">Back to the cases</a></p>
+<h1>Worked answers</h1>
+<p class="lede">Read after you have decided. Where more than one reading remains possible, it says so.</p>
+<h2 id="terms" style="border-top:0;padding-top:0">Terms on this page</h2>
+<dl class="terms">
+<dt>OCR</dt><dd>Optical character recognition: the machine-read text of a page image.</dd>
+<dt>record</dt><dd>The structured version of one printed entry: name, birth year, a list of dated events with places.</dd>
+<dt>grounding</dt><dd>Linking a printed name or place to an identifier in an outside dataset, here Wikidata (a QID such as Q193619).</dd>
+<dt>cache row</dt><dd>One saved lookup: a printed place name and the identifier it was matched to.</dd>
+<dt>manifest join, containment</dt><dd>Matching printed names against a table of historical polities; accepting a match because one name occurs inside another.</dd>
+<dt>cluster, ledger, dossier</dt><dd>A group of records that might be one person; the file of merge decisions with reasons; the evidence laid out for one cluster.</dd>
+</dl>
+<p>Start with R1, R3 and R8 after you have decided. The other cases are
+further practice. These are the preparer’s answers with the evidence;
+each decision is for the proposal in front of you.</p>
+<h2 id="r1-structure.-blakelys-record-does-not-stand">R1 (Structure).
+Blakely’s record does not stand</h2>
+<p><strong>Reject.</strong> The entry prints no birth clause. Its only
+date, “Apl., 1898”, is the appointment, and it went into
+<code>birth_year</code> while the event lost its year. The prompt
+forbids exactly this inference. Also “off.” became “officer”. This
+record contributed one of eight major findings across six records in the
+186-record audit; the category is <code>HALLUCINATION</code>. The fix is
+a guard: a birth year may only come from a printed “B.” clause, and an
+event with no year while the entry has an unassigned date is
+flagged.</p>
+<h2 id="r3-clean.-abery-and-carbery-are-one-person">R3 (Clean). Abery
+and Carbery are one person</h2>
+<p><strong>Accept the merge.</strong> The rules allow a merge on an OCR
+surname variant when the forename and career are consistent and one
+identical dated event is shared. Here: same forename, same qualification
+(M.B.C.M.), the same 1867 Ceylon appointment, and ABERY attested only in
+the 1897 edition where CARBERY also appears. The ledger records the
+reason: “ABERY is OCR garble of CARBERY”. A reviewer who wanted more
+could check the 1897 page image for the lost characters.</p>
+<h2
+id="r8-ground.-harris-can-be-linked-without-settling-his-birth-year">R8
+(Ground). Harris can be linked without settling his birth year</h2>
+<p><strong>Accept with the disagreement recorded.</strong> The retrieved
+candidate shares the full name, Christ’s College and the Newfoundland
+governorship. Read the biography as a whole, allowing for OCR errors: an
+isolated birth-year discrepancy should not split an otherwise matching
+career. Link the identity and review the disputed date separately. Leave
+the identity unresolved when the wider biography does not supply enough
+evidence to decide.</p>
+<p>The proposal keeps <code>birth_year_as_printed: 1858</code>, records
+the external value 1855 separately, and flags the conflict. Accepting
+the link does not authorise changing the source field. The OCR could be
+wrong, the printed book could be wrong, or the external record could be
+wrong. The excerpt alone cannot decide which.</p>
+<p>Next checks: inspect the 1927 page image, compare another edition,
+and trace the external date to its cited source. Do not count repeated
+copies of the same account as independent corroboration. <a
+href="outputs/ground-test/harris-evidence.json">Retrieved
+evidence</a>.</p>
+<h2 id="further-practice">Further practice</h2>
+<h3 id="r2-structure.-balmers-do.-is-not-a-place">R2 (Structure).
+Balmer’s “do.” is not a place</h3>
+<p><strong>Reject as it stands; accept once resolved.</strong> The
+clause names no place; the rule says inherit the previous one, which is
+the Kenya-Uganda-Tanganyika service. The model copied the abbreviation.
+Because this error is systematic across the sample, the fix is a
+deterministic forward-fill: any place equal to “do.” or “ditto” inherits
+the previous event’s place, with <code>place_inherited</code> set. No
+model rerun needed.</p>
+<h3 id="r4-clean.-abeckett-and-beckett-are-two-people">R4 (Clean).
+A’Beckett and Beckett are two people</h3>
+<p><strong>Reject the merge.</strong> The cluster exists only because of
+the suffix key and the forename. Birth years are 62 years apart, and the
+conflicting careers support keeping them separate; the year discrepancy
+is not the sole reason. The careers share nothing: Lincoln’s Inn and the
+Victorian bench against Nigerian telegraphs. This is the normal case in
+the cluster sample: the clustering is deliberately loose so that real
+variants meet, and most clusters resolve to “keep apart” in seconds.</p>
+<h3 id="r5-ground.-union-of-s.-africa-is-not-q5155572">R5 (Ground).
+“Union of S. Africa” is not Q5155572</h3>
+<p><strong>Reject.</strong> Q5155572 is the British South Africa
+Company’s territory, seated at Harare. Q193619, the Union of South
+Africa, is what the surface names. The error came from a containment
+match on the string “South Africa” during the manifest join; it affected
+960 Colonial Office events and was visible on the atlas as a Rhodesia
+node with far too many arcs. The fix patched five cache rows with a
+stated reason, and added a containment guard to the join. The October
+rebuild added the date-aware check: pre-1910 records cannot use the
+Union, explicit towns are retained, and unresolved jurisdictions are not
+replaced with a guess.</p>
+<h3 id="r6-ground.-brewsters-victoria-is-british-columbia">R6 (Ground).
+Brewster’s “Victoria” is British Columbia</h3>
+<p><strong>Reject the proposed grounding; ground to British Columbia for
+this person.</strong> Every other clause in the entry is British
+Columbia, and Victoria is its capital and an electoral district. A
+surface-keyed cache cannot know that; a per-person resolver can. That
+repairs the geography only. The saved graph still turns the 1912 defeat
+into an appointment lasting to 1916; the source does not support that
+office held. Keep or type the defeat separately, and flag the
+appointment assertion for correction.</p>
+<p>The place fix routed “Victoria” through a context rule (British
+Columbia signal in the career → Q1973, which geolocates to its seat;
+otherwise the Australian colony). Fixing it exposed a second bug:
+per-person overrides had never applied because the resolver and the
+graph keyed people differently. Both corpora were re-emitted.</p>
+<p>What remains open: six “Victoria” surfaces (“Victoria district”,
+“Victoria county”, the Cape variants) mean different places for
+different people and are left ungrounded by design until each is
+resolved per person.</p>
+<h3 id="r7-ground-extra.-price-is-q123279571-on-the-name-and-dates">R7
+(Ground, extra). Price is Q123279571, on the name and dates</h3>
+<p><strong>Accept, with the evidence recorded.</strong> The item has a
+rare name with the alias covering the spelling, birth and death years
+consistent with the career (scholarship 1875, writership 1878), and a
+Tamil description meaning Sri Lankan politician, which fits three terms
+as mayor of Colombo. It has no career statements, so the match rests on
+name, dates and place of activity, and the record should say so. The
+pipeline’s conservative matching gate rejected it because the name
+spelling differs; that is the gate doing its job, and this is the kind
+of case a human review queue exists for. A reasonable person could also
+mark it unresolved pending a Ceylon directory; what they cannot do is
+treat the gate’s rejection as evidence that no item exists.</p>
+<h2 id="the-pattern">The pattern</h2>
+<p>Across these cases the decisive evidence was never the model’s
+confidence and never the identifier’s existence. It was the source’s own
+words (“Apl., 1898” is an appointment; “do.” is a ditto), the dossier’s
+dates and careers, the item’s statements read rather than assumed, and
+the map. A correction needs a reason, a rerun and a check of other
+affected records. The ditto replay demonstrates that on a small sample;
+the Wodehouse and Brewster repairs show the same loop in the public
+atlas, including a wider check of affected records.</p>
+<p class="back" style="margin-top:3rem"><a href="review/">Back to the cases</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exercise 2: Three decisions from Imperial Careers</title>
+<script>if (/[?&]dark\b/.test(location.search)) document.documentElement.classList.add('dark'); else if (/[?&]light\b/.test(location.search)) document.documentElement.classList.add('light');</script>
+<script src="../workshop.js" defer></script>
+<link rel="stylesheet" href="../exercise.css">
+<link rel="stylesheet" href="../workshop.css">
+<style>
+  section.case { border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+  section.case h2 { margin-top: 1.5rem; }
+  .principle { font-weight: 400; color: var(--second); font-size: .8em; margin-left: .4rem; }
+  .cols { display: flex; gap: 1.5rem 2.5rem; flex-wrap: wrap; margin: 1rem 0; } .cols > div { flex: 1 1 18rem; }
+  .cols ul { margin: .4rem 0 0; padding-left: 1.3rem; } .cols li { margin-bottom: .4rem; }
+  .decide { margin: 1rem 0 .5rem; }
+  label.opt { display: inline-flex; align-items: center; gap: .4rem; margin: .4rem 1.4rem .4rem 0; cursor: pointer; }
+  .toolbar { position: sticky; top: 0; z-index: 5; background: var(--ground); border-bottom: 1px solid var(--rule);
+             padding: .7rem 0; display: flex; gap: .6rem 1rem; flex-wrap: wrap; align-items: center; }
+  .status { font-size: .9rem; color: var(--second); }
+  details > summary { cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--title); margin: 3rem 0 0; }
+  .quote-only { max-width: 48rem; }
+  @media (max-width: 860px) { .toolbar { position: static; } }
+  @media (max-width: 640px) { .cols { flex-direction: column; } .cols > div { flex: none; } }
+</style>
+</head>
+<body>
+<p class="event">Exercise 2 · Government Information Days · 16 December 2026</p>
+<h1>Three decisions from Imperial Careers</h1>
+<p class="lede">Start with <b>R1, R3 and R8</b>: two decisions from the talk and one new case. Take seven minutes to decide, then we discuss Harris (R8). Five further cases follow for practice.</p>
+<p>For each case: read the printed entry and the OCR, look at what the model or the pipeline proposed, weigh the evidence, and record a decision with a reason. "Unresolved" is a legitimate answer when the evidence does not settle it; say what would.</p>
+<p class="chat"><b>In the Zoom chat:</b> choose a case, press <b>Copy for chat</b>, and paste the line. Your answers stay in this browser; nothing is sent anywhere.</p>
+
+<div class="toolbar">
+  <label>Your name or initials: <input type="text" id="reviewer" placeholder="optional"></label>
+  <label>Case <select id="discussion" aria-label="Case to copy with its reason"></select></label>
+  <button class="primary" id="copy">Copy for chat</button>
+  <button id="download">Download TSV</button>
+  <button id="clear">Clear my answers</button>
+  <span class="status" id="status" role="status" aria-live="polite"></span>
+</div>
+
+<div id="cases"></div>
+
+<h2>What the decisions mean</h2>
+<p><strong>Accept</strong>: the proposal is supported by the evidence shown, for this mention. <strong>Reject</strong>: it is contradicted, or it changes the source's meaning. <strong>Unresolved</strong>: the evidence does not decide it; write what would. A decision is for this record only: accepting that one "Victoria" is British Columbia does not decide the next one.</p>
+<p>Worked answers are on the <a href="../answers.html">answers page</a>. Read them after you have decided.</p>
+
+<script>
+(async function () {
+  const data = await (await fetch('cases.json')).json();
+  const sources = await fetch('../images/sources.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const KEY = 'gid2026_review_' + data.fingerprint;
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const status = document.getElementById('status');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const root = document.getElementById('cases');
+  const discussion = document.getElementById('discussion');
+  for (const c of data.cases) { const option = document.createElement('option'); option.value = c.id; option.textContent = c.id + '. ' + c.title.split(':')[0]; discussion.appendChild(option); }
+  discussion.value = 'R8';
+  let destination = root;
+  let extrasShown = false;
+  function scanFigure(c) {
+    const s = c.bio_id && sources[c.bio_id];
+    if (!s) return '';
+    return `<figure class="scan"><img src="../${esc(s.image)}" alt="The printed entry in the Colonial Office List for ${s.edition}, as scanned" loading="lazy">
+      <figcaption>The printed page: Colonial Office List ${s.edition}${s.printed_page ? ', p. ' + esc(s.printed_page) : ''}. Scan digitised by Google, from the Internet Archive:
+      <a href="${esc(s.ia_page)}" target="_blank" rel="noopener">${esc(s.ia_id)}, page ${s.page_index}</a>.</figcaption></figure>`;
+  }
+  function locator(c) {
+    const s = c.bio_id && sources[c.bio_id];
+    return s ? `<p class="locator">Record <code>${esc(c.bio_id)}</code>: edition ${s.edition}, page index ${s.page_index}, block ${s.block}${s.printed_page ? ' (printed page ' + esc(s.printed_page) + ')' : ''}.</p>` : '';
+  }
+  for (const c of data.cases) {
+    if (c.optional && !extrasShown) {
+      extrasShown = true;
+      destination = document.createElement('details');
+      const summary = document.createElement('summary'); summary.textContent = 'Five further cases for practice';
+      destination.appendChild(summary); root.appendChild(destination);
+    }
+    const sec = document.createElement('section');
+    sec.className = 'case';
+    const fig = scanFigure(c);
+    const quote = `<div><p class="ocr-label">${fig ? 'The OCR text' : 'The source'}</p><blockquote>${esc(c.source_quote)}</blockquote>${locator(c)}</div>`;
+    sec.innerHTML = `
+      <h2>${c.id}. ${esc(c.title)} <span class="principle">${esc(c.principle || '')}</span></h2>
+      <p class="meta">${esc(c.source_label)}. <a href="${esc(c.source_url)}" target="_blank" rel="noopener">Open the source note</a></p>
+      ${fig ? `<div class="source">${fig}${quote}</div>` : `<div class="quote-only">${quote}</div>`}
+      <p class="proposal"><strong>Proposed:</strong> ${md(c.proposal)}</p>
+      <div class="cols">
+        <div><strong>Supports</strong><ul>${c.evidence_for.map(e => '<li>' + md(e) + '</li>').join('')}</ul></div>
+        <div><strong>Conflicts or missing</strong><ul>${c.evidence_against.map(e => '<li>' + md(e) + '</li>').join('')}</ul></div>
+      </div>
+      <p class="decide"><strong>${esc(c.question)}</strong><br>
+        ${['accept','reject','unresolved'].map(o => `<label class="opt"><input type="radio" name="d_${c.id}" value="${o}"> ${o}</label>`).join('')}
+      </p>
+      <textarea id="r_${c.id}" aria-label="Reason for ${c.id}" placeholder="Your reason, in a sentence. What evidence decided it, or what would?"></textarea>`;
+    destination.appendChild(sec);
+    const s = state[c.id] || {};
+    if (s.decision) sec.querySelector(`input[value="${s.decision}"]`).checked = true;
+    sec.querySelector('textarea').value = s.reason || '';
+    sec.addEventListener('change', save); sec.addEventListener('input', save);
+  }
+  document.getElementById('reviewer').value = state._reviewer || '';
+  document.getElementById('reviewer').addEventListener('input', save);
+
+  function collect() {
+    const out = { _reviewer: document.getElementById('reviewer').value };
+    for (const c of data.cases) {
+      const d = document.querySelector(`input[name="d_${c.id}"]:checked`);
+      out[c.id] = { decision: d ? d.value : '', reason: document.getElementById('r_' + c.id).value,
+                    saved_at: (state[c.id] && state[c.id].saved_at) || '' };
+      if (d || out[c.id].reason) out[c.id].saved_at = new Date().toISOString();
+    }
+    return out;
+  }
+  function save() {
+    const out = collect(); Object.assign(state, out);
+    localStorage.setItem(KEY, JSON.stringify(state));
+    const n = data.cases.filter(c => !c.optional && state[c.id] && state[c.id].decision).length;
+    status.textContent = `${n} of 3 core cases decided. Saved in this browser.`;
+  }
+  save();
+
+  document.getElementById('copy').onclick = async () => {
+    const who = state._reviewer ? state._reviewer + ': ' : '';
+    const id = discussion.value;
+    const answer = state[id] || {};
+    const line = who + id + ' ' + (answer.decision || 'not decided') + ' — ' + (answer.reason || 'no reason entered');
+    try { await navigator.clipboard.writeText(line); status.textContent = 'Copied: ' + line; }
+    catch (e) { prompt('Copy this line:', line); }
+  };
+  document.getElementById('download').onclick = () => {
+    const rows = [['fingerprint','reviewer','case_id','title','decision','reason','saved_at']];
+    for (const c of data.cases) {
+      const s = state[c.id] || {};
+      rows.push([data.fingerprint, state._reviewer || '', c.id, c.title, s.decision || '', (s.reason || '').replace(/[\t\n]+/g, ' '), s.saved_at || '']);
+    }
+    const blob = new Blob([rows.map(r => r.join('\t')).join('\n') + '\n'], { type: 'text/tab-separated-values' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `imperial_careers_review_${(state._reviewer || 'anon').replace(/\W+/g, '_')}_${new Date().toISOString().slice(0,10)}.tsv`;
+    a.click();
+  };
+  document.getElementById('clear').onclick = () => {
+    if (confirm('Clear all your answers on this page?')) { localStorage.removeItem(KEY); location.reload(); }
+  };
+})();
+</script>
+</body>
+</html>

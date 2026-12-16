@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exercise 1: Mark up an entry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (/[?&]dark\b/.test(location.search)) document.documentElement.classList.add('dark'); else if (/[?&]light\b/.test(location.search)) document.documentElement.classList.add('light');</script>
+<script src="../workshop.js" defer></script>
+<link rel="stylesheet" href="../exercise.css">
+<link rel="stylesheet" href="../workshop.css">
+<style>
+ .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .8rem; }
+ .tags button { padding: .3rem .7rem; border-radius: 4px; color: var(--t-text); }
+ .tags button.active { outline: 3px solid var(--accent); outline-offset: 2px; font-weight: 700; }
+ .tags button[data-tag=""] { background: var(--button); color: var(--title); }
+ .entry { font-size: 1.15rem; line-height: 2.1; padding: .2rem 0 .2rem 1.2rem; border-left: 4px solid var(--line); margin: 0 0 1rem; }
+ .w { cursor: pointer; padding: .05rem .1rem; border-radius: 3px; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+      -webkit-touch-callout: none; -webkit-tap-highlight-color: rgba(31,95,150,.25); }
+ .w.sel { outline: 2px dashed var(--title); outline-offset: 1px; }
+ .w:focus-visible { outline: 3px solid var(--accent); }
+ .chip { display: inline-block; margin: 0 .2rem 0 .1rem; padding: 0 .3rem; border-radius: 3px; font-size: .62rem; font-weight: 700;
+         letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; vertical-align: .2em; color: var(--t-text); border: 1px solid currentColor; }
+ .t-position { background: var(--t-position); color: var(--t-text); } .t-place { background: var(--t-place); color: var(--t-text); }
+ .t-year { background: var(--t-year); color: var(--t-text); } .t-honour { background: var(--t-honour); color: var(--t-text); }
+ .t-education { background: var(--t-education); color: var(--t-text); } .t-birth { background: var(--t-birth); color: var(--t-text); }
+ .t-name { background: var(--t-name); color: var(--t-text); } .t-terminal { background: var(--t-terminal); color: var(--t-text); }
+ .row { display: flex; gap: .8rem 1rem; flex-wrap: wrap; align-items: center; margin: 0 0 1rem; }
+ #compare { display: none; border-top: 1px solid var(--rule); margin-top: 2rem; }
+ #compare ul { padding-left: 1.3rem; } #compare li { margin-bottom: .5rem; }
+</style>
+</head>
+<body>
+<p class="event">Exercise 1 · Government Information Days · 16 December 2026</p>
+<h1>Mark up an entry</h1>
+<p class="lede">Start with <b>Balmer (entry 2)</b>: tag his last two positions, their places and their years. Then press <b>Compare with the pipeline</b>. The other entries are for further practice.</p>
+<p class="chat"><b>In the Zoom chat:</b> press <b>Copy for chat</b> and paste the line it gives you.</p>
+
+<div class="row">
+ <label>Entry <select id="pick"></select></label>
+ <span id="edition" class="locator"></span>
+</div>
+
+<div class="source">
+ <figure class="scan" id="scan" hidden>
+  <img id="scanImg" alt="">
+  <figcaption id="scanCap"></figcaption>
+ </figure>
+ <div>
+  <p class="ocr-label">The OCR text: choose a tag, then click the first and last word</p>
+  <div class="tags" id="tags" role="toolbar" aria-label="Tags">
+   <button data-tag="name">name</button>
+   <button data-tag="birth">birth</button>
+   <button data-tag="education">education</button>
+   <button data-tag="honour">honour</button>
+   <button data-tag="position">position</button>
+   <button data-tag="place">place</button>
+   <button data-tag="year">year</button>
+   <button data-tag="terminal">career ended</button>
+   <button data-tag="" title="click a tagged word to remove its tag">erase</button>
+  </div>
+  <div class="entry" id="entry"></div>
+  <div class="row">
+   <button class="primary" id="btnCompare">Compare with the pipeline</button>
+   <button id="btnCopy">Copy for chat</button>
+   <button id="btnClear">Clear</button>
+   <span id="msg" role="status" aria-live="polite" class="small"></span>
+  </div>
+  <p class="small">Phone: tap a tag, tap the first word (it gets a dashed outline), then tap the last word. Keyboard: Tab to a word, Enter to start a span, Enter on the last word to finish it.</p>
+ </div>
+</div>
+
+<div id="compare">
+ <h2>Your spans</h2>
+ <div id="mine"></div>
+ <h2>What the saved pipeline record contains</h2>
+ <p class="locator" id="cmpsource"></p>
+ <p class="note" id="hint"></p>
+ <p class="note" id="cmpnote"></p>
+ <div id="theirs"></div>
+ <h2>Questions to settle</h2>
+ <ul>
+  <li>Did you count a clause with no place as inheriting the previous place? The pipeline's rule says yes, and marks it <code>place_inherited</code>.</li>
+  <li>Did you split "col. sec. and min. of com. and lab." into two positions, or keep it as one? The rule says split compound clauses into separate events.</li>
+  <li>Is a month ("Mar., 1919") part of the year, or dropped? The schema keeps years only.</li>
+  <li>Is "called to the bar" a career event? Is "defeated by Sir Richard McBride" one? A defeat can be an event, but it is not an office held. The historian decides what event types the schema needs.</li>
+  <li>If the entry prints no birth year, did you leave birth blank? The pipeline's rule says never infer it, and one of these records broke the rule.</li>
+ </ul>
+</div>
+
+<script>
+let data=null, bios=[], cur=1, tag='position', spans=[], anchor=null, sources={};
+const savedSpans = new Map();
+const copy = x => JSON.parse(JSON.stringify(x));
+const TAGS=['name','birth','education','honour','position','place','year','terminal'];
+const LABEL = t => t==='terminal' ? 'career ended' : t;
+function locator(b){const s=sources[b.bio_id];return 'Colonial Office List '+b.edition+(s&&s.printed_page?', printed page '+s.printed_page:'')+' · record '+b.bio_id+(s?' (page index '+s.page_index+', block '+s.block+')':'');}
+Promise.all([fetch('bios.json').then(r=>r.json()), fetch('../images/sources.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,s])=>{data=d;bios=d.bios;sources=s;const p=document.getElementById('pick');bios.forEach((b,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+b.text.split(/[,.]/)[0]+' ('+b.edition+')';p.appendChild(o);});p.value=cur;p.onchange=()=>{savedSpans.set(cur, copy(spans));cur=+p.value;load();};load();});
+// Words split at spaces and at the printer's dash ("E.—Dep."), which stays visible but is not a word.
+const SEP=/^(\s+|[—–])$/;
+function tokens(){return bios[cur].text.split(/(\s+|[—–])/).filter(t=>t!=='');}
+function showScan(b){const s=sources[b.bio_id],f=document.getElementById('scan');if(!s){f.hidden=true;return;}f.hidden=false;const img=document.getElementById('scanImg');img.src='../'+s.image;img.alt='The printed entry for '+b.text.split(/[,.]/)[0]+' in the Colonial Office List for '+b.edition+', as scanned';document.getElementById('scanCap').innerHTML='The printed page: Colonial Office List '+b.edition+(s.printed_page?', p. '+s.printed_page:'')+'. Scan digitised by Google, from the Internet Archive: <a href="'+s.ia_page+'" target="_blank" rel="noopener">'+s.ia_id+', page '+s.page_index+'</a>.';}
+function load(){spans=copy(savedSpans.get(cur)||[]);anchor=null;const b=bios[cur];document.getElementById('edition').textContent=locator(b);document.getElementById('hint').textContent=b.note||'';showScan(b);render();document.getElementById('compare').style.display='none';document.getElementById('msg').textContent='';}
+function render(){const e=document.getElementById('entry');e.innerHTML='';const tk=tokens();let wi=0;tk.forEach((t,i)=>{if(SEP.test(t)){e.appendChild(document.createTextNode(t));return;}const sp=spans.find(x=>wi>=x.a&&wi<=x.b);if(sp&&sp.a===wi){const c=document.createElement('span');c.className='chip t-'+sp.tag;c.textContent=LABEL(sp.tag);c.setAttribute('aria-hidden','true');e.appendChild(c);}const s=document.createElement('span');s.className='w';s.dataset.i=wi;if(sp)s.classList.add('t-'+sp.tag);if(anchor===wi)s.classList.add('sel');s.textContent=t;s.tabIndex=0;s.setAttribute('role','button');s.setAttribute('aria-label',t+(sp?', tagged '+LABEL(sp.tag):'')+(anchor===wi?', span start':''));if(sp)s.title=LABEL(sp.tag);s.onclick=()=>click(+s.dataset.i);s.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();const k=+s.dataset.i;click(k);const n=document.querySelector('#entry .w[data-i="'+k+'"]');if(n)n.focus();}};e.appendChild(s);wi++;});}
+function click(i){if(tag===''){spans=spans.filter(x=>!(i>=x.a&&i<=x.b));anchor=null;render();return;}if(anchor===null){anchor=i;render();return;}const a=Math.min(anchor,i),b=Math.max(anchor,i);spans=spans.filter(x=>x.b<a||x.a>b);spans.push({tag,a,b});anchor=null;render();}
+document.querySelectorAll('#tags button').forEach(btn=>{btn.onclick=()=>{tag=btn.dataset.tag;document.querySelectorAll('#tags button').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});btn.classList.add('active');btn.setAttribute('aria-pressed','true');anchor=null;render();};});
+document.querySelector('#tags button[data-tag="position"]').classList.add('active');
+document.querySelectorAll('#tags button').forEach(b=>{if(b.dataset.tag)b.classList.add('t-'+b.dataset.tag);b.setAttribute('aria-pressed',b.classList.contains('active'));});
+function words(){return tokens().filter(t=>!SEP.test(t));}
+function spanText(s){return words().slice(s.a,s.b+1).join(' ');}
+document.getElementById('btnClear').onclick=()=>{spans=[];anchor=null;render();};
+document.getElementById('btnCompare').onclick=()=>{const b=bios[cur];const s=sources[b.bio_id];document.getElementById('cmpsource').innerHTML=esc(locator(b))+(s?' · <a href="'+s.ia_page+'" target="_blank" rel="noopener">the page at the Internet Archive</a>':'');const m=document.getElementById('mine');const sorted=[...spans].sort((x,y)=>x.a-y.a);m.innerHTML=sorted.length?'<table><tr><th>tag</th><th>text</th></tr>'+sorted.map(s=>'<tr><td>'+LABEL(s.tag)+'</td><td>'+esc(spanText(s))+'</td></tr>').join('')+'</table>':'<p class="note">No spans yet.</p>';const t=document.getElementById('theirs');const st=b.structured;document.getElementById('cmpnote').textContent=st?'The record as the pipeline holds it. Compare it field by field with your spans; the note above says what to look for.':'This is the saved graph, a later stage than the structured records shown for the other entries. Its geography was corrected, but compare the 1912 appointment with the source’s defeat clause.';if(!st){t.innerHTML='<table><tr><th>Graph role</th><th>Place</th><th>Years</th></tr>'+b.career_facts.map(ev=>'<tr><td>'+esc(ev.role_label)+'</td><td>'+esc(ev.place_label)+'</td><td>'+esc((ev.year_start??'')+(ev.year_end?'–'+ev.year_end:''))+'</td></tr>').join('')+'</table>'; }else{let h='<table><tr><th>field</th><th>value</th></tr>';h+='<tr><td>surname / given names</td><td>'+esc(st.surname+' / '+(st.given_names||''))+'</td></tr>';h+='<tr><td>birth_year</td><td>'+esc(String(st.birth_year))+'</td></tr>';h+='<tr><td>education</td><td>'+esc(String(st.education))+'</td></tr>';h+='<tr><td>honours</td><td>'+esc((st.honours||[]).map(x=>x.award+(x.year?' ('+x.year+')':'')).join('; ')||'none')+'</td></tr>';h+='<tr><td>terminal</td><td>'+esc(st.terminal?JSON.stringify(st.terminal):'null')+'</td></tr></table>';h+='<table><tr><th>#</th><th>position</th><th>place</th><th>years</th><th>flags</th></tr>';(st.events||[]).forEach((ev,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(ev.position||'')+'</td><td>'+esc(ev.place||'')+(ev.place_inherited?' <span class="small">(inherited)</span>':'')+'</td><td>'+esc((ev.year_start??'')+(ev.year_end&&ev.year_end!==ev.year_start?'–'+ev.year_end:''))+'</td><td>'+esc([ev.is_acting?'acting':'',ev.org_type||''].filter(Boolean).join(', '))+'</td></tr>';});h+='</table>';t.innerHTML=h;}document.getElementById('compare').style.display='block';document.getElementById('compare').scrollIntoView({behavior:'smooth'});};
+document.getElementById('btnCopy').onclick=()=>{const b=bios[cur];const c={};spans.forEach(s=>{c[s.tag]=(c[s.tag]||0)+1;});const counts=TAGS.filter(t=>c[t]).map(t=>LABEL(t)+' '+c[t]).join(', ')||'no tags yet';const line=b.text.split(/[,.]/)[0]+' ('+b.edition+'): '+counts;navigator.clipboard.writeText(line).then(()=>{document.getElementById('msg').textContent='Copied: '+line;}).catch(()=>prompt('Copy this line:',line));};
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+</script>
+</body>
+</html>

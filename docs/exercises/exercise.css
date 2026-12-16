@@ -1,0 +1,76 @@
+/* The two GID 2026 exercises and the answers page: the deck's type and colours (src/slides.css), light and dark.
+   Dark follows the system setting; ?dark forces it, ?light forces light. */
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/AtkinsonHyperlegibleNext-Regular.woff") format("woff"); font-weight: 400; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/AtkinsonHyperlegibleNext-Bold.woff") format("woff"); font-weight: 700; }
+@font-face { font-family: "Atkinson Mono"; src: url("../fonts/AtkinsonHyperlegibleMono-Regular.woff") format("woff"); font-weight: 400; }
+
+:root {
+  --ground: #FDFCF9; --panel: #F4F1E9; --title: #22272B; --body: #404040; --second: #5C6166; --accent: #1F5F96;
+  --rule: #D9D5CB; --line: #7FA7D6; --error: #B03A1E; --fixed: #1B7360; --button: #FFFFFF;
+  --t-position: #F6E39A; --t-place: #CDE8D6; --t-year: #D9E5F3; --t-honour: #F3D3DA;
+  --t-education: #E3D7F2; --t-birth: #F8DCC3; --t-name: #E2E0DA; --t-terminal: #CFE6E6; --t-text: #22272B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --ground: #1C1B19; --panel: #262522; --title: #E8DFCB; --body: #C4C3C0; --second: #9A9790; --accent: #6699D3;
+    --rule: #3A3935; --line: #4D719B; --error: #DC7559; --fixed: #4FAA90; --button: #2B2A27;
+    --t-position: #6C5119; --t-place: #2E5A43; --t-year: #2C4058; --t-honour: #5E2F3B;
+    --t-education: #47375F; --t-birth: #6A4224; --t-name: #45433E; --t-terminal: #24504F; --t-text: #E8DFCB;
+    color-scheme: dark;
+  }
+}
+:root.dark {
+  --ground: #1C1B19; --panel: #262522; --title: #E8DFCB; --body: #C4C3C0; --second: #9A9790; --accent: #6699D3;
+  --rule: #3A3935; --line: #4D719B; --error: #DC7559; --fixed: #4FAA90; --button: #2B2A27;
+  --t-position: #6C5119; --t-place: #2E5A43; --t-year: #2C4058; --t-honour: #5E2F3B;
+  --t-education: #47375F; --t-birth: #6A4224; --t-name: #45433E; --t-terminal: #24504F; --t-text: #E8DFCB;
+  color-scheme: dark;
+}
+
+html { background: var(--ground); }
+body { margin: 0 auto; max-width: 70rem; padding: 2rem 1.5rem 4rem; background: var(--ground); color: var(--body);
+       font: 18px/1.5 "Atkinson Next", "Atkinson Hyperlegible", Arial, sans-serif; }
+em, i, cite { font-style: normal; }
+h1, h2, h3 { color: var(--title); line-height: 1.2; }
+h1 { font-size: 2rem; margin: .3rem 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2.5rem 0 .8rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+code, .mono { font-family: "Atkinson Mono", ui-monospace, monospace; font-size: .92em; }
+code { background: var(--panel); padding: 0 .25em; border-radius: 3px; }
+b, strong { color: var(--title); }
+
+.event { margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--second); }
+.lede { font-size: 1.1rem; max-width: 46rem; }
+.small, .meta, .note { color: var(--second); font-size: .92rem; }
+.chat { border-left: 4px solid var(--accent); padding: .2rem 0 .2rem 1rem; max-width: 46rem; }
+
+button, select, input[type=text], textarea {
+  font: inherit; color: var(--title); background: var(--button); border: 1px solid var(--rule); border-radius: 6px; }
+button { padding: .4rem .9rem; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--ground); border-color: var(--accent); font-weight: 700; }
+select, input[type=text] { padding: .3rem .5rem; }
+textarea { width: 100%; padding: .5rem .6rem; min-height: 3.5rem; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: .5rem 0 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .4rem .6rem; border-bottom: 1px solid var(--rule); }
+th { color: var(--second); font-weight: 700; }
+
+/* The printed page beside the text */
+.source { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 2rem; align-items: start; margin: 1rem 0; }
+.scan { margin: 0; }
+.scan img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; }
+:root.dark .scan img { filter: brightness(.88); }
+@media (prefers-color-scheme: dark) { :root:not(.light) .scan img { filter: brightness(.88); } }
+.scan figcaption { margin-top: .5rem; font-size: .85rem; line-height: 1.4; color: var(--second); }
+.locator { font-size: .85rem; color: var(--second); }
+.locator code { font-size: .85rem; }
+.ocr-label { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--second); margin: 0 0 .4rem; }
+@media (max-width: 860px) { .source { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .scan { max-width: 30rem; } }
+
+blockquote { margin: 0; padding: .2rem 0 .2rem 1.2rem; border-left: 4px solid var(--line); white-space: pre-wrap; font-size: 1.05rem; }
+.proposal { background: var(--panel); border-left: 4px solid var(--accent); padding: .7rem 1rem; border-radius: 0 6px 6px 0; }

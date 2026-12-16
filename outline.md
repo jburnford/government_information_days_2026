@@ -23,7 +23,7 @@
 | 8 | 9–10 | `pr-page` | Thousands of pages like this |
 | 9 | 10–11 | `pr-atlas` 🎬 | The Imperial Careers atlas |
 | 10 | 11–12 | `pr-base` | From pages to ground others can build on |
-| 11 | 12–13 | `pr-questions` | Three questions a historian owns |
+| 11 | 12–13 | `pr-questions` | Three steps between the OCR and the atlas |
 | 12 | 13–14 | `pr-terms` | Three kinds of AI in this workshop |
 | 13 | 14–15 | `pr-ocr` | Every block of OCR keeps its place on the page |
 | 14 | 15–20 | `pr-ex` | Exercise 1: mark up Balmer (three minutes, answers in the chat) |
