@@ -50,7 +50,7 @@ Government-information, data and legal librarians, mostly academic and Ontario-h
 | `src/slides_*.html` | The slides: each a `<section class="slide ..." id="...">`, 1280 × 720, absolutely positioned HTML and inline SVG. Each file opens on its own in Chrome (slides stacked; `?dark` for dark) |
 | `src/slides.css` | The SSHA stylesheet, plus a GID block at the end (notes, title slide, error/fixed colours, timed animation) |
 | `src/anim.js` | SSHA's animations: `playYears` (`.clock` slides) and `playStages` (`.stages` slides) |
-| `src/build_deck.py` | Assembles `ORDER` into `docs/index.html` and `docs/notes.html`; adds the section route and slide number; copies only the images, videos and fonts used |
+| `src/build_deck.py` | Assembles `ORDER` into `docs/index.html` and `docs/notes.html` (the notes are git-ignored, local only, never published); adds the section route and slide number; copies only the images, videos and fonts used |
 | `src/render_slides.py` | PNG of every slide in one file, for checking |
 | `src/images`, `src/videos`, `src/fonts` | Assets (fonts: Atkinson Hyperlegible Next and Mono, OFL) |
 | `docs/` | The published site; committed for Pages |

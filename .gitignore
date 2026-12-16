@@ -18,3 +18,6 @@ docs/archive/
 
 **/*.quarto_ipynb
 src/png/
+
+# speaker notes: built locally for presenting, never published
+/docs/notes.html

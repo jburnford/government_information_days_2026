@@ -1,4 +1,5 @@
-"""Assemble the slide files in this folder into the published deck: docs/index.html and docs/notes.html.
+"""Assemble the slide files in this folder into the published deck, docs/index.html, and the speaker notes,
+docs/notes.html (git-ignored: it works from the local preview and is never published).
 
     python3 src/build_deck.py
 
