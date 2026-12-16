@@ -38,8 +38,8 @@
 | 22 | 28–29 | `pp-forty` | Forty editions, one person |
 | 23 | 29–30 | `pp-abery` | Abery or Carbery: one person or two? (chat vote) |
 | 24 | 30–31 | `pp-abery-answer` | The ledger merged them, and kept the reason |
-| 25 | 31–32 | `pp-cricket` | Eighteen officials Wikidata records as cricketers (Wikidata as a community record) |
-| 26 | 32–33 | `pp-three` | One entry, three kinds of link |
+| 25 | 31–32 | `pp-three` | One entry, three kinds of link |
+| 26 | 32–33 | `pp-cricket` | Eighteen officials Wikidata records as cricketers (Wikidata as a community record) |
 | 27 | 33–34 | `pp-mcp` | Wikidata search: by meaning, then read |
 | 28 | 34–35 | `pp-qlever` | For people, ask an exact question |
 | 29 | 35–36 | `pp-victoria` | Which Victoria? A completed repair |
